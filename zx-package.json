@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "name": "ziran/mui",
+  "description": "Generic Tao mui module for portable ZX applications.",
+  "entries": {
+    "accordion": {
+      "source": "accordion.tsx",
+      "kind": "library"
+    },
+    "checkbox": {
+      "source": "checkbox.tsx",
+      "kind": "library"
+    },
+    "circular-progress": {
+      "source": "circular-progress.tsx",
+      "kind": "library"
+    },
+    "colors": {
+      "source": "colors.ts",
+      "kind": "library"
+    },
+    "linear-progress": {
+      "source": "linear-progress.tsx",
+      "kind": "library"
+    },
+    "menu": {
+      "source": "menu.tsx",
+      "kind": "library"
+    },
+    "progress": {
+      "source": "progress.ts",
+      "kind": "library"
+    },
+    "radio-group": {
+      "source": "radio-group.tsx",
+      "kind": "library"
+    },
+    "slider": {
+      "source": "slider.tsx",
+      "kind": "library"
+    },
+    "switch": {
+      "source": "switch.tsx",
+      "kind": "library"
+    },
+    "system": {
+      "source": "system.ts",
+      "kind": "library"
+    },
+    "tabs": {
+      "source": "tabs.tsx",
+      "kind": "library"
+    },
+    "theme": {
+      "source": "theme.ts",
+      "kind": "library"
+    }
+  },
+  "dependencies": {
+    "ziran/color": "latest",
+    "ziran/text": "latest",
+    "ziran/theme": "latest",
+    "ziran/ui": "latest"
+  },
+  "assets": [
+    "accordion.css",
+    "controls.css",
+    "foundation.css",
+    "layout.css",
+    "navigation.css",
+    "palette.css",
+    "progress.css",
+    "selection.css",
+    "surfaces.css",
+    "typography.css"
+  ]
+}

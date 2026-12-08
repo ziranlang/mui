@@ -68,12 +68,37 @@
   --mui-field-padding: 14px 16px;
   --mui-item-padding: 16px 20px;
 }
-:where(.mui), :where(.mui) * { box-sizing: border-box; }
-:where(.mui) p, :where(.mui) h1, :where(.mui) h2, :where(.mui) h3,
-:where(.mui) h4, :where(.mui) h5, :where(.mui) h6 { margin: 0; }
-:where(.mui) label { display: block; color: var(--mui-text-secondary); font-size: var(--mui-font-size); }
-:where(.mui) a { color: var(--mui-primary-main); cursor: pointer; }
-:where(.mui) a:hover { color: var(--mui-primary-dark); }
+:where(.mui),
+:where(.mui) * {
+  box-sizing: border-box;
+}
+:where(.mui) p,
+:where(.mui) h1,
+:where(.mui) h2,
+:where(.mui) h3,
+:where(.mui) h4,
+:where(.mui) h5,
+:where(.mui) h6 {
+  margin: 0;
+}
+:where(.mui) label {
+  display: block;
+  color: var(--mui-text-secondary);
+  font-size: var(--mui-font-size);
+}
+:where(.mui) a {
+  color: var(--mui-primary-main);
+  cursor: pointer;
+}
+:where(.mui) a:hover {
+  color: var(--mui-primary-dark);
+}
 
-:where(.mui) ::selection { background: var(--mui-selected); color: var(--mui-on-selected); }
-.mui-reduced-motion * { animation-duration: 0ms; transition-duration: 0ms; }
+:where(.mui) ::selection {
+  background: var(--mui-selected);
+  color: var(--mui-on-selected);
+}
+.mui-reduced-motion * {
+  animation-duration: 0ms;
+  transition-duration: 0ms;
+}

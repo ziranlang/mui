@@ -1,5 +1,6 @@
 /* All six semantic palettes have contrast, container and interaction colors. */
-.mui, .mui-light {
+.mui,
+.mui-light {
   --mui-background: #fafafa;
   --mui-surface: #ffffff;
   --mui-surface-container: #f0f3f5;
@@ -14,9 +15,9 @@
   --mui-pressed: #ccdbe9;
   --mui-disabled: #e3e7eb;
   --mui-on-disabled: #737f8a;
-  --mui-shadow-umbra: rgba(0,0,0,0.2);
-  --mui-shadow-penumbra: rgba(0,0,0,0.14);
-  --mui-shadow-ambient: rgba(0,0,0,0.12);
+  --mui-shadow-umbra: rgba(0, 0, 0, 0.2);
+  --mui-shadow-penumbra: rgba(0, 0, 0, 0.14);
+  --mui-shadow-ambient: rgba(0, 0, 0, 0.12);
   --mui-primary-main: #1976d2;
   --mui-primary-light: #42a5f5;
   --mui-primary-dark: #1565c0;
@@ -81,9 +82,9 @@
   --mui-pressed: #41576a;
   --mui-disabled: #343a40;
   --mui-on-disabled: #919aa3;
-  --mui-shadow-umbra: rgba(0,0,0,0.3);
-  --mui-shadow-penumbra: rgba(0,0,0,0.24);
-  --mui-shadow-ambient: rgba(0,0,0,0.2);
+  --mui-shadow-umbra: rgba(0, 0, 0, 0.3);
+  --mui-shadow-penumbra: rgba(0, 0, 0, 0.24);
+  --mui-shadow-ambient: rgba(0, 0, 0, 0.2);
   --mui-primary-main: #90caf9;
   --mui-primary-light: #c6e5ff;
   --mui-primary-dark: #42a5f5;

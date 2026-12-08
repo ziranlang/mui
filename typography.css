@@ -54,22 +54,105 @@
   --mui-overline-letter-spacing: 1px;
 }
 /* Material type scale: all thirteen variants, with native metrics. */
-:where(.mui) h1, :where(.mui) .mui-h1 { font-size: var(--mui-h1-size); font-weight: var(--mui-h1-weight); line-height: var(--mui-h1-line-height); letter-spacing: var(--mui-h1-letter-spacing); }
-:where(.mui) h2, :where(.mui) .mui-h2 { font-size: var(--mui-h2-size); font-weight: var(--mui-h2-weight); line-height: var(--mui-h2-line-height); letter-spacing: var(--mui-h2-letter-spacing); }
-:where(.mui) h3, :where(.mui) .mui-h3 { font-size: var(--mui-h3-size); font-weight: var(--mui-h3-weight); line-height: var(--mui-h3-line-height); letter-spacing: var(--mui-h3-letter-spacing); }
-:where(.mui) h4, :where(.mui) .mui-h4 { font-size: var(--mui-h4-size); font-weight: var(--mui-h4-weight); line-height: var(--mui-h4-line-height); letter-spacing: var(--mui-h4-letter-spacing); }
-:where(.mui) h5, :where(.mui) .mui-h5 { font-size: var(--mui-h5-size); font-weight: var(--mui-h5-weight); line-height: var(--mui-h5-line-height); letter-spacing: var(--mui-h5-letter-spacing); }
-:where(.mui) h6, :where(.mui) .mui-h6 { font-size: var(--mui-h6-size); font-weight: var(--mui-h6-weight); line-height: var(--mui-h6-line-height); letter-spacing: var(--mui-h6-letter-spacing); }
-:where(.mui) .mui-subtitle1 { font-size: var(--mui-subtitle1-size); font-weight: var(--mui-subtitle1-weight); line-height: var(--mui-subtitle1-line-height); letter-spacing: var(--mui-subtitle1-letter-spacing); }
-:where(.mui) .mui-subtitle2 { font-size: var(--mui-subtitle2-size); font-weight: var(--mui-subtitle2-weight); line-height: var(--mui-subtitle2-line-height); letter-spacing: var(--mui-subtitle2-letter-spacing); }
-:where(.mui) .mui-body1 { font-size: var(--mui-body1-size); font-weight: var(--mui-body1-weight); line-height: var(--mui-body1-line-height); letter-spacing: var(--mui-body1-letter-spacing); }
-:where(.mui) .mui-body2 { font-size: var(--mui-body2-size); font-weight: var(--mui-body2-weight); line-height: var(--mui-body2-line-height); letter-spacing: var(--mui-body2-letter-spacing); }
-:where(.mui) .mui-button { font-size: var(--mui-button-size); font-weight: var(--mui-button-weight); line-height: var(--mui-button-line-height); letter-spacing: var(--mui-button-letter-spacing); }
-:where(.mui) .mui-caption { font-size: var(--mui-caption-size); font-weight: var(--mui-caption-weight); line-height: var(--mui-caption-line-height); letter-spacing: var(--mui-caption-letter-spacing); }
-:where(.mui) .mui-overline { font-size: var(--mui-overline-size); font-weight: var(--mui-overline-weight); line-height: var(--mui-overline-line-height); letter-spacing: var(--mui-overline-letter-spacing); }
-.mui-text-primary { color: var(--mui-text); }
-.mui-text-secondary { color: var(--mui-text-secondary); }
-.mui-text-disabled { color: var(--mui-text-disabled); }
-.mui-align-left { text-align: left; }
-.mui-align-center { text-align: center; }
-.mui-align-right { text-align: right; }
+:where(.mui) h1,
+:where(.mui) .mui-h1 {
+  font-size: var(--mui-h1-size);
+  font-weight: var(--mui-h1-weight);
+  line-height: var(--mui-h1-line-height);
+  letter-spacing: var(--mui-h1-letter-spacing);
+}
+:where(.mui) h2,
+:where(.mui) .mui-h2 {
+  font-size: var(--mui-h2-size);
+  font-weight: var(--mui-h2-weight);
+  line-height: var(--mui-h2-line-height);
+  letter-spacing: var(--mui-h2-letter-spacing);
+}
+:where(.mui) h3,
+:where(.mui) .mui-h3 {
+  font-size: var(--mui-h3-size);
+  font-weight: var(--mui-h3-weight);
+  line-height: var(--mui-h3-line-height);
+  letter-spacing: var(--mui-h3-letter-spacing);
+}
+:where(.mui) h4,
+:where(.mui) .mui-h4 {
+  font-size: var(--mui-h4-size);
+  font-weight: var(--mui-h4-weight);
+  line-height: var(--mui-h4-line-height);
+  letter-spacing: var(--mui-h4-letter-spacing);
+}
+:where(.mui) h5,
+:where(.mui) .mui-h5 {
+  font-size: var(--mui-h5-size);
+  font-weight: var(--mui-h5-weight);
+  line-height: var(--mui-h5-line-height);
+  letter-spacing: var(--mui-h5-letter-spacing);
+}
+:where(.mui) h6,
+:where(.mui) .mui-h6 {
+  font-size: var(--mui-h6-size);
+  font-weight: var(--mui-h6-weight);
+  line-height: var(--mui-h6-line-height);
+  letter-spacing: var(--mui-h6-letter-spacing);
+}
+:where(.mui) .mui-subtitle1 {
+  font-size: var(--mui-subtitle1-size);
+  font-weight: var(--mui-subtitle1-weight);
+  line-height: var(--mui-subtitle1-line-height);
+  letter-spacing: var(--mui-subtitle1-letter-spacing);
+}
+:where(.mui) .mui-subtitle2 {
+  font-size: var(--mui-subtitle2-size);
+  font-weight: var(--mui-subtitle2-weight);
+  line-height: var(--mui-subtitle2-line-height);
+  letter-spacing: var(--mui-subtitle2-letter-spacing);
+}
+:where(.mui) .mui-body1 {
+  font-size: var(--mui-body1-size);
+  font-weight: var(--mui-body1-weight);
+  line-height: var(--mui-body1-line-height);
+  letter-spacing: var(--mui-body1-letter-spacing);
+}
+:where(.mui) .mui-body2 {
+  font-size: var(--mui-body2-size);
+  font-weight: var(--mui-body2-weight);
+  line-height: var(--mui-body2-line-height);
+  letter-spacing: var(--mui-body2-letter-spacing);
+}
+:where(.mui) .mui-button {
+  font-size: var(--mui-button-size);
+  font-weight: var(--mui-button-weight);
+  line-height: var(--mui-button-line-height);
+  letter-spacing: var(--mui-button-letter-spacing);
+}
+:where(.mui) .mui-caption {
+  font-size: var(--mui-caption-size);
+  font-weight: var(--mui-caption-weight);
+  line-height: var(--mui-caption-line-height);
+  letter-spacing: var(--mui-caption-letter-spacing);
+}
+:where(.mui) .mui-overline {
+  font-size: var(--mui-overline-size);
+  font-weight: var(--mui-overline-weight);
+  line-height: var(--mui-overline-line-height);
+  letter-spacing: var(--mui-overline-letter-spacing);
+}
+.mui-text-primary {
+  color: var(--mui-text);
+}
+.mui-text-secondary {
+  color: var(--mui-text-secondary);
+}
+.mui-text-disabled {
+  color: var(--mui-text-disabled);
+}
+.mui-align-left {
+  text-align: left;
+}
+.mui-align-center {
+  text-align: center;
+}
+.mui-align-right {
+  text-align: right;
+}
