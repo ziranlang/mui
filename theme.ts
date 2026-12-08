@@ -14,6 +14,7 @@ export interface ThemeOptions {
   palette?:PaletteOptions;
   spacing?:number;
   radius?:number;
+  buttonRadius?:number;
   density?:"compact"|"standard"|"comfortable";
   typography?:TypographyVariants;
 }
@@ -44,6 +45,10 @@ export function createTheme(options:ThemeOptions={}): Theme | undefined {
     const n=options.radius;
     if(!finite(n,0,63)) return undefined;
     style+=token("radius",n+"px")+token("radius-card",(n*3)+"px")+token("radius-dialog",(n*4)+"px");
+  }
+  if(options.buttonRadius!==undefined) {
+    if(!finite(options.buttonRadius,0,255)) return undefined;
+    style+=token("radius-button",options.buttonRadius+"px");
   }
   for(let i=0;i<variants.length;i++) {
     const name:TypeVariant=variants[i];

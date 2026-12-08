@@ -40,11 +40,16 @@ screen title. Import app overrides after this module.
 | Text utilities | `mui-text-primary`, `mui-text-secondary`, `mui-text-disabled`, `mui-align-left`, `mui-align-center`, `mui-align-right` |
 | Spacing | `--mui-space-0` … `--mui-space-12`, in 8px increments |
 | Shape utilities | `mui-square`, `mui-rounded`, `mui-pill` |
-| Shapes | `--mui-radius`, `--mui-radius-card`, `--mui-radius-dialog`, `--mui-radius-pill` |
+| Shapes | `--mui-radius`, `--mui-radius-button`, `--mui-radius-card`, `--mui-radius-dialog`, `--mui-radius-pill` |
 | Density | Default, `mui-compact`, `mui-comfortable`; affects controls, fields and list items |
 | Density tokens | `--mui-control-height`, `--mui-control-padding`, `--mui-field-padding`, `--mui-item-padding` |
 | Focus | `--mui-focus-width`, `--mui-focus-offset`; visible keyboard focus uses the semantic tone |
 | Elevation | `mui-elevation-0` … `mui-elevation-24`, backed by `--mui-elevation-0` … `--mui-elevation-24` |
+
+Buttons use the independent `--mui-radius-button` token (24px by default);
+icon buttons use `--mui-radius-pill`. Fields, cards and dialogs retain their own
+shape tokens. `createTheme({buttonRadius})` accepts finite values from 0 to 255
+and rejects invalid values before returning a partial theme.
 
 The thirteen type variants include their size, numeric weight, line height and
 letter spacing. Native text measurement, wrapping, painting and editing use
@@ -84,6 +89,7 @@ const theme = createTheme({
   palette: {primary: "#006c4c", secondary: "#ffab40"},
   spacing: 6,
   radius: 6,
+  buttonRadius: 24,
   density: "compact",
   typography: {h4: {size: 32, weight: 500, lineHeight: 1.25}}
 })!;

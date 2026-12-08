@@ -62,7 +62,7 @@
   font-family: var(--mui-font-family); font-size: var(--mui-button-size); font-weight: var(--mui-button-weight);
   line-height: var(--mui-button-line-height); letter-spacing: var(--mui-button-letter-spacing);
   background: var(--mui-surface-container); color: var(--mui-tone);
-  border: 1px solid var(--mui-divider); border-radius: var(--mui-radius);
+  border: 1px solid var(--mui-divider); border-radius: var(--mui-radius-button);
   cursor: pointer;
 }
 :where(.mui) button:enabled:hover { background: var(--mui-hover); border-color: var(--mui-tone); }
@@ -79,7 +79,7 @@
 :where(.mui) button.mui-tonal { background: var(--mui-tone-container); color: var(--mui-on-tone-container); border: 0px solid var(--mui-tone); }
 :where(.mui) button.mui-tonal:enabled:hover { background: var(--mui-selected); }
 :where(.mui) button.mui-tonal:enabled:active { background: var(--mui-pressed); }
-:where(.mui) button.mui-icon-button { min-width: 40px; width: 40px; height: 40px; padding: 8px; border: none; border-radius: 20px; background: transparent; }
+:where(.mui) button.mui-icon-button { min-width: 40px; width: 40px; height: 40px; padding: 8px; border: none; border-radius: var(--mui-radius-pill); background: transparent; }
 :where(.mui) button.mui-small { min-height: 32px; padding: 4px 10px; font-size: 13px; }
 :where(.mui) button.mui-large { min-height: 48px; padding: 12px 22px; font-size: 15px; }
 :where(.mui) input, :where(.mui) textarea, :where(.mui) select {
