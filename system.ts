@@ -3,7 +3,7 @@ import { readSystemTheme } from "../theme/system";
 import type { SystemTheme, SystemThemeResult } from "../theme/types";
 import { createTheme } from "./theme";
 import type { Theme, ThemeOptions } from "./theme";
-import { mixColor } from "./colors";
+import { contrastRatio, contrastText, mixColor } from "./colors";
 
 function token(name: string, value: string): string {
   return "--mui-" + name + ":" + value + ";";
@@ -18,7 +18,7 @@ function font(value: string): string {
   }
   return result;
 }
-/** Material geometry and semantics, with the platform's actual appearance. */
+/** Map the platform's semantic colors and control metrics to shared components. */
 export function fromSystemTheme(
   system: SystemTheme,
   options: ThemeOptions = {}
@@ -43,8 +43,17 @@ export function fromSystemTheme(
   let style =
     token("background", c.window) +
     token("surface", c.surface) +
-    token("surface-container", c.surface) +
-    token("surface-raised", c.surface);
+    token("surface-container", c.surfaceContainer) +
+    token("surface-raised", c.surfaceRaised);
+  const m = system.metrics;
+  style +=
+    token("platform-button-height", m.buttonHeight + "px") +
+    token("platform-field-height", m.fieldHeight + "px") +
+    token(
+      "platform-button-padding",
+      m.buttonPaddingY + "px " + m.buttonPaddingX + "px"
+    ) +
+    token("platform-field-padding", m.fieldPaddingY + "px " + m.fieldPaddingX + "px");
   style +=
     token("text", c.text) +
     token("text-secondary", contrast ? c.text : mixColor(c.text, c.window, 0.25)) +
@@ -98,12 +107,16 @@ export function fromSystemTheme(
   // These are platform semantic pairs. Preserve the toolkit's foreground for
   // accent/selection rather than guessing white from the dark/light flag.
   if (!options.palette || options.palette.primary === undefined) {
+    const onAccent =
+      contrastRatio(c.accent, c.accentText) >= 4.5
+        ? c.accentText
+        : contrastText(c.accent);
     style +=
       token("primary-main", c.accent) +
       token("primary-light", mixColor(c.accent, c.accentText, 0.15)) +
       token("primary-dark", mixColor(c.accent, c.accentText, 0.08));
     style +=
-      token("primary-contrast", c.accentText) +
+      token("primary-contrast", onAccent) +
       token("primary-hover", mixColor(c.accent, c.accentText, 0.08)) +
       token("primary-pressed", mixColor(c.accent, c.accentText, 0.16));
     style +=
@@ -113,6 +126,8 @@ export function fromSystemTheme(
   return {
     className:
       base.className +
+      " mui-platform-" +
+      system.source +
       (contrast ? " mui-high-contrast" : "") +
       (system.reducedMotion ? " mui-reduced-motion" : ""),
     style: style + base.style,
