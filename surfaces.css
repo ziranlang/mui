@@ -27,8 +27,8 @@
   --mui-elevation-24: 0px 11px 15px -7px var(--mui-shadow-umbra), 0px 24px 38px 3px var(--mui-shadow-penumbra), 0px 9px 46px 8px var(--mui-shadow-ambient);
 }
 
-.mui-paper { background: var(--mui-surface); color: var(--mui-text); border-radius: var(--mui-radius); }
-.mui-card { background: var(--mui-surface); color: var(--mui-text); padding: 16px; border-radius: var(--mui-radius-card); box-shadow: var(--mui-elevation-1); }
+.mui-paper { background: var(--mui-surface); color: var(--mui-surface-text); border-radius: var(--mui-radius); }
+.mui-card { background: var(--mui-surface); color: var(--mui-surface-text); padding: 16px; border-radius: var(--mui-radius-card); box-shadow: var(--mui-elevation-1); }
 .mui-card-outlined { border: 1px solid var(--mui-divider); box-shadow: none; }
 .mui-dialog { background: var(--mui-surface-raised); color: var(--mui-text); padding: 24px; border: none; border-radius: var(--mui-radius-dialog); box-shadow: var(--mui-elevation-24); max-width: 600px; }
 .mui-divider { height: 1px; background: var(--mui-divider); margin: 8px 0; border: none; }
@@ -37,16 +37,16 @@
 .mui-list { padding: 8px 0; background: var(--mui-surface); }
 .mui-list-item { padding: var(--mui-item-padding); border-radius: var(--mui-radius); }
 .mui-list-item:hover { background: var(--mui-hover); }
-.mui-selected { background: var(--mui-selected); color: var(--mui-tone); }
-.mui-chip { padding: 4px 12px; border-radius: 16px; background: var(--mui-tone-container); color: var(--mui-on-tone-container); font-size: 13px; line-height: 1.85; }
+.mui-selected { background: var(--mui-selected); color: var(--mui-on-selected); }
+.mui-chip { padding: 4px 12px; border-radius: 16px; background: var(--mui-tone-container); color: var(--mui-on-tone-container); font-size: var(--mui-font-13); line-height: 1.85; }
 .mui-alert { padding: 12px 16px; border-radius: var(--mui-radius); background: var(--mui-tone-container); color: var(--mui-on-tone-container); }
 .mui-alert-filled { background: var(--mui-tone); color: var(--mui-on-tone); }
 .mui-alert-outlined { background: transparent; border: 1px solid var(--mui-tone); }
 .mui-avatar { width: 40px; height: 40px; border-radius: 20px; background: var(--mui-tone-container); color: var(--mui-on-tone-container); }
-.mui-tooltip { background: var(--mui-text); color: var(--mui-surface); padding: 4px 8px; border-radius: var(--mui-radius); font-size: 11px; line-height: 1.45; }
+.mui-tooltip { background: var(--mui-text); color: var(--mui-surface); padding: 4px 8px; border-radius: var(--mui-radius); font-size: var(--mui-font-11); line-height: 1.45; }
 .mui-table-row { display: flex; border: 1px solid var(--mui-divider); }
 .mui-table-row:hover { background: var(--mui-hover); }
-.mui-table-cell { padding: 16px; font-size: 14px; }
+.mui-table-cell { padding: 16px; font-size: var(--mui-font-14); }
 .mui-table-head { font-weight: 500; background: var(--mui-surface-container); }
 
 /* Explicit elevation overrides the component default. */

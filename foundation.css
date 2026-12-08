@@ -1,6 +1,26 @@
 /* Default element styles are scoped; utility classes are explicit opt-ins. */
 .mui {
-  --mui-font-family: "Noto Sans", "Noto Sans CJK SC", system-ui, sans-serif;
+  --mui-font-family: system-ui, sans-serif;
+  --mui-font-size: var(--mui-font-14);
+  --mui-font-weight: 400;
+  --mui-font-11: 11px;
+  --mui-font-12: 12px;
+  --mui-font-13: 13px;
+  --mui-font-14: 14px;
+  --mui-font-15: 15px;
+  --mui-font-16: 16px;
+  --mui-font-18: 18px;
+  --mui-font-20: 20px;
+  --mui-font-22: 22px;
+  --mui-font-24: 24px;
+  --mui-font-28: 28px;
+  --mui-font-48: 48px;
+
+  --mui-field: var(--mui-surface);
+  --mui-field-text: var(--mui-text);
+  --mui-surface-text: var(--mui-text);
+  --mui-on-selected: var(--mui-text);
+  --mui-motion-duration: 150ms;
   --mui-radius: 4px;
   --mui-radius-card: 12px;
   --mui-radius-dialog: 16px;
@@ -12,11 +32,12 @@
   --mui-item-padding: 12px 16px;
   --mui-focus-width: 2px;
   --mui-focus-offset: 2px;
+  min-height: 100vh;
   color: var(--mui-text);
   background: var(--mui-background);
   font-family: var(--mui-font-family);
-  font-size: 14px;
-  font-weight: 400;
+  font-size: var(--mui-font-size);
+  font-weight: var(--mui-font-weight);
   line-height: 1.5;
   letter-spacing: 0.15px;
 }
@@ -50,6 +71,9 @@
 :where(.mui), :where(.mui) * { box-sizing: border-box; }
 :where(.mui) p, :where(.mui) h1, :where(.mui) h2, :where(.mui) h3,
 :where(.mui) h4, :where(.mui) h5, :where(.mui) h6 { margin: 0; }
-:where(.mui) label { display: block; color: var(--mui-text-secondary); font-size: 14px; }
+:where(.mui) label { display: block; color: var(--mui-text-secondary); font-size: var(--mui-font-size); }
 :where(.mui) a { color: var(--mui-primary-main); cursor: pointer; }
 :where(.mui) a:hover { color: var(--mui-primary-dark); }
+
+:where(.mui) ::selection { background: var(--mui-selected); color: var(--mui-on-selected); }
+.mui-reduced-motion * { animation-duration: 0ms; transition-duration: 0ms; }

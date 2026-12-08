@@ -438,3 +438,12 @@ including typography, shadows, theme variables, states and media queries. It is
 not a claim of full CSS coverage. This module implements Ziran's Material theme;
 it does not expose the React MUI component API. The organization follows
 [MUI's theme system](https://mui.com/material-ui/customization/theming/).
+
+## System appearance by default
+
+Applications use `systemTheme` from `system.ts` and bind its class, style and
+frame callback to their root Material scope. The shared [system theme module](../theme/README.md)
+provides live platform colors, fonts, contrast and motion preferences. Color
+pairs, field backgrounds, selection foregrounds and scaled type tokens reach
+all Material controls. Leave `mode` absent to follow the OS; `createTheme` remains
+a pure explicit theme constructor. Habits, Entity and Lumi use this adapter.
