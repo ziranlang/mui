@@ -1,0 +1,648 @@
+{
+  "assets": {
+    "files": {
+      "accordion.css": "0839f9762280e0e8532ca5da18fdae13041ee33470ba18c4d7c0f135bb8617f1",
+      "controls.css": "3e45a66dc2073ebd6cc1440ce1332033200ce555905a3731ed1d4e7fb21292ad",
+      "foundation.css": "e8cfad3ad6bb9e8aaf771e444b5b7f619b10151b40113ad97b2d2ab493e2325f",
+      "layout.css": "0c9e56b0945d2631889fd1b121d8228aeb4ad37a2ab40abada1101b93a17c472",
+      "navigation.css": "a59b175649109d92f343aad859fca0dcebc8d40adcafa473e7722d8ab18dedb2",
+      "palette.css": "983995bfc59b9094d958ff95eb4f2bfd1a970998ba7eebff50ac6a79a481152e",
+      "platform.css": "53942f1692b238ec9163fc4e869888ee899608a5745f6356cfdb479756f4cc43",
+      "progress.css": "9e796e05c0bfc171727dda26bf52c88f9bd0e0766453ad5106964b99773a9765",
+      "selection.css": "eba426f371fecfb0929f9a54b479ece86c38cc4b09fa67d711e01b6e336002fb",
+      "surfaces.css": "a9b27967973d06a9f7bcd845b5092bd44d588e00e5590f6ab36c01c459a7c28e",
+      "typography.css": "0a064b52520922dbc0c50119a337f241a80216836ae1c701ad025f613318143b"
+    }
+  },
+  "bundle": {
+    "file": "bundle.tar",
+    "sha256": "9f6240e6dd99bee37310f01a109e82e02fb13891ecbf19f94f458c65109c4aac"
+  },
+  "commit": "fa33cc6546c240a61eff8e6c154dce97750851e9",
+  "dependencies": {
+    "ziran/color": {
+      "commit": "ac8aaa860692715040d17f25ebd1110fd06f1f13",
+      "source": "sibling:color"
+    },
+    "ziran/text": {
+      "commit": "4d814fcd8f345ebd25f79f3fe3cd68f0f2e39326",
+      "source": "sibling:text"
+    },
+    "ziran/theme": {
+      "commit": "1fd531b1cb30c6f803ff2f120ae22b8200999d00",
+      "source": "sibling:theme"
+    },
+    "ziran/ui": {
+      "commit": "ca810c59c6186ab765d3dcaec1dca39c8bcc8d7c",
+      "source": "sibling:ui"
+    }
+  },
+  "dirty": false,
+  "entries": {
+    "accordion": {
+      "api": {
+        "entry": -1,
+        "functions": 16,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "Accordion",
+                "type": "(arg0: { \"children\"?: unknown; \"disabled\"?: () => boolean; \"onChange\": (arg0: boolean) => void; \"expanded\": () => boolean; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "accordion.tsx"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "accordion.zx",
+      "interface": "accordion.zx.d.ts",
+      "interface_sha256": "b8aee046efde37ce5d6bb7d07cc21baebd1d4c96319c8f9ca799a35530c7fbef",
+      "kind": "library",
+      "sha256": "c976ed1cbd66357235fbaab56e2d7be6e600425d72f4005d2451b1c496de07f7",
+      "source": "accordion.tsx"
+    },
+    "checkbox": {
+      "api": {
+        "entry": -1,
+        "functions": 16,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "Checkbox",
+                "type": "(arg0: { \"className\"?: string; \"value\"?: string; \"name\"?: string; \"onChange\"?: (arg0: boolean) => void; \"required\"?: boolean; \"disabled\"?: () => boolean; \"indeterminate\"?: () => boolean; \"defaultChecked\"?: boolean; \"checked\"?: () => boolean; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "checkbox.tsx"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "checkbox.zx",
+      "interface": "checkbox.zx.d.ts",
+      "interface_sha256": "193581ffd33f32fcb3cfb2b5bb2ac66a1a79f9055995b10b858b50af7e3b671f",
+      "kind": "library",
+      "sha256": "368132e1ed8efc89d2339d9e2e77c26f9d76715e412600c57e919ba7b953577f",
+      "source": "checkbox.tsx"
+    },
+    "circular-progress": {
+      "api": {
+        "entry": -1,
+        "functions": 36,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "circularProgressFrame",
+                "type": "(arg0: number) => { \"rotation\": number; \"percent\": number; } | void"
+              },
+              {
+                "name": "linearProgressFrame",
+                "type": "(arg0: number, arg1?: boolean | void) => { \"after\": number; \"bar\": number; \"before\": number; } | void"
+              },
+              {
+                "name": "circularProgressPath",
+                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => string | void"
+              },
+              {
+                "name": "bufferedProgressValue",
+                "type": "(arg0: number, arg1: number, arg2?: number | void, arg3?: number | void) => { \"buffer\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; \"progress\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; } | void"
+              },
+              {
+                "name": "progressValue",
+                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; } | void"
+              }
+            ],
+            "id": "progress.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "animationClock",
+                "type": "() => { \"frame\": (arg0: number) => void; \"elapsed\": () => number; }"
+              }
+            ],
+            "id": "../ui/animation.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "CircularProgress",
+                "type": "(arg0: { \"className\"?: string; \"valueText\"?: () => string; \"track\"?: boolean; \"thickness\"?: number | () => number; \"size\"?: number | () => number; \"max\"?: number; \"min\"?: number; \"value\"?: () => number; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "circular-progress.tsx"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "circular-progress.zx",
+      "interface": "circular-progress.zx.d.ts",
+      "interface_sha256": "6ff962ad278e224cdab475371e7f426c67db13cb648d1a4cf6ee2a332d74f81e",
+      "kind": "library",
+      "sha256": "170cbfea3b7ce4a22a85e446ba5f903e4fe79b5ef0db76a3d183065051e54c31",
+      "source": "circular-progress.tsx"
+    },
+    "colors": {
+      "api": {
+        "entry": -1,
+        "functions": 12,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "rgb",
+                "type": "(arg0: number, arg1: number, arg2: number) => string"
+              }
+            ],
+            "id": "../color/rgb.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "createPalette",
+                "type": "(arg0: string, arg1?: boolean | void) => { \"pressed\": string; \"hover\": string; \"onContainer\": string; \"container\": string; \"contrast\": string; \"dark\": string; \"light\": string; \"main\": string; } | void"
+              },
+              {
+                "name": "contrastText",
+                "type": "(arg0: string) => string"
+              },
+              {
+                "name": "contrastRatio",
+                "type": "(arg0: string, arg1: string) => number"
+              },
+              {
+                "name": "luminance",
+                "type": "(arg0: string) => number"
+              },
+              {
+                "name": "mixColor",
+                "type": "(arg0: string, arg1: string, arg2: number) => string"
+              },
+              {
+                "name": "normalizeColor",
+                "type": "(arg0: string) => string"
+              }
+            ],
+            "id": "colors.ts"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "colors.zx",
+      "interface": "colors.zx.d.ts",
+      "interface_sha256": "3a08b94568d324136de53f0207db371ea2804d856e3528da631f4b770966224b",
+      "kind": "library",
+      "sha256": "ef9479919ec4b0358793c846afa61c92d8dfa6adc36564e43bc5e400ec572fa0",
+      "source": "colors.ts"
+    },
+    "linear-progress": {
+      "api": {
+        "entry": -1,
+        "functions": 32,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "circularProgressFrame",
+                "type": "(arg0: number) => { \"rotation\": number; \"percent\": number; } | void"
+              },
+              {
+                "name": "linearProgressFrame",
+                "type": "(arg0: number, arg1?: boolean | void) => { \"after\": number; \"bar\": number; \"before\": number; } | void"
+              },
+              {
+                "name": "circularProgressPath",
+                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => string | void"
+              },
+              {
+                "name": "bufferedProgressValue",
+                "type": "(arg0: number, arg1: number, arg2?: number | void, arg3?: number | void) => { \"buffer\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; \"progress\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; } | void"
+              },
+              {
+                "name": "progressValue",
+                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; } | void"
+              }
+            ],
+            "id": "progress.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "animationClock",
+                "type": "() => { \"frame\": (arg0: number) => void; \"elapsed\": () => number; }"
+              }
+            ],
+            "id": "../ui/animation.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "LinearProgress",
+                "type": "(arg0: { \"className\"?: string; \"valueText\"?: () => string; \"reverse\"?: boolean; \"buffer\"?: () => number; \"max\"?: number; \"min\"?: number; \"value\"?: () => number; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "linear-progress.tsx"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "linear-progress.zx",
+      "interface": "linear-progress.zx.d.ts",
+      "interface_sha256": "9af4c728d8430617a9c24fb2705c9ede6b3118dd12833d5532cfc90363d7869a",
+      "kind": "library",
+      "sha256": "4de5c757f428184785613592341e5ef98fcbe1454a2775e4a54b23c554986bab",
+      "source": "linear-progress.tsx"
+    },
+    "menu": {
+      "api": {
+        "entry": -1,
+        "functions": 49,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "Popover",
+                "type": "(arg0: { \"children\"?: unknown; \"className\"?: string; \"width\"?: number | () => number; \"placement\"?: \"bottom-start\" | \"bottom-end\" | \"top-start\" | \"top-end\"; \"onClose\": () => void; \"open\": () => boolean; \"position\"?: () => { \"y\": number; \"x\": number; }; \"anchor\"?: string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "../ui/popover.tsx"
+          },
+          {
+            "exports": [
+              {
+                "name": "integer",
+                "type": "(arg0: string) => number"
+              },
+              {
+                "name": "equalIgnoringCase",
+                "type": "(arg0: string, arg1: string) => boolean"
+              },
+              {
+                "name": "trim",
+                "type": "(arg0: string) => string"
+              }
+            ],
+            "id": "../text/ascii.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "Menu",
+                "type": "(arg0: { \"triggerClassName\"?: string; \"className\"?: string; \"width\"?: number; \"placement\"?: \"bottom-start\" | \"bottom-end\" | \"top-start\" | \"top-end\"; \"disabled\"?: () => boolean; \"onSelect\": (arg0: string) => void; \"onOpenChange\": (arg0: boolean) => void; \"open\": () => boolean; \"items\": () => Array<{ \"checked\"?: boolean; \"kind\"?: \"action\" | \"checkbox\" | \"radio\" | \"separator\"; \"disabled\"?: boolean; \"label\": string; \"id\": string; }>; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "menu.tsx"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "menu.zx",
+      "interface": "menu.zx.d.ts",
+      "interface_sha256": "11a09a09908855a91d1f049d9f8f20854ed2bef52f845b8d6a44bb37a27cea03",
+      "kind": "library",
+      "sha256": "4631cdcaba465e309817d29bed19621f3e4ae935dd2374544965eb3c444a42a9",
+      "source": "menu.tsx"
+    },
+    "progress": {
+      "api": {
+        "entry": -1,
+        "functions": 6,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "circularProgressFrame",
+                "type": "(arg0: number) => { \"rotation\": number; \"percent\": number; } | void"
+              },
+              {
+                "name": "linearProgressFrame",
+                "type": "(arg0: number, arg1?: boolean | void) => { \"after\": number; \"bar\": number; \"before\": number; } | void"
+              },
+              {
+                "name": "circularProgressPath",
+                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => string | void"
+              },
+              {
+                "name": "bufferedProgressValue",
+                "type": "(arg0: number, arg1: number, arg2?: number | void, arg3?: number | void) => { \"buffer\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; \"progress\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; } | void"
+              },
+              {
+                "name": "progressValue",
+                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; } | void"
+              }
+            ],
+            "id": "progress.ts"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "progress.zx",
+      "interface": "progress.zx.d.ts",
+      "interface_sha256": "6d8e78e5b2a272c79afaa7f48e9b74e1b27e9b596ffc32e3e0237d1c70a2653b",
+      "kind": "library",
+      "sha256": "4a505e30866dda047520f92957670cab835cc5ed713e223aaca5dd99cf8ecc0f",
+      "source": "progress.ts"
+    },
+    "radio-group": {
+      "api": {
+        "entry": -1,
+        "functions": 23,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "RadioGroup",
+                "type": "(arg0: { \"className\"?: string; \"name\"?: string; \"row\"?: boolean; \"required\"?: boolean; \"disabled\"?: () => boolean; \"onChange\": (arg0: string) => void; \"value\": () => string; \"items\": () => Array<{ \"disabled\"?: boolean; \"label\": string; \"id\": string; }>; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "radio-group.tsx"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "radio-group.zx",
+      "interface": "radio-group.zx.d.ts",
+      "interface_sha256": "8357d36922ee8e1f8f843940ddd80d5c83a52e0659f021799f38f00e626d5a85",
+      "kind": "library",
+      "sha256": "241d4bceedbb545bd0e5269ec133f3b5346e676535f8a1af46118b28d87cb1cc",
+      "source": "radio-group.tsx"
+    },
+    "slider": {
+      "api": {
+        "entry": -1,
+        "functions": 14,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "Slider",
+                "type": "(arg0: { \"valueText\"?: () => string; \"className\"?: string; \"name\"?: string; \"step\"?: number | \"any\"; \"max\"?: number; \"min\"?: number; \"disabled\"?: () => boolean; \"onCommit\"?: (arg0: string) => void; \"onChange\": (arg0: string) => void; \"value\": () => string | number; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "slider.tsx"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "slider.zx",
+      "interface": "slider.zx.d.ts",
+      "interface_sha256": "7ba1e0f2f8b32270addfbe3bbe30fd922e89cdf11cf89b68fd1911f3ad884f17",
+      "kind": "library",
+      "sha256": "0cf5e0294427be4cdb9c7b6f9a00a6bcc24543eb83ec440936af286c98bda62d",
+      "source": "slider.tsx"
+    },
+    "switch": {
+      "api": {
+        "entry": -1,
+        "functions": 7,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "Switch",
+                "type": "(arg0: { \"onChange\": (arg0: boolean) => void; \"disabled\"?: () => boolean; \"checked\": () => boolean; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "switch.tsx"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "switch.zx",
+      "interface": "switch.zx.d.ts",
+      "interface_sha256": "01604d824d88592248e59ac8abdcf5dbefc90f1239b5a2247daf26744b35b266",
+      "kind": "library",
+      "sha256": "a4e34c8e91a6c048414587740e44ed1ab3c7021d425484e511ee914c20606178",
+      "source": "switch.tsx"
+    },
+    "system": {
+      "api": {
+        "entry": -1,
+        "functions": 36,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "mergeObject",
+                "type": "(arg0: { [key: string]: unknown; }, arg1: { [key: string]: unknown; }) => { [key: string]: unknown; }"
+              },
+              {
+                "name": "copyObject",
+                "type": "(arg0: { [key: string]: unknown; }) => { [key: string]: unknown; }"
+              },
+              {
+                "name": "isObject",
+                "type": "(arg0: unknown) => boolean"
+              }
+            ],
+            "id": "../json/json.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "readSystemTheme",
+                "type": "() => { \"theme\": { \"metrics\": { \"fieldPaddingY\": number; \"fieldPaddingX\": number; \"fieldHeight\": number; \"buttonPaddingY\": number; \"buttonPaddingX\": number; \"buttonHeight\": number; }; \"colors\": { \"disabledText\": string; \"selectionText\": string; \"selection\": string; \"accentText\": string; \"accent\": string; \"border\": string; \"fieldText\": string; \"field\": string; \"surfaceText\": string; \"surfaceRaised\": string; \"surfaceContainer\": string; \"surface\": string; \"text\": string; \"window\": string; }; \"fontWeight\": number; \"fontSize\": number; \"fontFamily\": string; \"reducedMotion\": boolean; \"highContrast\": boolean; \"mode\": \"light\" | \"dark\"; \"name\": string; \"source\": \"gtk\" | \"android\" | \"browser\"; }; \"state\": \"ready\"; } | { \"error\": \"unavailable\" | \"protocol\"; \"state\": \"error\"; }"
+              },
+              {
+                "name": "parseSystemTheme",
+                "type": "(arg0: string) => { \"theme\": { \"metrics\": { \"fieldPaddingY\": number; \"fieldPaddingX\": number; \"fieldHeight\": number; \"buttonPaddingY\": number; \"buttonPaddingX\": number; \"buttonHeight\": number; }; \"colors\": { \"disabledText\": string; \"selectionText\": string; \"selection\": string; \"accentText\": string; \"accent\": string; \"border\": string; \"fieldText\": string; \"field\": string; \"surfaceText\": string; \"surfaceRaised\": string; \"surfaceContainer\": string; \"surface\": string; \"text\": string; \"window\": string; }; \"fontWeight\": number; \"fontSize\": number; \"fontFamily\": string; \"reducedMotion\": boolean; \"highContrast\": boolean; \"mode\": \"light\" | \"dark\"; \"name\": string; \"source\": \"gtk\" | \"android\" | \"browser\"; }; \"state\": \"ready\"; } | { \"error\": \"unavailable\" | \"protocol\"; \"state\": \"error\"; }"
+              }
+            ],
+            "id": "../theme/system.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "rgb",
+                "type": "(arg0: number, arg1: number, arg2: number) => string"
+              }
+            ],
+            "id": "../color/rgb.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "createPalette",
+                "type": "(arg0: string, arg1?: boolean | void) => { \"pressed\": string; \"hover\": string; \"onContainer\": string; \"container\": string; \"contrast\": string; \"dark\": string; \"light\": string; \"main\": string; } | void"
+              },
+              {
+                "name": "contrastText",
+                "type": "(arg0: string) => string"
+              },
+              {
+                "name": "contrastRatio",
+                "type": "(arg0: string, arg1: string) => number"
+              },
+              {
+                "name": "luminance",
+                "type": "(arg0: string) => number"
+              },
+              {
+                "name": "mixColor",
+                "type": "(arg0: string, arg1: string, arg2: number) => string"
+              },
+              {
+                "name": "normalizeColor",
+                "type": "(arg0: string) => string"
+              }
+            ],
+            "id": "colors.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "spacing",
+                "type": "(arg0: { \"spacing\": number; \"style\": string; \"className\": string; }, arg1: number, arg2?: number | void, arg3?: number | void, arg4?: number | void) => string"
+              },
+              {
+                "name": "createTheme",
+                "type": "(arg0?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | void) => { \"spacing\": number; \"style\": string; \"className\": string; } | void"
+              }
+            ],
+            "id": "theme.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "systemTheme",
+                "type": "(arg0?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | void) => { \"style\": () => \"visibility:hidden\" | string; \"className\": () => \"mui\" | string; \"ready\": () => boolean; \"frame\": (arg0: number) => boolean; \"theme\": { \"value\": { \"spacing\": number; \"style\": string; \"className\": string; } | void; }; \"result\": { \"value\": { \"theme\": { \"metrics\": { \"fieldPaddingY\": number; \"fieldPaddingX\": number; \"fieldHeight\": number; \"buttonPaddingY\": number; \"buttonPaddingX\": number; \"buttonHeight\": number; }; \"colors\": { \"disabledText\": string; \"selectionText\": string; \"selection\": string; \"accentText\": string; \"accent\": string; \"border\": string; \"fieldText\": string; \"field\": string; \"surfaceText\": string; \"surfaceRaised\": string; \"surfaceContainer\": string; \"surface\": string; \"text\": string; \"window\": string; }; \"fontWeight\": number; \"fontSize\": number; \"fontFamily\": string; \"reducedMotion\": boolean; \"highContrast\": boolean; \"mode\": \"light\" | \"dark\"; \"name\": string; \"source\": \"gtk\" | \"android\" | \"browser\"; }; \"state\": \"ready\"; } | { \"error\": \"unavailable\" | \"protocol\"; \"state\": \"error\"; }; }; }"
+              },
+              {
+                "name": "fromSystemTheme",
+                "type": "(arg0: { \"metrics\": { \"fieldPaddingY\": number; \"fieldPaddingX\": number; \"fieldHeight\": number; \"buttonPaddingY\": number; \"buttonPaddingX\": number; \"buttonHeight\": number; }; \"colors\": { \"disabledText\": string; \"selectionText\": string; \"selection\": string; \"accentText\": string; \"accent\": string; \"border\": string; \"fieldText\": string; \"field\": string; \"surfaceText\": string; \"surfaceRaised\": string; \"surfaceContainer\": string; \"surface\": string; \"text\": string; \"window\": string; }; \"fontWeight\": number; \"fontSize\": number; \"fontFamily\": string; \"reducedMotion\": boolean; \"highContrast\": boolean; \"mode\": \"light\" | \"dark\"; \"name\": string; \"source\": \"gtk\" | \"android\" | \"browser\"; }, arg1?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | void) => { \"spacing\": number; \"style\": string; \"className\": string; } | void"
+              }
+            ],
+            "id": "system.ts"
+          }
+        ],
+        "services": [
+          "theme"
+        ],
+        "view": -1
+      },
+      "file": "system.zx",
+      "interface": "system.zx.d.ts",
+      "interface_sha256": "b46e781e16133f7b1e029e114596437921707820aeb4ff0ad626f3b318e4b937",
+      "kind": "library",
+      "sha256": "5748b83021fe2a435d3d15256326f1262c13a8f09950d4a7f9472028ecea8991",
+      "source": "system.ts"
+    },
+    "tabs": {
+      "api": {
+        "entry": -1,
+        "functions": 25,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "TabPanel",
+                "type": "(arg0: { \"children\"?: unknown; \"selected\": () => string; \"value\": string; \"tabs\": string; }) => import(\"ziran\").Element"
+              },
+              {
+                "name": "Tabs",
+                "type": "(arg0: { \"activation\"?: \"automatic\" | \"manual\"; \"orientation\"?: \"horizontal\" | \"vertical\"; \"onChange\": (arg0: string) => void; \"value\": () => string; \"items\": () => Array<{ \"disabled\"?: boolean; \"label\": string; \"id\": string; }>; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "tabs.tsx"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "tabs.zx",
+      "interface": "tabs.zx.d.ts",
+      "interface_sha256": "34df8149c09ff960ad26bfb8fa6d7126500921d8e479613dfbbbabfecc5a70c5",
+      "kind": "library",
+      "sha256": "6b470ee8d6033f735a59339473eb34f964a643837a5515c8efb7b280aeffaa7e",
+      "source": "tabs.tsx"
+    },
+    "theme": {
+      "api": {
+        "entry": -1,
+        "functions": 17,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "rgb",
+                "type": "(arg0: number, arg1: number, arg2: number) => string"
+              }
+            ],
+            "id": "../color/rgb.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "createPalette",
+                "type": "(arg0: string, arg1?: boolean | void) => { \"pressed\": string; \"hover\": string; \"onContainer\": string; \"container\": string; \"contrast\": string; \"dark\": string; \"light\": string; \"main\": string; } | void"
+              },
+              {
+                "name": "contrastText",
+                "type": "(arg0: string) => string"
+              },
+              {
+                "name": "contrastRatio",
+                "type": "(arg0: string, arg1: string) => number"
+              },
+              {
+                "name": "luminance",
+                "type": "(arg0: string) => number"
+              },
+              {
+                "name": "mixColor",
+                "type": "(arg0: string, arg1: string, arg2: number) => string"
+              },
+              {
+                "name": "normalizeColor",
+                "type": "(arg0: string) => string"
+              }
+            ],
+            "id": "colors.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "spacing",
+                "type": "(arg0: { \"spacing\": number; \"style\": string; \"className\": string; }, arg1: number, arg2?: number | void, arg3?: number | void, arg4?: number | void) => string"
+              },
+              {
+                "name": "createTheme",
+                "type": "(arg0?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | void) => { \"spacing\": number; \"style\": string; \"className\": string; } | void"
+              }
+            ],
+            "id": "theme.ts"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "theme.zx",
+      "interface": "theme.zx.d.ts",
+      "interface_sha256": "968acb763541e01f433a39ef50d097266d26d91ec7bb1d2ec670306259d5bf4d",
+      "kind": "library",
+      "sha256": "cd3dc3506a236c5f7b1f9e02a82710fcab88b88b319b56707d33ae177ed05d16",
+      "source": "theme.ts"
+    }
+  },
+  "format": 1,
+  "name": "ziran/mui",
+  "toolchain": {
+    "commit": "729d38c37d32d2508a46aa01551d04629ce0c31f",
+    "compiler_sha256": "9e5a987985393a644c3b7581817c11b4aa3708e283c6c0fe6d95170ae169230a",
+    "repository": "ziran/tao",
+    "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
+  }
+}
