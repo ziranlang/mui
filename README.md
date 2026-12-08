@@ -1,5 +1,9 @@
 # mui — Material UI theme
 
+The independent [Material UI repository](https://git.waozi.xyz/ziran/mui) is
+pinned here as a Git submodule. This directory is its canonical working
+checkout; the enclosing Ziran SDK provides compilation and the optional UI host.
+
 An optional, app-independent theme for browser, Linux and Android ZX apps. It
 contains CSS resources and small, separately imported theme helpers, without a
 React runtime, service, icon library or Cairo dependency. Headless programs can
