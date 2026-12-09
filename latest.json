@@ -19,7 +19,7 @@
     "file": "bundle.tar",
     "sha256": "535c655feb0800c2d96efd416779b3226f5a205de83aef7b088d28a86e49f72f"
   },
-  "commit": "2d32e79ddfabb925117b032503c5a27838cbd79b",
+  "commit": "514348de3c8683efbcffc50b6505a4dd991cd4eb",
   "dependencies": {
     "ziran/color": {
       "commit": "4fed13d5db5dc3dec2e6c54fed4c771304025882",
@@ -30,19 +30,19 @@
       "source": "sibling:i18n"
     },
     "ziran/icons": {
-      "commit": "1fc92e36f08a6ec135ffb6a437d19bb20684508a",
+      "commit": "6b9586c44cdefd91fde3300770d6282006d16ddb",
       "source": "sibling:icons"
     },
     "ziran/text": {
-      "commit": "b1f8fbe9aff8fa70c0df565beadf3834c3efc59d",
+      "commit": "699ee8292af78b2b8082451f0dcec05cf83e5349",
       "source": "sibling:text"
     },
     "ziran/theme": {
-      "commit": "6355da04726b48fcabc8ee0575c846037b5b42ff",
+      "commit": "3fb489faa41ae8e6de4281a47f55fdc7e9249dd2",
       "source": "sibling:theme"
     },
     "ziran/ui": {
-      "commit": "c486be1ba61c6d788160478b5bd94671f8af4b8a",
+      "commit": "4beba1e7da74e5dd42c3df561578ee2a38cc0869",
       "source": "sibling:ui"
     }
   },
@@ -107,23 +107,23 @@
             "exports": [
               {
                 "name": "circularProgressFrame",
-                "type": "(arg0: number) => { \"rotation\": number; \"percent\": number; } | void"
+                "type": "(arg0: number) => { \"rotation\": number; \"percent\": number; } | undefined"
               },
               {
                 "name": "linearProgressFrame",
-                "type": "(arg0: number, arg1?: boolean | void) => { \"after\": number; \"bar\": number; \"before\": number; } | void"
+                "type": "(arg0: number, arg1?: boolean | undefined) => { \"after\": number; \"bar\": number; \"before\": number; } | undefined"
               },
               {
                 "name": "circularProgressPath",
-                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => string | void"
+                "type": "(arg0: number, arg1?: number | undefined, arg2?: number | undefined) => string | undefined"
               },
               {
                 "name": "bufferedProgressValue",
-                "type": "(arg0: number, arg1: number, arg2?: number | void, arg3?: number | void) => { \"buffer\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; \"progress\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; } | void"
+                "type": "(arg0: number, arg1: number, arg2?: number | undefined, arg3?: number | undefined) => { \"buffer\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; \"progress\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; } | undefined"
               },
               {
                 "name": "progressValue",
-                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; } | void"
+                "type": "(arg0: number, arg1?: number | undefined, arg2?: number | undefined) => { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; } | undefined"
               }
             ],
             "id": "progress.ts"
@@ -154,7 +154,7 @@
       "interface": "circular-progress.zx.d.ts",
       "interface_sha256": "cb448c45a09c7545b57deb68a85c25a42efb2cf8b2125a60eda562e8f5ffb851",
       "kind": "library",
-      "sha256": "832fff5bb5579a5c556997a7e6f25a2b9c5a4acb77ea4aca36e354a1d5425526",
+      "sha256": "20e655a5964609a16f192640b1a8a456ebb703eb21800823049c1b5fb924a681",
       "source": "circular-progress.tsx"
     },
     "colors": {
@@ -175,7 +175,7 @@
             "exports": [
               {
                 "name": "createPalette",
-                "type": "(arg0: string, arg1?: boolean | void) => { \"pressed\": string; \"hover\": string; \"onContainer\": string; \"container\": string; \"contrast\": string; \"dark\": string; \"light\": string; \"main\": string; } | void"
+                "type": "(arg0: string, arg1?: boolean | undefined) => { \"pressed\": string; \"hover\": string; \"onContainer\": string; \"container\": string; \"contrast\": string; \"dark\": string; \"light\": string; \"main\": string; } | undefined"
               },
               {
                 "name": "contrastText",
@@ -206,9 +206,9 @@
       },
       "file": "colors.zx",
       "interface": "colors.zx.d.ts",
-      "interface_sha256": "832b61646fa826d893a6df7a6b9fb787e4e44846c31955cf1860efe2f0a996ff",
+      "interface_sha256": "de7123e60554b2f669f03cbe38b5a0c870743e992810446375df54a9004ed6ec",
       "kind": "library",
-      "sha256": "f7b5f4a2edda521a759fcb015ce6c6de13cfc16bae6b78f2ff5c028bd1243f5c",
+      "sha256": "659d226ea63d00ac5c476e602f01254f8664c85f5509aa40ce69f2858ca8a596",
       "source": "colors.ts"
     },
     "language-menu": {
@@ -220,11 +220,11 @@
             "exports": [
               {
                 "name": "iconNamed",
-                "type": "(arg0: string) => { \"height\": number; \"width\": number; \"y\": number; \"x\": number; \"image\": { \"mime\": string; \"__ziranResource\": number; }; \"name\": string; \"id\": number; } | void"
+                "type": "(arg0: string) => { \"height\": number; \"width\": number; \"y\": number; \"x\": number; \"image\": { \"mime\": string; \"__ziranResource\": number; }; \"name\": string; \"id\": number; } | undefined"
               },
               {
                 "name": "icon",
-                "type": "(arg0: number) => { \"height\": number; \"width\": number; \"y\": number; \"x\": number; \"image\": { \"mime\": string; \"__ziranResource\": number; }; \"name\": string; \"id\": number; } | void"
+                "type": "(arg0: number) => { \"height\": number; \"width\": number; \"y\": number; \"x\": number; \"image\": { \"mime\": string; \"__ziranResource\": number; }; \"name\": string; \"id\": number; } | undefined"
               },
               {
                 "name": "icons",
@@ -311,7 +311,7 @@
       "interface": "language-menu.zx.d.ts",
       "interface_sha256": "6beb78bbce46abc57a15a0ff52ab17939bfaedff8c1389526ffe4b3bdac040c6",
       "kind": "library",
-      "sha256": "927f6ba46b0a9cfa6ae52653c875c1e615434769bfc662557c391475f40c8f77",
+      "sha256": "7b7c6ab29b6b97899fabf2285a41465ea032596fcc202065b0bd8ff7c77ab83c",
       "source": "language-menu.tsx"
     },
     "linear-progress": {
@@ -323,23 +323,23 @@
             "exports": [
               {
                 "name": "circularProgressFrame",
-                "type": "(arg0: number) => { \"rotation\": number; \"percent\": number; } | void"
+                "type": "(arg0: number) => { \"rotation\": number; \"percent\": number; } | undefined"
               },
               {
                 "name": "linearProgressFrame",
-                "type": "(arg0: number, arg1?: boolean | void) => { \"after\": number; \"bar\": number; \"before\": number; } | void"
+                "type": "(arg0: number, arg1?: boolean | undefined) => { \"after\": number; \"bar\": number; \"before\": number; } | undefined"
               },
               {
                 "name": "circularProgressPath",
-                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => string | void"
+                "type": "(arg0: number, arg1?: number | undefined, arg2?: number | undefined) => string | undefined"
               },
               {
                 "name": "bufferedProgressValue",
-                "type": "(arg0: number, arg1: number, arg2?: number | void, arg3?: number | void) => { \"buffer\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; \"progress\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; } | void"
+                "type": "(arg0: number, arg1: number, arg2?: number | undefined, arg3?: number | undefined) => { \"buffer\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; \"progress\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; } | undefined"
               },
               {
                 "name": "progressValue",
-                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; } | void"
+                "type": "(arg0: number, arg1?: number | undefined, arg2?: number | undefined) => { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; } | undefined"
               }
             ],
             "id": "progress.ts"
@@ -370,7 +370,7 @@
       "interface": "linear-progress.zx.d.ts",
       "interface_sha256": "9af4c728d8430617a9c24fb2705c9ede6b3118dd12833d5532cfc90363d7869a",
       "kind": "library",
-      "sha256": "4de5c757f428184785613592341e5ef98fcbe1454a2775e4a54b23c554986bab",
+      "sha256": "6bf6362ac15a347acf5167896892d02ea299ff0627ca5858815881cc2307b65a",
       "source": "linear-progress.tsx"
     },
     "menu": {
@@ -433,23 +433,23 @@
             "exports": [
               {
                 "name": "circularProgressFrame",
-                "type": "(arg0: number) => { \"rotation\": number; \"percent\": number; } | void"
+                "type": "(arg0: number) => { \"rotation\": number; \"percent\": number; } | undefined"
               },
               {
                 "name": "linearProgressFrame",
-                "type": "(arg0: number, arg1?: boolean | void) => { \"after\": number; \"bar\": number; \"before\": number; } | void"
+                "type": "(arg0: number, arg1?: boolean | undefined) => { \"after\": number; \"bar\": number; \"before\": number; } | undefined"
               },
               {
                 "name": "circularProgressPath",
-                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => string | void"
+                "type": "(arg0: number, arg1?: number | undefined, arg2?: number | undefined) => string | undefined"
               },
               {
                 "name": "bufferedProgressValue",
-                "type": "(arg0: number, arg1: number, arg2?: number | void, arg3?: number | void) => { \"buffer\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; \"progress\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; } | void"
+                "type": "(arg0: number, arg1: number, arg2?: number | undefined, arg3?: number | undefined) => { \"buffer\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; \"progress\": { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; }; } | undefined"
               },
               {
                 "name": "progressValue",
-                "type": "(arg0: number, arg1?: number | void, arg2?: number | void) => { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; } | void"
+                "type": "(arg0: number, arg1?: number | undefined, arg2?: number | undefined) => { \"percent\": number; \"max\": number; \"min\": number; \"value\": number; } | undefined"
               }
             ],
             "id": "progress.ts"
@@ -460,9 +460,9 @@
       },
       "file": "progress.zx",
       "interface": "progress.zx.d.ts",
-      "interface_sha256": "54bfa6e7c1c0a5efe694ccb13226fd8eb4bbfe8a737941bcc634f6ba437d0caa",
+      "interface_sha256": "83db9f2d7bf49e3fb810aeabec41081c17c8c03d4ca197f0525792d8328ef62a",
       "kind": "library",
-      "sha256": "4a505e30866dda047520f92957670cab835cc5ed713e223aaca5dd99cf8ecc0f",
+      "sha256": "15434cbbda3970ce31ffe64fbd3471f2e00f8855101fc288c5ed495a75d71646",
       "source": "progress.ts"
     },
     "radio-group": {
@@ -557,7 +557,7 @@
               },
               {
                 "name": "isObject",
-                "type": "(arg0: unknown) => boolean"
+                "type": "(arg0: unknown) => arg0 is { [key: string]: unknown; }"
               }
             ],
             "id": "../json/json.ts"
@@ -588,7 +588,7 @@
             "exports": [
               {
                 "name": "createPalette",
-                "type": "(arg0: string, arg1?: boolean | void) => { \"pressed\": string; \"hover\": string; \"onContainer\": string; \"container\": string; \"contrast\": string; \"dark\": string; \"light\": string; \"main\": string; } | void"
+                "type": "(arg0: string, arg1?: boolean | undefined) => { \"pressed\": string; \"hover\": string; \"onContainer\": string; \"container\": string; \"contrast\": string; \"dark\": string; \"light\": string; \"main\": string; } | undefined"
               },
               {
                 "name": "contrastText",
@@ -617,11 +617,11 @@
             "exports": [
               {
                 "name": "spacing",
-                "type": "(arg0: { \"spacing\": number; \"style\": string; \"className\": string; }, arg1: number, arg2?: number | void, arg3?: number | void, arg4?: number | void) => string"
+                "type": "(arg0: { \"spacing\": number; \"style\": string; \"className\": string; }, arg1: number, arg2?: number | undefined, arg3?: number | undefined, arg4?: number | undefined) => string"
               },
               {
                 "name": "createTheme",
-                "type": "(arg0?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | void) => { \"spacing\": number; \"style\": string; \"className\": string; } | void"
+                "type": "(arg0?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | undefined) => { \"spacing\": number; \"style\": string; \"className\": string; } | undefined"
               }
             ],
             "id": "theme.ts"
@@ -630,11 +630,11 @@
             "exports": [
               {
                 "name": "systemTheme",
-                "type": "(arg0?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | void) => { \"style\": () => \"visibility:hidden\" | string; \"className\": () => \"mui\" | string; \"ready\": () => boolean; \"frame\": (arg0: number) => boolean; \"theme\": { \"value\": { \"spacing\": number; \"style\": string; \"className\": string; } | void; }; \"result\": { \"value\": { \"theme\": { \"metrics\": { \"fieldPaddingY\": number; \"fieldPaddingX\": number; \"fieldHeight\": number; \"buttonPaddingY\": number; \"buttonPaddingX\": number; \"buttonHeight\": number; }; \"colors\": { \"disabledText\": string; \"selectionText\": string; \"selection\": string; \"accentText\": string; \"accent\": string; \"border\": string; \"fieldText\": string; \"field\": string; \"surfaceText\": string; \"surfaceRaised\": string; \"surfaceContainer\": string; \"surface\": string; \"text\": string; \"window\": string; }; \"fontWeight\": number; \"fontSize\": number; \"fontFamily\": string; \"reducedMotion\": boolean; \"highContrast\": boolean; \"mode\": \"light\" | \"dark\"; \"name\": string; \"source\": \"gtk\" | \"android\" | \"browser\"; }; \"state\": \"ready\"; } | { \"error\": \"unavailable\" | \"protocol\"; \"state\": \"error\"; }; }; }"
+                "type": "(arg0?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | undefined) => { \"style\": () => \"visibility:hidden\" | string; \"className\": () => \"mui\" | string; \"ready\": () => boolean; \"frame\": (arg0: number) => boolean; \"theme\": { \"value\": { \"spacing\": number; \"style\": string; \"className\": string; } | undefined; }; \"result\": { \"value\": { \"theme\": { \"metrics\": { \"fieldPaddingY\": number; \"fieldPaddingX\": number; \"fieldHeight\": number; \"buttonPaddingY\": number; \"buttonPaddingX\": number; \"buttonHeight\": number; }; \"colors\": { \"disabledText\": string; \"selectionText\": string; \"selection\": string; \"accentText\": string; \"accent\": string; \"border\": string; \"fieldText\": string; \"field\": string; \"surfaceText\": string; \"surfaceRaised\": string; \"surfaceContainer\": string; \"surface\": string; \"text\": string; \"window\": string; }; \"fontWeight\": number; \"fontSize\": number; \"fontFamily\": string; \"reducedMotion\": boolean; \"highContrast\": boolean; \"mode\": \"light\" | \"dark\"; \"name\": string; \"source\": \"gtk\" | \"android\" | \"browser\"; }; \"state\": \"ready\"; } | { \"error\": \"unavailable\" | \"protocol\"; \"state\": \"error\"; }; }; }"
               },
               {
                 "name": "fromSystemTheme",
-                "type": "(arg0: { \"metrics\": { \"fieldPaddingY\": number; \"fieldPaddingX\": number; \"fieldHeight\": number; \"buttonPaddingY\": number; \"buttonPaddingX\": number; \"buttonHeight\": number; }; \"colors\": { \"disabledText\": string; \"selectionText\": string; \"selection\": string; \"accentText\": string; \"accent\": string; \"border\": string; \"fieldText\": string; \"field\": string; \"surfaceText\": string; \"surfaceRaised\": string; \"surfaceContainer\": string; \"surface\": string; \"text\": string; \"window\": string; }; \"fontWeight\": number; \"fontSize\": number; \"fontFamily\": string; \"reducedMotion\": boolean; \"highContrast\": boolean; \"mode\": \"light\" | \"dark\"; \"name\": string; \"source\": \"gtk\" | \"android\" | \"browser\"; }, arg1?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | void) => { \"spacing\": number; \"style\": string; \"className\": string; } | void"
+                "type": "(arg0: { \"metrics\": { \"fieldPaddingY\": number; \"fieldPaddingX\": number; \"fieldHeight\": number; \"buttonPaddingY\": number; \"buttonPaddingX\": number; \"buttonHeight\": number; }; \"colors\": { \"disabledText\": string; \"selectionText\": string; \"selection\": string; \"accentText\": string; \"accent\": string; \"border\": string; \"fieldText\": string; \"field\": string; \"surfaceText\": string; \"surfaceRaised\": string; \"surfaceContainer\": string; \"surface\": string; \"text\": string; \"window\": string; }; \"fontWeight\": number; \"fontSize\": number; \"fontFamily\": string; \"reducedMotion\": boolean; \"highContrast\": boolean; \"mode\": \"light\" | \"dark\"; \"name\": string; \"source\": \"gtk\" | \"android\" | \"browser\"; }, arg1?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | undefined) => { \"spacing\": number; \"style\": string; \"className\": string; } | undefined"
               }
             ],
             "id": "system.ts"
@@ -647,9 +647,9 @@
       },
       "file": "system.zx",
       "interface": "system.zx.d.ts",
-      "interface_sha256": "b46e781e16133f7b1e029e114596437921707820aeb4ff0ad626f3b318e4b937",
+      "interface_sha256": "2c1d5ddfbf74bdf5af611b33c6a41c7ab9a1376f296dbed91875f945e809ee2a",
       "kind": "library",
-      "sha256": "13bf349d43635ced2ef374959822ddfd049c333afaa8432894a195822b75608b",
+      "sha256": "74f27bf799d81a881f53d62b21a4d21bb16a20fff6557699b368d9c41cedf82f",
       "source": "system.ts"
     },
     "tabs": {
@@ -699,7 +699,7 @@
             "exports": [
               {
                 "name": "createPalette",
-                "type": "(arg0: string, arg1?: boolean | void) => { \"pressed\": string; \"hover\": string; \"onContainer\": string; \"container\": string; \"contrast\": string; \"dark\": string; \"light\": string; \"main\": string; } | void"
+                "type": "(arg0: string, arg1?: boolean | undefined) => { \"pressed\": string; \"hover\": string; \"onContainer\": string; \"container\": string; \"contrast\": string; \"dark\": string; \"light\": string; \"main\": string; } | undefined"
               },
               {
                 "name": "contrastText",
@@ -728,11 +728,11 @@
             "exports": [
               {
                 "name": "spacing",
-                "type": "(arg0: { \"spacing\": number; \"style\": string; \"className\": string; }, arg1: number, arg2?: number | void, arg3?: number | void, arg4?: number | void) => string"
+                "type": "(arg0: { \"spacing\": number; \"style\": string; \"className\": string; }, arg1: number, arg2?: number | undefined, arg3?: number | undefined, arg4?: number | undefined) => string"
               },
               {
                 "name": "createTheme",
-                "type": "(arg0?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | void) => { \"spacing\": number; \"style\": string; \"className\": string; } | void"
+                "type": "(arg0?: { \"typography\"?: { \"overline\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"caption\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"button\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"body1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"subtitle1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h6\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h5\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h4\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h3\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h2\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; \"h1\"?: { \"letterSpacing\"?: number; \"lineHeight\"?: number; \"weight\"?: number; \"size\"?: number; }; }; \"density\"?: \"compact\" | \"standard\" | \"comfortable\"; \"buttonRadius\"?: number; \"radius\"?: number; \"spacing\"?: number; \"palette\"?: { \"success\"?: string; \"info\"?: string; \"warning\"?: string; \"error\"?: string; \"secondary\"?: string; \"primary\"?: string; }; \"mode\"?: \"light\" | \"dark\"; } | undefined) => { \"spacing\": number; \"style\": string; \"className\": string; } | undefined"
               }
             ],
             "id": "theme.ts"
@@ -743,17 +743,17 @@
       },
       "file": "theme.zx",
       "interface": "theme.zx.d.ts",
-      "interface_sha256": "dd6b33ca35a0d3cc0c5201774ebde9fe437b0843e3e882f346a5a043e60af9ec",
+      "interface_sha256": "9c8eebed77d54f7832bb83e02d3de24beb2b58e870049a3094c23c0b035956e9",
       "kind": "library",
-      "sha256": "9055284c6962ed4fe93481fb8163da06e3c2e0e2f91f71846091abeef84e6e82",
+      "sha256": "94954d057592df49c6998a162780f2a4ef461cd9ae1705e95c030cb9075324be",
       "source": "theme.ts"
     }
   },
   "format": 1,
   "name": "ziran/mui",
   "toolchain": {
-    "commit": "39b6b8b54309910287eb9a9ae21ae36cfbe7ecb0",
-    "compiler_sha256": "8807df313b44eb0c10745836a459ab4c3150498c7eb6cc76f0befff30ca21866",
+    "commit": "62c1729ab6dea8c62a016c5e832598587e6605b0",
+    "compiler_sha256": "c76d86d2ce6106757d34e4fcce530e9e6c609cd65d0e76f847e9b61453833516",
     "repository": "ziran/tao",
     "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
   }
