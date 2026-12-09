@@ -92,6 +92,9 @@
 .mui-platform-browser button.mui-filled {
   box-shadow: none;
 }
+.mui-platform-browser button.mui-icon-button {
+  min-width: var(--mui-platform-button-height);
+}
 .mui-platform-browser :focus-visible {
   scroll-margin: 12px;
 }
