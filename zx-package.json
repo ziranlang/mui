@@ -19,6 +19,10 @@
       "source": "colors.ts",
       "kind": "library"
     },
+    "language-menu": {
+      "source": "language-menu.tsx",
+      "kind": "library"
+    },
     "linear-progress": {
       "source": "linear-progress.tsx",
       "kind": "library"
@@ -58,6 +62,8 @@
   },
   "dependencies": {
     "ziran/color": "latest",
+    "ziran/i18n": "7d8816d636f35eaf903d95f0052de232c8756167",
+    "ziran/icons": "d778c3c7c6d26c0a5c7ead0edfb8ab557a412e23",
     "ziran/text": "bc65d4ef4ee2de387714e399156c65e0d30dc2f2",
     "ziran/theme": "2e2f0aa3ef19a4d3c55b0377e18f696f85bc8e7c",
     "ziran/ui": "2589c993c916eeaa4c72549686b0dee194f7fe22"
@@ -67,6 +73,7 @@
     "controls.css",
     "foundation.css",
     "layout.css",
+    "language-menu.css",
     "navigation.css",
     "palette.css",
     "platform.css",

@@ -12,6 +12,8 @@ export interface MenuItem {
   disabled?: boolean;
   kind?: "action" | "checkbox" | "radio" | "separator";
   checked?: boolean;
+  lang?: string;
+  dir?: "ltr" | "rtl";
 }
 
 interface MenuProps {
@@ -22,8 +24,10 @@ interface MenuProps {
   onOpenChange: (open: boolean) => void;
   onSelect: (id: string) => void;
   disabled?: () => boolean;
+  trigger?: () => Element;
   placement?: PopoverPlacement;
-  width?: number;
+  width?: number | (() => number);
+  maxHeight?: number | (() => number);
   className?: string;
   triggerClassName?: string;
 }
@@ -39,6 +43,9 @@ export function Menu(props: MenuProps): Element {
       }
     }
     return false;
+  }
+  function visibleItems(): MenuItem[] {
+    return props.open() ? props.items() : [];
   }
   function itemId(id: string): string {
     return `${props.id}-item-${id}`;
@@ -64,7 +71,11 @@ export function Menu(props: MenuProps): Element {
     focus(`${props.id}-list`);
   }
   function choose(item: MenuItem): void {
-    if (item.disabled || item.kind === "separator") {
+    if (
+      (props.disabled && props.disabled()) ||
+      item.disabled ||
+      item.kind === "separator"
+    ) {
       return;
     }
     props.onSelect(item.id);
@@ -158,6 +169,8 @@ export function Menu(props: MenuProps): Element {
         id={`${props.id}-trigger`}
         type="button"
         className={props.triggerClassName ?? ""}
+        aria-label={props.label()}
+        title={props.label()}
         aria-haspopup="menu"
         aria-expanded={props.open()}
         aria-controls={`${props.id}-list`}
@@ -177,7 +190,7 @@ export function Menu(props: MenuProps): Element {
           return true;
         }}
       >
-        {props.label()}
+        {props.trigger ? props.trigger() : props.label()}
       </button>
       <Popover
         id={props.id}
@@ -193,9 +206,14 @@ export function Menu(props: MenuProps): Element {
           role="menu"
           aria-labelledby={`${props.id}-trigger`}
           tabIndex={-1}
+          style={
+            props.maxHeight === undefined
+              ? ""
+              : `max-height:${typeof props.maxHeight === "function" ? props.maxHeight() : props.maxHeight}px;overflow-y:auto`
+          }
           onKeyDown={(event) => (hasItems() ? false : move("", event))}
         >
-          {props.items().map((item) => (
+          {visibleItems().map((item) => (
             <div>
               <div
                 when={item.kind === "separator"}
@@ -207,6 +225,8 @@ export function Menu(props: MenuProps): Element {
                 id={itemId(item.id)}
                 type="button"
                 className="mui-menu-item"
+                lang={item.lang}
+                dir={item.dir}
                 role={
                   item.kind === "checkbox"
                     ? "menuitemcheckbox"
@@ -214,7 +234,9 @@ export function Menu(props: MenuProps): Element {
                       ? "menuitemradio"
                       : "menuitem"
                 }
-                aria-disabled={item.disabled ? true : false}
+                aria-disabled={
+                  item.disabled || (props.disabled && props.disabled()) ? true : false
+                }
                 aria-checked={
                   item.kind === "checkbox" || item.kind === "radio"
                     ? !!item.checked

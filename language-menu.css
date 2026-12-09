@@ -1,0 +1,27 @@
+.mui-language-menu {
+  flex-shrink: 0;
+}
+.mui-language-menu .mui-menu {
+  padding: 6px;
+  border: 1px solid var(--mui-divider);
+  border-radius: var(--mui-radius-card);
+}
+:where(.mui) .mui-language-menu button.mui-menu-item {
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--mui-radius-button);
+  text-align: start;
+}
+:where(.mui) .mui-language-menu button.mui-menu-item[aria-checked="true"] {
+  background: var(--mui-selected);
+  color: var(--mui-on-selected);
+}
+:where(.mui) .mui-language-menu button.mui-menu-item[aria-disabled="true"] {
+  background: transparent;
+  color: var(--mui-text-disabled);
+}
+.mui-language-menu .mui-menu-check {
+  flex-shrink: 0;
+  width: 20px;
+  margin: 0;
+}

@@ -5,9 +5,9 @@ pinned here as a Git submodule. This directory is its canonical working
 checkout; the enclosing Ziran SDK provides compilation and the optional UI host.
 
 An optional, app-independent theme for browser, Linux and Android ZX apps. It
-contains CSS resources and small, separately imported theme helpers, without a
-React runtime, service, icon library or Cairo dependency. Headless programs can
-use the color and theme helpers without importing styles or a UI host.
+contains CSS resources and separately imported theme and widget helpers.
+Headless programs can use the color and theme helpers without importing styles,
+icons or a UI host. Components import only the resources they use.
 
 ```tsx
 import "../../modules/mui";
@@ -451,3 +451,17 @@ provides live platform colors, fonts, contrast and motion preferences. Color
 pairs, field backgrounds, selection foregrounds and scaled type tokens reach
 all Material controls. Leave `mode` absent to follow the OS; `createTheme` remains
 a pure explicit theme constructor. Habits, Entity and Lumi use this adapter.
+
+## Language picker
+
+Import `LanguageMenu` from `mui/language-menu` for a globe icon button and an
+anchored, scrollable language menu. Pass a unique `id`, a translated `label`,
+the current numeric locale `value`, and `onChange(index)`. The picker uses the
+shared i18n catalog's stable locale indices and displays each language's own
+name, language tag and text direction. Importing this component includes its
+icon asset; headless theme helpers do not import it.
+
+The menu supports arrow keys, Home, End, Enter, Space, typeahead, Escape and
+outside dismissal. Its width and height follow the viewport and anchor. The
+optional reactive `disabled` callback blocks both opening and selecting an
+already open menu, for example while a preference write is pending.
