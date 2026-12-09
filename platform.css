@@ -84,6 +84,11 @@
 .mui-platform-browser select,
 .mui-platform-browser textarea {
   max-width: 100%;
+}
+:where(.mui-platform-browser, .mui-platform-android) button,
+:where(.mui-platform-browser, .mui-platform-android) input,
+:where(.mui-platform-browser, .mui-platform-android) select,
+:where(.mui-platform-browser, .mui-platform-android) textarea {
   transition:
     background-color var(--mui-motion-duration),
     border-color var(--mui-motion-duration),

@@ -329,8 +329,10 @@ platforms. A determinate indicator requests no frames. Removing its parent with
 `when` or hiding it with `display:none` stops animation callbacks. The pure
 `linearProgressFrame` and `circularProgressFrame` helpers expose its geometry;
 `circularProgressPath` also accepts a clockwise rotation in degrees. Buffered
-tracks are solid; dotted-buffer animation, CSS transitions and automatic system
-reduced-motion preference handling remain unimplemented.
+tracks use a solid fill. Browser and Android controls transition their surface,
+border and text colors. The platform theme sets those transition durations to
+zero when the system requests reduced motion. GTK controls use GTK's own
+appearance and motion settings.
 
 `Accordion` takes bindings for its label and expansion state and an `onChange`
 callback. Its header is an `h3` containing a normal button. Enter, Space and
