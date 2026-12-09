@@ -4,10 +4,11 @@
       "accordion.css": "0839f9762280e0e8532ca5da18fdae13041ee33470ba18c4d7c0f135bb8617f1",
       "controls.css": "9e26de9a3e5fc10b04f30bfd83c6614fe19cef2186f88e0c0f36bbec69b757aa",
       "foundation.css": "e8cfad3ad6bb9e8aaf771e444b5b7f619b10151b40113ad97b2d2ab493e2325f",
+      "language-menu.css": "085ea0a26044d2fcf03b6b8f347404d50a43d590c03a58678f31e33a343b61a7",
       "layout.css": "0c9e56b0945d2631889fd1b121d8228aeb4ad37a2ab40abada1101b93a17c472",
       "navigation.css": "a59b175649109d92f343aad859fca0dcebc8d40adcafa473e7722d8ab18dedb2",
       "palette.css": "983995bfc59b9094d958ff95eb4f2bfd1a970998ba7eebff50ac6a79a481152e",
-      "platform.css": "53942f1692b238ec9163fc4e869888ee899608a5745f6356cfdb479756f4cc43",
+      "platform.css": "6b6c305c13bd7ade80335a5358b72cc57ab1079eb48c1435a665061a21e1a3a4",
       "progress.css": "9e796e05c0bfc171727dda26bf52c88f9bd0e0766453ad5106964b99773a9765",
       "selection.css": "eba426f371fecfb0929f9a54b479ece86c38cc4b09fa67d711e01b6e336002fb",
       "surfaces.css": "a9b27967973d06a9f7bcd845b5092bd44d588e00e5590f6ab36c01c459a7c28e",
@@ -16,13 +17,21 @@
   },
   "bundle": {
     "file": "bundle.tar",
-    "sha256": "4fbb456a0e992b461ef51ae9efbde613d96655400f8db0cf5765230ec9e06a43"
+    "sha256": "535c655feb0800c2d96efd416779b3226f5a205de83aef7b088d28a86e49f72f"
   },
-  "commit": "0373ec9e09409950e23367d1af6f158a3f9080ed",
+  "commit": "ffe79291fe827bfa356ea23bee467a277491ed3e",
   "dependencies": {
     "ziran/color": {
       "commit": "ac8aaa860692715040d17f25ebd1110fd06f1f13",
       "source": "sibling:color"
+    },
+    "ziran/i18n": {
+      "commit": "7d8816d636f35eaf903d95f0052de232c8756167",
+      "source": "sibling:i18n"
+    },
+    "ziran/icons": {
+      "commit": "d778c3c7c6d26c0a5c7ead0edfb8ab557a412e23",
+      "source": "sibling:icons"
     },
     "ziran/text": {
       "commit": "bc65d4ef4ee2de387714e399156c65e0d30dc2f2",
@@ -33,7 +42,7 @@
       "source": "sibling:theme"
     },
     "ziran/ui": {
-      "commit": "e4a96d3b99a2209c91522e6ad52db4fb839ad6f3",
+      "commit": "2589c993c916eeaa4c72549686b0dee194f7fe22",
       "source": "sibling:ui"
     }
   },
@@ -202,6 +211,109 @@
       "sha256": "ef9479919ec4b0358793c846afa61c92d8dfa6adc36564e43bc5e400ec572fa0",
       "source": "colors.ts"
     },
+    "language-menu": {
+      "api": {
+        "entry": -1,
+        "functions": 83,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "iconNamed",
+                "type": "(arg0: string) => { \"height\": number; \"width\": number; \"y\": number; \"x\": number; \"image\": { \"mime\": string; \"__ziranResource\": number; }; \"name\": string; \"id\": number; } | void"
+              },
+              {
+                "name": "icon",
+                "type": "(arg0: number) => { \"height\": number; \"width\": number; \"y\": number; \"x\": number; \"image\": { \"mime\": string; \"__ziranResource\": number; }; \"name\": string; \"id\": number; } | void"
+              },
+              {
+                "name": "icons",
+                "type": "Array<{ \"height\": number; \"width\": number; \"y\": number; \"x\": number; \"image\": { \"mime\": string; \"__ziranResource\": number; }; \"name\": string; \"id\": number; }>"
+              }
+            ],
+            "id": "../icons/catalog.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "Icon",
+                "type": "(arg0: { \"color\"?: () => string; \"label\"?: () => string; \"size\"?: number; \"id\": () => number; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "../icons/icon.tsx"
+          },
+          {
+            "exports": [
+              {
+                "name": "languageDirections",
+                "type": "Array<\"ltr\" | \"rtl\">"
+              },
+              {
+                "name": "languageNames",
+                "type": "Array<string>"
+              },
+              {
+                "name": "languageCodes",
+                "type": "Array<string>"
+              }
+            ],
+            "id": "../i18n/languages.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "Popover",
+                "type": "(arg0: { \"children\"?: unknown; \"className\"?: string; \"width\"?: number | () => number; \"placement\"?: \"bottom-start\" | \"bottom-end\" | \"top-start\" | \"top-end\"; \"onClose\": () => void; \"open\": () => boolean; \"position\"?: () => { \"y\": number; \"x\": number; }; \"anchor\"?: string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "../ui/popover.tsx"
+          },
+          {
+            "exports": [
+              {
+                "name": "integer",
+                "type": "(arg0: string) => number"
+              },
+              {
+                "name": "equalIgnoringCase",
+                "type": "(arg0: string, arg1: string) => boolean"
+              },
+              {
+                "name": "trim",
+                "type": "(arg0: string) => string"
+              }
+            ],
+            "id": "../text/ascii.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "Menu",
+                "type": "(arg0: { \"triggerClassName\"?: string; \"className\"?: string; \"maxHeight\"?: number | () => number; \"width\"?: number | () => number; \"placement\"?: \"bottom-start\" | \"bottom-end\" | \"top-start\" | \"top-end\"; \"trigger\"?: () => import(\"ziran\").Element; \"disabled\"?: () => boolean; \"onSelect\": (arg0: string) => void; \"onOpenChange\": (arg0: boolean) => void; \"open\": () => boolean; \"items\": () => Array<{ \"dir\"?: \"ltr\" | \"rtl\"; \"lang\"?: string; \"checked\"?: boolean; \"kind\"?: \"action\" | \"checkbox\" | \"radio\" | \"separator\"; \"disabled\"?: boolean; \"label\": string; \"id\": string; }>; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "menu.tsx"
+          },
+          {
+            "exports": [
+              {
+                "name": "LanguageMenu",
+                "type": "(arg0: { \"disabled\"?: () => boolean; \"onChange\": (arg0: number) => void; \"value\": () => number; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+              }
+            ],
+            "id": "language-menu.tsx"
+          }
+        ],
+        "services": [],
+        "view": -1
+      },
+      "file": "language-menu.zx",
+      "interface": "language-menu.zx.d.ts",
+      "interface_sha256": "6beb78bbce46abc57a15a0ff52ab17939bfaedff8c1389526ffe4b3bdac040c6",
+      "kind": "library",
+      "sha256": "021605caf9159e50dd8b94e474ece8cfc7695c8a3f7cad463d9ab7ab8db586fa",
+      "source": "language-menu.tsx"
+    },
     "linear-progress": {
       "api": {
         "entry": -1,
@@ -264,7 +376,7 @@
     "menu": {
       "api": {
         "entry": -1,
-        "functions": 49,
+        "functions": 55,
         "modules": [
           {
             "exports": [
@@ -296,7 +408,7 @@
             "exports": [
               {
                 "name": "Menu",
-                "type": "(arg0: { \"triggerClassName\"?: string; \"className\"?: string; \"width\"?: number; \"placement\"?: \"bottom-start\" | \"bottom-end\" | \"top-start\" | \"top-end\"; \"disabled\"?: () => boolean; \"onSelect\": (arg0: string) => void; \"onOpenChange\": (arg0: boolean) => void; \"open\": () => boolean; \"items\": () => Array<{ \"checked\"?: boolean; \"kind\"?: \"action\" | \"checkbox\" | \"radio\" | \"separator\"; \"disabled\"?: boolean; \"label\": string; \"id\": string; }>; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
+                "type": "(arg0: { \"triggerClassName\"?: string; \"className\"?: string; \"maxHeight\"?: number | () => number; \"width\"?: number | () => number; \"placement\"?: \"bottom-start\" | \"bottom-end\" | \"top-start\" | \"top-end\"; \"trigger\"?: () => import(\"ziran\").Element; \"disabled\"?: () => boolean; \"onSelect\": (arg0: string) => void; \"onOpenChange\": (arg0: boolean) => void; \"open\": () => boolean; \"items\": () => Array<{ \"dir\"?: \"ltr\" | \"rtl\"; \"lang\"?: string; \"checked\"?: boolean; \"kind\"?: \"action\" | \"checkbox\" | \"radio\" | \"separator\"; \"disabled\"?: boolean; \"label\": string; \"id\": string; }>; \"label\": () => string; \"id\": string; }) => import(\"ziran\").Element"
               }
             ],
             "id": "menu.tsx"
@@ -307,9 +419,9 @@
       },
       "file": "menu.zx",
       "interface": "menu.zx.d.ts",
-      "interface_sha256": "11a09a09908855a91d1f049d9f8f20854ed2bef52f845b8d6a44bb37a27cea03",
+      "interface_sha256": "e3ca059f53cfe0daf18f34b8f125b41017fe535073da1f0150c67baff62eed82",
       "kind": "library",
-      "sha256": "4631cdcaba465e309817d29bed19621f3e4ae935dd2374544965eb3c444a42a9",
+      "sha256": "ad700412c0dc9ed06b254445dacabcf2c08ac813efb4a50d6a71bb5ad0e3f511",
       "source": "menu.tsx"
     },
     "progress": {
@@ -640,8 +752,8 @@
   "format": 1,
   "name": "ziran/mui",
   "toolchain": {
-    "commit": "228c0359e4b04470554fd22543ed10c06c416f51",
-    "compiler_sha256": "92c603e3f1365203606878d9afd2947346f487a46ee66cd834b4427530241799",
+    "commit": "1a059284ec251edfa8d3bcfc162030fd0c67c3d0",
+    "compiler_sha256": "4f0f125970f2e1a364e2ab611c3a9ca18dc7bed4359a3b8c8d39aa0eb25c7edb",
     "repository": "ziran/tao",
     "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
   }
