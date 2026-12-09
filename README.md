@@ -27,6 +27,10 @@ specificity low so app classes can change layout and appearance. Semantic headin
 levels and visual size are independent: use `mui-h6` on an `h1` for a compact
 screen title. Import app overrides after this module.
 
+Input and textarea placeholders inherit the field's text color, including dark
+and disabled states. App styles can override their color and opacity; browser
+forced-color settings continue to control their system colors.
+
 ## Theme system
 
 | Area | API |

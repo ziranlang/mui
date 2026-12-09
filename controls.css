@@ -162,6 +162,11 @@
   border-radius: var(--mui-radius);
   cursor: text;
 }
+:where(.mui) input::placeholder,
+:where(.mui) textarea::placeholder {
+  color: inherit;
+  opacity: 1;
+}
 :where(.mui) input:enabled:hover,
 :where(.mui) textarea:enabled:hover,
 :where(.mui) select:enabled:hover {
