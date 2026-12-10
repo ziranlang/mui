@@ -6,9 +6,9 @@ elements and behavior are available to every frontend. CSS remains a resource.
 
 The independent [Material UI repository](https://git.waozi.xyz/ziran/mui) is
 pinned here as a Git submodule. This directory is its canonical working
-checkout; the enclosing Ziran SDK provides compilation and the optional UI host.
+checkout; the enclosing Ziran SDK provides compilation and the UI host.
 
-An optional, app-independent theme for browser, Linux and Android ZX apps. It
+An app-independent theme for browser, Linux and Android apps. It
 contains CSS resources and separately imported theme and widget helpers.
 Headless programs can use the color and theme helpers without importing styles,
 icons or a UI host. Components import only the resources they use.
@@ -328,7 +328,7 @@ range or fabricated percentage. A buffer requires a determinate value.
 <CircularProgress id="busy" label={()=>"Saving"}/>;
 ```
 
-Motion uses the shared optional UI host's frame scheduling on all three
+Motion uses the shared UI host's frame scheduling on all three
 platforms. A determinate indicator requests no frames. Removing its parent with
 `when` or hiding it with `display:none` stops animation callbacks. The pure
 `linearProgressFrame` and `circularProgressFrame` helpers expose its geometry;
@@ -398,7 +398,7 @@ import { Menu } from "../../modules/mui/menu";
 viewport when needed. Long lists scroll; keyboard focus reveals their items.
 Theme scopes, colors and density inherit normally. Menus also work inside a
 modal dialog. The browser uses manual HTML popovers; native rendering uses the
-same optional UI host. Menu behavior follows the relevant
+same UI host. Menu behavior follows the relevant
 [APG menu-button and menu patterns](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/).
 Nested submenus, menubars and context-menu invocation remain unimplemented.
 Label search folds ASCII case and matches other characters literally; full
@@ -428,7 +428,7 @@ gutters below 600px. Native media queries update when the viewport changes.
 states; `selection.css` owns checkbox/radio/switch/form styles;
 `navigation.css` owns navigation and component sections; `surfaces.css` owns
 elevation and component surfaces; `layout.css` owns responsive layout.
-`progress.css` and `accordion.css` style the corresponding optional components.
+`progress.css` and `accordion.css` style the corresponding components.
 `index.ts` embeds those resources once. `theme.ts`, `colors.ts` and `progress.ts`
 are headless helpers; `switch.tsx`, `slider.tsx`, `tabs.tsx`, `menu.tsx`,
 `linear-progress.tsx`, `circular-progress.tsx` and `accordion.tsx` are
