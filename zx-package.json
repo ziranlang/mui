@@ -67,10 +67,10 @@
   "dependencies": {
     "ziran/color": "latest",
     "ziran/i18n": "a5251073aee41b76c78d635c6573c1bac3b2e165",
-    "ziran/icons": "315661091a1ce3660a687295b6085c8e4b62d9c3",
+    "ziran/icons": "f4ffd840aea9492ff74f510169d293ad7c31ef72",
     "ziran/text": "5f8889f5c890c00466f8cbfe956e102eaa78a84e",
     "ziran/theme": "d413670f5c39ff1ed51b433cc657352efbe4f142",
-    "ziran/ui": "31354a5857c1d7f2894ac66dac71c7455e5d2014"
+    "ziran/ui": "02c55a20ee80a6e597c9ebab15833392d74fb776"
   },
   "assets": [
     "accordion.css",
