@@ -163,13 +163,8 @@ static ZxValue menu_items(UiScope *s, ZxValue model) {
     u_attr(s, divider, "when", zx_boolean(is_separator));
     u_attr(s, divider, "role", u_text(s, "separator"));
     u_push(s, pair, divider);
-    ZxValue content = u_array(s);
-    ZxValue check = u_node(s, "span", "mui-menu-check",
-                           u_text(s, zx_truth(u_get(s, item, "checked")) ? "✓" : ""));
-    u_attr(s, check, "aria-hidden", u_text(s, "true"));
-    u_push(s, content, check);
-    u_push(s, content, u_node(s, "span", "", u_get(s, item, "label")));
-    ZxValue button = u_node(s, "button", "mui-menu-item", content);
+    ZxValue label = u_node(s, "span", "", u_get(s, item, "label"));
+    ZxValue button = u_node(s, "button", "mui-menu-item", label);
     u_attr(s, button, "when", zx_boolean(!is_separator));
     u_attr(s, button, "id", menu_item_id(s, props, item));
     u_attr(s, button, "type", u_text(s, "button"));

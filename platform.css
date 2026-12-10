@@ -44,6 +44,7 @@
 .mui-platform-gtk button.mui-icon-button {
   appearance: -ziran-flat-button;
 }
+.mui-platform-gtk button.mui-menu-item,
 .mui-platform-gtk button.mui-switch,
 .mui-platform-gtk input[type="range"] {
   appearance: none;
@@ -52,6 +53,7 @@
   appearance: none;
   color: var(--mui-surface);
 }
+.mui-platform-gtk button.mui-menu-item:focus-visible,
 .mui-platform-gtk button.mui-switch:focus-visible,
 .mui-platform-gtk input[type="range"]:focus-visible {
   outline: var(--mui-focus-width) solid var(--mui-tone);

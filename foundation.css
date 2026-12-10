@@ -32,6 +32,7 @@
   --mui-item-padding: 12px 16px;
   --mui-focus-width: 2px;
   --mui-focus-offset: 2px;
+  --mui-focus-inset: -2px;
   min-height: 100vh;
   color: var(--mui-text);
   background: var(--mui-background);

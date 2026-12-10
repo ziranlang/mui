@@ -228,6 +228,15 @@
   outline: var(--mui-focus-width) solid var(--mui-tone);
   outline-offset: var(--mui-focus-offset);
 }
+:where(.mui) .ziran-dialog-body button:focus-visible,
+:where(.mui) .ziran-dialog-body input:focus-visible,
+:where(.mui) .ziran-dialog-body textarea:focus-visible,
+:where(.mui) .ziran-dialog-body select:focus-visible,
+:where(.mui) .ziran-dialog-body a:focus-visible,
+:where(.mui) .ziran-dialog-body [tabindex]:focus-visible,
+:where(.mui) .mui-menu button:focus-visible {
+  outline-offset: var(--mui-focus-inset);
+}
 :where(.mui) button:enabled[aria-pressed="true"] {
   background: var(--mui-tone-container);
   color: var(--mui-on-tone-container);

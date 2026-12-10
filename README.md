@@ -51,7 +51,7 @@ forced-color settings continue to control their system colors.
 | Shapes | `--mui-radius`, `--mui-radius-button`, `--mui-radius-card`, `--mui-radius-dialog`, `--mui-radius-pill` |
 | Density | Default, `mui-compact`, `mui-comfortable`; affects controls, fields and list items |
 | Density tokens | `--mui-control-height`, `--mui-control-padding`, `--mui-field-padding`, `--mui-item-padding` |
-| Focus | `--mui-focus-width`, `--mui-focus-offset`; visible keyboard focus uses the semantic tone |
+| Focus | `--mui-focus-width`, `--mui-focus-offset`, `--mui-focus-inset`; visible keyboard focus uses the semantic tone |
 | Elevation | `mui-elevation-0` … `mui-elevation-24`, backed by `--mui-elevation-0` … `--mui-elevation-24` |
 
 Buttons use the independent `--mui-radius-button` token (24px by default);
@@ -159,7 +159,7 @@ validation, accessibility names and data belong to the app or component.
 | Dividers | `mui-divider` |
 | Navigation surfaces | `mui-toolbar`, `mui-appbar` |
 | Tabs | Separately imported `Tabs` and `TabPanel` from `mui/tabs`; controlled selection, horizontal/vertical navigation, automatic/manual activation, disabled and focus states |
-| Menus | Separately imported `Menu` from `mui/menu`; controlled opening and selection, real top layer, anchored placement, dismissal, checked items and keyboard navigation |
+| Menus | Separately imported `Menu` from `mui/menu`; controlled opening and selection, real top layer, anchored placement, dismissal, checked items shown by their selected highlight and keyboard navigation |
 | Snackbar | Separately imported `Snackbar` from `mui/snackbar`; app-controlled message, automatic hiding, optional dismiss action and polite status announcements |
 | Breadcrumbs | `mui-breadcrumbs` |
 | Dialog sections | `mui-dialog-title`, `mui-dialog-content`, `mui-dialog-actions` |
@@ -401,6 +401,7 @@ Theme scopes, colors and density inherit normally. Menus also work inside a
 modal dialog. The browser uses manual HTML popovers; native rendering uses the
 same UI host. Menu behavior follows the relevant
 [APG menu-button and menu patterns](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/).
+Checked checkbox and radio items show their state with the selected highlight.
 Nested submenus, menubars and context-menu invocation remain unimplemented.
 Label search folds ASCII case and matches other characters literally; full
 Unicode case folding and RTL placement are not implemented.
@@ -422,6 +423,10 @@ import { Snackbar } from "../../modules/mui/snackbar";
 <Snackbar id="saved" open={()=>notice.value!==""} message={()=>notice.value}
   action={()=>"Close"} onClose={()=>{notice.value="";}}/>;
 ```
+
+Keyboard focus rings are drawn outside controls by `--mui-focus-offset`.
+Inside dialog bodies and menus, which scroll and clip their content, controls
+draw the ring inside their border with `--mui-focus-inset`, so it stays whole.
 
 ## Layout
 
@@ -477,7 +482,8 @@ Import `LanguageMenu` from `mui/language-menu` for a globe icon button and an
 anchored, scrollable language menu. Pass a unique `id`, a translated `label`,
 the current numeric locale `value`, and `onChange(index)`. The picker uses the
 shared i18n catalog's stable locale indices and displays each language's own
-name, language tag and text direction. Importing this component includes its
+name, language tag and text direction, and highlights the current language.
+Importing this component includes its
 icon asset; headless theme helpers do not import it.
 
 The menu supports arrow keys, Home, End, Enter, Space, typeahead, Escape and
