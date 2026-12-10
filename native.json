@@ -10,7 +10,8 @@
     "menu.c",
     "language-menu.c",
     "progress.c",
-    "progress-ui.c"
+    "progress-ui.c",
+    "snackbar.c"
   ],
   "dependencies": [
     "color",

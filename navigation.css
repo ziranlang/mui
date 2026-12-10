@@ -91,11 +91,33 @@
   padding: 8px;
 }
 .mui-snackbar {
-  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 8px 6px 16px;
+  box-sizing: border-box;
   border-radius: var(--mui-radius);
   background: var(--mui-text);
   color: var(--mui-surface);
   box-shadow: var(--mui-elevation-6);
+}
+.mui-snackbar-message {
+  flex-grow: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 0;
+  font-size: var(--mui-body2-size);
+  overflow-wrap: anywhere;
+}
+:where(.mui) button.mui-snackbar-action {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: none;
+  background: transparent;
+  color: var(--mui-surface);
+  font-weight: 500;
 }
 .mui-badge {
   min-width: 20px;

@@ -9,6 +9,7 @@ void mui_menu_register(ZxRuntime *r);
 void mui_language_register(ZxRuntime *r);
 void mui_progress_register(ZxRuntime *r);
 void mui_progress_ui_register(ZxRuntime *r);
+void mui_snackbar_register(ZxRuntime *r);
 
 void zx_mui_register(ZxRuntime *r, void *host) {
   (void)host;
@@ -21,4 +22,5 @@ void zx_mui_register(ZxRuntime *r, void *host) {
   mui_language_register(r);
   mui_progress_register(r);
   mui_progress_ui_register(r);
+  mui_snackbar_register(r);
 }

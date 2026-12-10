@@ -43,6 +43,10 @@
       "source": "slider.tsx",
       "kind": "library"
     },
+    "snackbar": {
+      "source": "snackbar.tsx",
+      "kind": "library"
+    },
     "switch": {
       "source": "switch.tsx",
       "kind": "library"
@@ -62,7 +66,7 @@
   },
   "dependencies": {
     "ziran/color": "latest",
-    "ziran/i18n": "7e71968339d6488d1212b7ed8d9f1b6f222dcdbf",
+    "ziran/i18n": "54909fc847c9f3a0cd7d4ea305a03288be5fe2ab",
     "ziran/icons": "88f77b82abeb262134c61d2526e51d1738b0e4b1",
     "ziran/text": "cb95a3b5353d14850aac9aa560cd5070dc422d99",
     "ziran/theme": "aa9d3f16d220134dd36b2608c6c28d2498f7deee",

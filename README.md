@@ -160,6 +160,7 @@ validation, accessibility names and data belong to the app or component.
 | Navigation surfaces | `mui-toolbar`, `mui-appbar` |
 | Tabs | Separately imported `Tabs` and `TabPanel` from `mui/tabs`; controlled selection, horizontal/vertical navigation, automatic/manual activation, disabled and focus states |
 | Menus | Separately imported `Menu` from `mui/menu`; controlled opening and selection, real top layer, anchored placement, dismissal, checked items and keyboard navigation |
+| Snackbar | Separately imported `Snackbar` from `mui/snackbar`; app-controlled message, automatic hiding, optional dismiss action and polite status announcements |
 | Breadcrumbs | `mui-breadcrumbs` |
 | Dialog sections | `mui-dialog-title`, `mui-dialog-content`, `mui-dialog-actions` |
 | Card sections | `mui-card-content`, `mui-card-actions` |
@@ -404,11 +405,23 @@ Nested submenus, menubars and context-menu invocation remain unimplemented.
 Label search folds ASCII case and matches other characters literally; full
 Unicode case folding and RTL placement are not implemented.
 
-Snackbar lifetime still belongs to the caller. Its class styles the supplied
-state. The native HTML intrinsics
-`progress` and `meter` remain unimplemented; their browser
-accent styles do not imply native widget support. HTML picker/validation coverage
-is tracked separately from this theme.
+The native HTML intrinsics `progress` and `meter` remain unimplemented; their
+browser accent styles do not imply native widget support. HTML picker/validation
+coverage is tracked separately from this theme.
+
+`Snackbar` shows a short status message in a surface at the bottom of the
+viewport. The app owns `open` and `message`; the component calls `onClose` when
+`autoHideDuration` (default 4000 ms, `0` keeps it open) has passed since the
+message appeared, when its optional `action` button is pressed, on an outside
+press and on Escape or Back. A new message restarts the timer. The surface has
+`role="status"` with polite announcements and does not take focus.
+
+```tsx
+import { Snackbar } from "../../modules/mui/snackbar";
+
+<Snackbar id="saved" open={()=>notice.value!==""} message={()=>notice.value}
+  action={()=>"Close"} onClose={()=>{notice.value="";}}/>;
+```
 
 ## Layout
 
@@ -431,9 +444,9 @@ elevation and component surfaces; `layout.css` owns responsive layout.
 `progress.css` and `accordion.css` style the corresponding components.
 `index.ts` embeds those resources once. `theme.ts`, `colors.ts` and `progress.ts`
 are headless helpers; `switch.tsx`, `slider.tsx`, `tabs.tsx`, `menu.tsx`,
-`linear-progress.tsx`, `circular-progress.tsx` and `accordion.tsx` are
-separately imported components. `checkbox.tsx` and `radio-group.tsx` provide the
-corresponding labelled selection controls.
+`linear-progress.tsx`, `circular-progress.tsx`, `accordion.tsx` and
+`snackbar.tsx` are separately imported components. `checkbox.tsx` and
+`radio-group.tsx` provide the corresponding labelled selection controls.
 
 Run the interactive [showcase](../../examples/mui/main.tsx):
 
