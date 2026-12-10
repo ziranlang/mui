@@ -4,6 +4,7 @@ void mui_colors_register(ZxRuntime *r);
 void mui_theme_register(ZxRuntime *r);
 void mui_system_register(ZxRuntime *r);
 void mui_controls_register(ZxRuntime *r);
+void mui_forms_register(ZxRuntime *r);
 void mui_tabs_register(ZxRuntime *r);
 void mui_menu_register(ZxRuntime *r);
 void mui_language_register(ZxRuntime *r);
@@ -17,6 +18,7 @@ void zx_mui_register(ZxRuntime *r, void *host) {
   mui_theme_register(r);
   mui_system_register(r);
   mui_controls_register(r);
+  mui_forms_register(r);
   mui_tabs_register(r);
   mui_menu_register(r);
   mui_language_register(r);

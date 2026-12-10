@@ -11,3 +11,4 @@ import "./progress.css";
 import "./accordion.css";
 import "./platform.css";
 import "./settings.css";
+import "./forms.css";

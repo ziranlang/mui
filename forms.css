@@ -1,0 +1,125 @@
+.mui-form,
+.mui-field,
+.mui-form-actions {
+  display: flex;
+  flex-direction: column;
+}
+.mui-form {
+  gap: 15px;
+}
+.mui-field {
+  gap: 6px;
+  min-width: 0;
+}
+.mui-field > label {
+  color: var(--mui-text);
+  font-size: 14px;
+  font-weight: 550;
+}
+.mui-field-control {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--mui-outline);
+  border-radius: var(--mui-radius);
+  background: var(--mui-field);
+}
+.mui-field input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex-grow: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: var(--mui-radius);
+  background: transparent;
+  color: var(--mui-field-text);
+  font-size: 16px;
+  font-weight: 400;
+}
+.mui-field input[readonly] {
+  background: var(--mui-background);
+}
+.mui-field input:disabled {
+  color: var(--mui-text-disabled);
+  background: var(--mui-disabled);
+}
+.mui-field-error .mui-field-control {
+  border-color: var(--mui-error-main);
+}
+.mui-field-message {
+  color: var(--mui-text-secondary);
+  font-size: 13px;
+}
+.mui-field-error .mui-field-message {
+  color: var(--mui-error-main);
+}
+.mui-field button.mui-field-toggle {
+  appearance: none;
+  flex-shrink: 0;
+  min-width: 57px;
+  min-height: 44px;
+  padding: 8px;
+  border: none;
+  border-radius: var(--mui-radius);
+  background: transparent;
+  color: var(--mui-primary-main);
+  box-shadow: none;
+}
+.mui-field button.mui-field-toggle:enabled:hover {
+  background: var(--mui-primary-container);
+}
+.mui-field button.mui-field-toggle:disabled {
+  color: var(--mui-text-disabled);
+}
+.mui-form-actions {
+  gap: 7px;
+  margin-top: 6px;
+}
+.mui-form-actions > button,
+.mui-form-actions > a {
+  width: 100%;
+}
+.mui-split-card {
+  display: flex;
+  align-items: stretch;
+  flex-direction: row;
+  padding: 0;
+  overflow: hidden;
+}
+.mui-split-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42%;
+  flex-shrink: 0;
+  background: var(--mui-surface-container);
+  border-right: 1px solid var(--mui-divider);
+}
+.mui-split-art > img {
+  width: 54%;
+  max-width: 196px;
+  height: auto;
+  object-fit: contain;
+}
+.mui-split-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  flex-grow: 1;
+  min-width: 0;
+  padding: 30px 48px 36px;
+}
+@media (max-width: 680px) {
+  .mui-split-card {
+    flex-direction: column;
+  }
+  .mui-split-art {
+    display: none;
+  }
+  .mui-split-body {
+    padding: 23px 21px 31px;
+  }
+}

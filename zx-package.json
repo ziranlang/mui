@@ -62,6 +62,10 @@
     "theme": {
       "source": "theme.ts",
       "kind": "library"
+    },
+    "text-field": {
+      "source": "text-field.tsx",
+      "kind": "library"
     }
   },
   "dependencies": {
@@ -85,7 +89,8 @@
     "selection.css",
     "surfaces.css",
     "typography.css",
-    "settings.css"
+    "settings.css",
+    "forms.css"
   ],
   "hosts": {
     "native": "native.json",

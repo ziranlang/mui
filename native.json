@@ -11,7 +11,8 @@
     "language-menu.c",
     "progress.c",
     "progress-ui.c",
-    "snackbar.c"
+    "snackbar.c",
+    "forms.c"
   ],
   "dependencies": [
     "color",

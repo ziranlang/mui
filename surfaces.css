@@ -184,6 +184,8 @@
   border: 1px solid var(--mui-tone);
 }
 .mui-avatar {
+  object-fit: cover;
+  overflow: hidden;
   width: 40px;
   height: 40px;
   border-radius: 20px;

@@ -35,6 +35,41 @@ Input and textarea placeholders inherit the field's text color, including dark
 and disabled states. App styles can override their color and opacity; browser
 forced-color settings continue to control their system colors.
 
+## Controlled forms
+
+Import `TextField` from `ziran/mui/text-field`. Its C component renders a semantic
+label, input and optional helper/error message. IDs link labels and descriptions;
+value, errors, disabled and read-only state use reactive bindings.
+
+```tsx
+<TextField
+  id="password"
+  label={() => "Password"}
+  type="password"
+  value={() => password.value}
+  onInput={(value) => { password.value = value; }}
+  error={() => error.value}
+  autoComplete="current-password"
+  reveal
+  showLabel={() => "Show"}
+  hideLabel={() => "Hide"}
+/>
+```
+
+Use ordinary `<form onSubmit={save} noValidate>` with a `type="submit"` button;
+validate in the application handler and bind its errors. Password reveal is an
+optional `type="button"` control with C state, retaining the input value without
+submitting. Supply translated show/hide labels in localized apps. Textareas keep
+Enter for newlines. Read-only fields remain selectable; disabled controls perform
+no action. `inputMode="numeric"` requests a keyboard, so validate digits in the
+application too.
+
+`.mui-form` and `.mui-form-actions` provide field/action spacing.
+`.mui-split-card`, `.mui-split-art` and `.mui-split-body` provide a responsive card;
+artwork hides below 680px. Product typography and colors remain normal scoped CSS.
+The SDK's `examples/account-forms` cookbook shows Account, Sign in, selected-file
+Import, Export and optional PIN screens with this same tree on all three hosts.
+
 ## Theme system
 
 | Area | API |
