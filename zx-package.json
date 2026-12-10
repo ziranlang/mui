@@ -62,11 +62,11 @@
   },
   "dependencies": {
     "ziran/color": "latest",
-    "ziran/i18n": "7d8816d636f35eaf903d95f0052de232c8756167",
+    "ziran/i18n": "6895ebb5c5b37b9a5b1ebed3bf7880091443b1e3",
     "ziran/icons": "6b9586c44cdefd91fde3300770d6282006d16ddb",
-    "ziran/text": "699ee8292af78b2b8082451f0dcec05cf83e5349",
-    "ziran/theme": "3fb489faa41ae8e6de4281a47f55fdc7e9249dd2",
-    "ziran/ui": "4beba1e7da74e5dd42c3df561578ee2a38cc0869"
+    "ziran/text": "b5d2735c74c67ba8f6cf0dc6cd7d1b41a1f940d2",
+    "ziran/theme": "e4150e75ecdea464028c8dee7256dbad9227d0c6",
+    "ziran/ui": "3c4cff07f0ccf3d96a4dae65d3f493c1ee258f53"
   },
   "assets": [
     "accordion.css",
