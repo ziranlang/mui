@@ -1,7 +1,7 @@
 import { signal } from "ziran";
 import type { Element } from "ziran";
-import { focus } from "ziran/ui";
-import type { KeyEvent } from "ziran/ui";
+import { focus } from "ziran";
+import type { KeyEvent } from "ziran";
 import { Popover } from "../ui/popover";
 import { equalIgnoringCase } from "../text/ascii";
 import type { PopoverPlacement } from "../ui/popover";

@@ -1,6 +1,6 @@
 import { signal } from "ziran";
 import type { Element } from "ziran";
-import { bounds, viewport } from "ziran/ui";
+import { bounds, viewport } from "ziran";
 import { Icon } from "../icons/icon";
 import { languageCodes, languageDirections, languageNames } from "../i18n/languages";
 import { Menu } from "./menu";
