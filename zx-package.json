@@ -67,7 +67,7 @@
   "dependencies": {
     "ziran/color": "latest",
     "ziran/i18n": "a5251073aee41b76c78d635c6573c1bac3b2e165",
-    "ziran/icons": "f4ffd840aea9492ff74f510169d293ad7c31ef72",
+    "ziran/icons": "757852df03df97749596b3a45b5c37380d6c8b20",
     "ziran/text": "5f8889f5c890c00466f8cbfe956e102eaa78a84e",
     "ziran/theme": "d413670f5c39ff1ed51b433cc657352efbe4f142",
     "ziran/ui": "105848c8564501256320c75b4c2c92964a20ff7b"
