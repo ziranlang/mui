@@ -1,0 +1,48 @@
+.mui-setting-row {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 49px;
+  margin: 0;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid var(--mui-divider);
+  border-radius: 0;
+  background: transparent;
+  color: var(--mui-text);
+  box-shadow: none;
+  font-size: 15px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mui-setting-row:enabled:hover,
+a.mui-setting-row:hover {
+  color: var(--mui-primary-main);
+  background: var(--mui-hover);
+}
+.mui-setting-row:disabled,
+.mui-setting-row[aria-disabled="true"] {
+  color: var(--mui-text-disabled);
+  cursor: default;
+}
+.mui-setting-content {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+}
+.mui-setting-detail {
+  display: block;
+  color: var(--mui-text-secondary);
+  font-size: 13px;
+}
+.mui-setting-chevron {
+  display: block;
+  flex-shrink: 0;
+  color: var(--mui-text-secondary);
+  font-size: 22px;
+}

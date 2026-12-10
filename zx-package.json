@@ -84,10 +84,13 @@
     "progress.css",
     "selection.css",
     "surfaces.css",
-    "typography.css"
+    "typography.css",
+    "settings.css"
   ],
   "hosts": {
     "native": "native.json",
-    "include": ["native.h"]
+    "include": [
+      "native.h"
+    ]
   }
 }

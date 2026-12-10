@@ -491,3 +491,19 @@ The menu supports arrow keys, Home, End, Enter, Space, typeahead, Escape and
 outside dismissal. Its width and height follow the viewport and anchor. The
 optional reactive `disabled` callback blocks both opening and selecting an
 already open menu, for example while a preference write is pending.
+
+## Settings rows
+
+Import `ziran/mui/settings.css` or the main MUI stylesheet entry. Use semantic
+links for navigation and `button type="button"` for actions:
+
+```tsx
+<button type="button" className="mui-setting-row" disabled={busy.value} onClick={openSettings}>
+  <span className="mui-setting-content">Device PIN<small className="mui-setting-detail">Off</small></span>
+  <span className="mui-setting-chevron" aria-hidden="true">›</span>
+</button>
+```
+
+Optional icons precede the label span. Use `disabled` on buttons; an
+`aria-disabled="true"` link also needs its activation suppressed by the app.
+The row retains native link/button keyboard behavior and a minimum 49px target.
