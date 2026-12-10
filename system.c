@@ -34,12 +34,31 @@ static ZxValue from_system(UiScope *s, ZxValue system, ZxValue options) {
   ZxValue c = u_get(s, system, "colors"), m = u_get(s, system, "metrics"),
           style = u_text(s, "");
   int contrast = zx_truth(u_get(s, system, "highContrast"));
+  int gtk = u_is(u_get(s, system, "source"), "gtk");
+  ZxValue text = u_get(s, c, "text"), surface = u_get(s, c, "surface");
+  ZxValue container =
+      gtk ? mui_mix(s, text, surface, 0.94) : u_get(s, c, "surfaceContainer");
+  ZxValue divider =
+      gtk ? mui_mix(s, text, surface, contrast ? 0 : 0.75) : u_get(s, c, "border");
+  ZxValue outline = u_get(s, c, "border");
+  if (gtk) {
+    double amount = contrast ? 0 : 0.5;
+    for (;;) {
+      outline = mui_mix(s, text, surface, amount);
+      if (amount <= 0 || (mui_contrast(s, outline, surface) >= 3 &&
+                          mui_contrast(s, outline, container) >= 3)) {
+        break;
+      }
+      amount = fmax(0, amount - 0.05);
+    }
+  }
   const char *background_keys[] = {"window", "surface", "surfaceContainer",
                                    "surfaceRaised"};
   const char *background_tokens[] = {"background", "surface", "surface-container",
                                      "surface-raised"};
   for (size_t i = 0; i < 4; i++) {
-    m_token(s, &style, background_tokens[i], u_get(s, c, background_keys[i]));
+    m_token(s, &style, background_tokens[i],
+            i == 2 ? container : u_get(s, c, background_keys[i]));
   }
   m_pixels_token(s, &style, "platform-button-height", u_num(s, m, "buttonHeight"));
   m_pixels_token(s, &style, "platform-field-height", u_num(s, m, "fieldHeight"));
@@ -61,7 +80,10 @@ static ZxValue from_system(UiScope *s, ZxValue system, ZxValue options) {
   const char *semantic_tokens[] = {"field",   "field-text", "surface-text", "divider",
                                    "outline", "selected",   "on-selected"};
   for (size_t i = 0; i < 7; i++) {
-    m_token(s, &style, semantic_tokens[i], u_get(s, c, semantic_keys[i]));
+    m_token(s, &style, semantic_tokens[i],
+            i == 3   ? divider
+            : i == 4 ? outline
+                     : u_get(s, c, semantic_keys[i]));
   }
   m_token(s, &style, "hover",
           mui_mix(s, u_get(s, c, "text"), u_get(s, c, "surface"), 0.92));
