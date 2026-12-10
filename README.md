@@ -53,6 +53,7 @@ forced-color settings continue to control their system colors.
 | Density tokens | `--mui-control-height`, `--mui-control-padding`, `--mui-field-padding`, `--mui-item-padding` |
 | Focus | `--mui-focus-width`, `--mui-focus-offset`, `--mui-focus-inset`; visible keyboard focus uses the semantic tone |
 | Elevation | `mui-elevation-0` … `mui-elevation-24`, backed by `--mui-elevation-0` … `--mui-elevation-24` |
+| Scrim | `--mui-scrim` dims the content behind an open modal dialog in light and dark schemes |
 
 Buttons use the independent `--mui-radius-button` token (24px by default);
 icon buttons use `--mui-radius-pill`. Fields, cards and dialogs retain their own

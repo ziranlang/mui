@@ -115,6 +115,9 @@
   border: 1px solid var(--mui-divider);
   box-shadow: none;
 }
+:where(.mui) dialog::backdrop {
+  background: var(--mui-scrim);
+}
 .mui-dialog {
   background: var(--mui-surface-raised);
   color: var(--mui-text);

@@ -12,6 +12,7 @@
   --mui-outline: #8796a5;
   --mui-hover: #e8edf2;
   --mui-selected: #dbe7f3;
+  --mui-scrim: rgba(0, 0, 0, 0.32);
   --mui-pressed: #ccdbe9;
   --mui-disabled: #e3e7eb;
   --mui-on-disabled: #737f8a;
@@ -79,6 +80,7 @@
   --mui-outline: #83919d;
   --mui-hover: #343d45;
   --mui-selected: #334b61;
+  --mui-scrim: rgba(0, 0, 0, 0.6);
   --mui-pressed: #41576a;
   --mui-disabled: #343a40;
   --mui-on-disabled: #919aa3;
