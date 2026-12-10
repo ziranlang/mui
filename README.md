@@ -1,5 +1,9 @@
 # mui — Material UI theme
 
+Components, palette generation, themes and progress geometry are implemented in C
+through `native.json`. The TS entries preserve the typed API; the same native
+elements and behavior are available to every frontend. CSS remains a resource.
+
 The independent [Material UI repository](https://git.waozi.xyz/ziran/mui) is
 pinned here as a Git submodule. This directory is its canonical working
 checkout; the enclosing Ziran SDK provides compilation and the optional UI host.

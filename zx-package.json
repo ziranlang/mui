@@ -81,5 +81,11 @@
     "selection.css",
     "surfaces.css",
     "typography.css"
-  ]
+  ],
+  "hosts": {
+    "native": "native.json",
+    "include": [
+      "native.h"
+    ]
+  }
 }

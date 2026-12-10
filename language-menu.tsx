@@ -1,10 +1,17 @@
-import { signal } from "ziran";
-import type { Element } from "ziran";
-import { bounds, viewport } from "ziran";
+import { native } from "ziran";
+
 import { Icon } from "../icons/icon";
-import { languageCodes, languageDirections, languageNames } from "../i18n/languages";
-import { Menu } from "./menu";
+
+import { languageCodes, languageNames, languageDirections } from "../i18n/languages";
+
+import "../text/ascii";
+
+import "../ui/popover";
+
+import type { Element } from "ziran";
+
 import type { MenuItem } from "./menu";
+
 import "./language-menu.css";
 
 interface LanguageMenuProps {
@@ -15,52 +22,27 @@ interface LanguageMenuProps {
   disabled?: () => boolean;
 }
 
-/** A shared language picker using the append-only, persisted locale indices. */
-export function LanguageMenu(props: LanguageMenuProps): Element {
-  const open = signal(false);
-
-  function availableHeight(): number {
-    const view = viewport(),
-      anchor = bounds(`${props.id}-trigger`),
-      room = anchor
-        ? Math.max(anchor.y, view.height - anchor.y - anchor.height)
-        : view.height;
-    return Math.max(1, Math.min(384, room - 24));
+const create: (
+  props: LanguageMenuProps,
+  providers: {
+    Icon: (props: {
+      id: () => number;
+      size?: number;
+      label?: () => string;
+      color?: () => string;
+    }) => Element;
+    codes: string[];
+    names: string[];
+    directions: ("ltr" | "rtl")[];
   }
+) => Element = native("mui.LanguageMenu");
+const providers = {
+  Icon,
+  codes: languageCodes,
+  names: languageNames,
+  directions: languageDirections
+};
 
-  return (
-    <Menu
-      id={props.id}
-      className="mui-language-menu"
-      triggerClassName="mui-icon-button"
-      label={props.label}
-      trigger={() => <Icon id={() => 13} size={22} label={() => ""} />}
-      items={() =>
-        languageNames.map((name, index): MenuItem => ({
-          id: languageCodes[index],
-          label: name,
-          lang: languageCodes[index],
-          dir: languageDirections[index],
-          kind: "radio",
-          checked: index === props.value()
-        }))
-      }
-      open={() => open.value}
-      onOpenChange={(value) => {
-        open.value = value;
-      }}
-      onSelect={(code) => {
-        for (let index = 0; index < languageCodes.length; index++) {
-          if (languageCodes[index] === code) {
-            props.onChange(index);
-            return;
-          }
-        }
-      }}
-      disabled={props.disabled}
-      placement="bottom-end"
-      width={() => Math.max(1, Math.min(304, viewport().width - 16))}
-      maxHeight={availableHeight}
-    />
-  );
+export function LanguageMenu(props: LanguageMenuProps): Element {
+  return create(props, providers);
 }

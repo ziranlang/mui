@@ -1,0 +1,20 @@
+{
+  "register": "zx_mui_register",
+  "sources": [
+    "native.c",
+    "colors.c",
+    "theme.c",
+    "system.c",
+    "controls.c",
+    "tabs.c",
+    "menu.c",
+    "language-menu.c",
+    "progress.c",
+    "progress-ui.c"
+  ],
+  "dependencies": [
+    "color",
+    "text",
+    "ui"
+  ]
+}
