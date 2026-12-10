@@ -80,9 +80,9 @@ static UI_NATIVE(language_binding) {
 
 static UI_NATIVE(language_menu) {
   UI_SCOPE;
-  ZxValue props = args[0], context = u_object(s), menu = u_object(s);
+  ZxValue props = m_argument(args, count, 0), context = u_object(s), menu = u_object(s);
   u_set(s, context, "props", props);
-  u_set(s, context, "providers", args[1]);
+  u_set(s, context, "providers", m_argument(args, count, 1));
   u_set(s, context, "open", zx_boolean(0));
   const char *keys[] = {"id", "label", "disabled"};
   for (size_t i = 0; i < 3; i++) {

@@ -4,6 +4,13 @@
 #include "../ui/native.h"
 #include "zx/json.h"
 
+static inline ZxValue m_argument(const ZxValue *args, size_t count, size_t index) {
+  if (index >= count) {
+    zx_error("mui: missing required argument");
+  }
+  return args[index];
+}
+
 /* MUI uses the UI module's rooted values and element builder on every host. */
 static inline ZxValue m_native(UiScope *s, const char *name, const ZxValue *args,
                                size_t count) {

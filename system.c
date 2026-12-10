@@ -1,6 +1,9 @@
 #include "native.h"
 
 static ZxValue font_family(UiScope *s, ZxValue value) {
+  if (value.type != ZX_STRING) {
+    zx_error("mui: fontFamily must be a string");
+  }
   uint16_t *text = malloc((u_length(value) + 1) * sizeof *text);
   if (!text) {
     zx_error("mui: out of memory");
@@ -195,11 +198,14 @@ static UI_NATIVE(system_binding) {
 
 static UI_NATIVE(from_system_theme) {
   UI_SCOPE;
-  UI_RETURN(from_system(s, args[0],
+  UI_RETURN(from_system(s, m_argument(args, count, 0),
                         count > 1 && args[1].type != ZX_VOID ? args[1] : u_object(s)));
 }
 
 static UI_NATIVE(system_theme) {
+  if (count < 2 || args[1].type != ZX_FUNCTION) {
+    zx_error("mui.systemTheme requires options and a theme provider");
+  }
   UI_SCOPE;
   ZxValue options = args[0].type == ZX_VOID ? u_object(s) : args[0];
   ZxValue context = u_object(s), result = u_object(s), theme = u_object(s),

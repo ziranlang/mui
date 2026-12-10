@@ -134,7 +134,8 @@ static void progress_attributes(UiScope *s, ZxValue node, ZxValue model) {
 
 static UI_NATIVE(linear_progress) {
   UI_SCOPE;
-  ZxValue props = args[0], model = progress_model(s, props, 0), children = u_array(s);
+  ZxValue props = m_argument(args, count, 0), model = progress_model(s, props, 0),
+          children = u_array(s);
   for (int i = 0; i < 4; i++) {
     const char *class_name = i == 1   ? "mui-linear-progress-bar"
                              : i == 2 ? "mui-linear-progress-buffer"
@@ -161,7 +162,8 @@ static UI_NATIVE(linear_progress) {
 
 static UI_NATIVE(circular_progress) {
   UI_SCOPE;
-  ZxValue props = args[0], model = progress_model(s, props, 1), children = u_array(s);
+  ZxValue props = m_argument(args, count, 0), model = progress_model(s, props, 1),
+          children = u_array(s);
   ZxValue circle = u_node(s, "circle", "", zx_void());
   u_attr(s, circle, "when", zx_boolean(zx_truth(u_get(s, props, "track"))));
   u_attr(s, circle, "cx", zx_number(20));

@@ -105,7 +105,7 @@ static UI_NATIVE(create_theme) {
 static UI_NATIVE(theme_spacing) {
   UI_SCOPE;
   ZxValue result = u_text(s, "");
-  double unit = u_num(s, args[0], "spacing");
+  double unit = u_num(s, m_argument(args, count, 0), "spacing");
   for (size_t i = 1; i < count && i <= 4; i++) {
     if (args[i].type == ZX_VOID) {
       break;

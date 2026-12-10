@@ -32,7 +32,7 @@ static UI_NATIVE(control_event) {
 
 static UI_NATIVE(mui_switch) {
   UI_SCOPE;
-  ZxValue props = args[0];
+  ZxValue props = m_argument(args, count, 0);
   ZxValue thumb = u_node(s, "div", "mui-switch-thumb", zx_void());
   ZxValue node = u_node(s, "button", "mui-switch", thumb);
   m_copy(s, node, props, "id");
@@ -47,7 +47,7 @@ static UI_NATIVE(mui_switch) {
 
 static UI_NATIVE(checkbox) {
   UI_SCOPE;
-  ZxValue props = args[0], children = u_array(s);
+  ZxValue props = m_argument(args, count, 0), children = u_array(s);
   ZxValue input = u_node(s, "input", "", zx_void());
   const char *keys[] = {"id", "name", "value", "checked"};
   for (size_t i = 0; i < 4; i++) {
@@ -73,7 +73,7 @@ static UI_NATIVE(checkbox) {
 
 static UI_NATIVE(slider) {
   UI_SCOPE;
-  ZxValue props = args[0];
+  ZxValue props = m_argument(args, count, 0);
   ZxValue node = u_node(s, "input", "", zx_void());
   const char *keys[] = {"id", "name", "value"};
   for (size_t i = 0; i < 3; i++) {
@@ -96,7 +96,8 @@ static UI_NATIVE(slider) {
 
 static UI_NATIVE(accordion) {
   UI_SCOPE;
-  ZxValue props = args[0], children = u_array(s), heading_children = u_array(s);
+  ZxValue props = m_argument(args, count, 0), children = u_array(s),
+          heading_children = u_array(s);
   u_push(s, heading_children,
          u_node(s, "span", "mui-accordion-label", u_get(s, props, "label")));
   ZxValue indicator = u_node(s, "span", "mui-accordion-indicator",
@@ -209,7 +210,7 @@ static UI_NATIVE(radio_binding) {
 
 static UI_NATIVE(radio_group) {
   UI_SCOPE;
-  ZxValue props = args[0], context = u_object(s);
+  ZxValue props = m_argument(args, count, 0), context = u_object(s);
   u_set(s, context, "props", props);
   ZxValue node =
       u_node(s, "div", "", u_bind(s, radio_binding, context, RADIO_CHILDREN, 0));
