@@ -1,4 +1,4 @@
-#include "native.h"
+#include "mui.h"
 
 enum {
   FIELD_CLASS,
@@ -12,97 +12,89 @@ enum {
   FIELD_REVEAL_CLICK
 };
 
-static UI_NATIVE(field_binding) {
-  UI_SCOPE;
-  UI_CONTEXT;
-  ZxValue props = u_get(s, context, "props");
-  ZxValue error = u_read(s, props, "error");
-  int invalid = error.type == ZX_STRING && u_length(error) > 0;
-  int revealed = zx_truth(u_get(s, context, "revealed"));
+static zx_value field_binding(zx_value capture, zx_value arguments) {
+  (void)arguments;
+  zx_value context = u_at(capture, 0);
+  int op = u_int(capture, 1);
+  zx_value props = u_get(context, "props");
+  zx_value error = u_read(props, "error");
+  int invalid = zxv_is_string(error) && u_length(error) > 0;
+  int revealed = zxv_truth(u_get(context, "revealed"));
   switch (op) {
   case FIELD_CLASS:
-    UI_RETURN(u_text(s, invalid ? "mui-field mui-field-error" : "mui-field"));
+    return zxv_string(invalid ? "mui-field mui-field-error" : "mui-field");
   case FIELD_TYPE:
-    UI_RETURN(revealed ? u_text(s, "text")
-                       : m_optional(s, props, "type", u_text(s, "text")));
+    return revealed ? zxv_string("text")
+                    : m_optional(props, "type", zxv_string("text"));
   case FIELD_MESSAGE:
-    UI_RETURN(invalid ? error
-                      : m_default(u_read(s, props, "helperText"), u_text(s, "")));
+    return invalid ? error : m_default(u_read(props, "helperText"), zxv_string(""));
   case FIELD_INVALID:
-    UI_RETURN(u_text(s, invalid ? "true" : "false"));
+    return zxv_string(invalid ? "true" : "false");
   case FIELD_MESSAGE_VISIBLE:
   case FIELD_DESCRIPTION: {
-    ZxValue helper = u_read(s, props, "helperText");
-    int visible = invalid || (helper.type == ZX_STRING && u_length(helper));
+    zx_value helper = u_read(props, "helperText");
+    int visible = invalid || (zxv_is_string(helper) && u_length(helper));
     if (op == FIELD_DESCRIPTION) {
-      UI_RETURN(visible ? u_suffix(s, u_get(s, props, "id"), "-message") : zx_void());
+      return visible ? u_suffix(u_get(props, "id"), "-message") : zxv_undefined();
     }
-    UI_RETURN(zx_boolean(visible));
+    return zxv_boolean(visible);
   }
   case FIELD_REVEAL_TEXT:
-    UI_RETURN(m_default(u_read(s, props, revealed ? "hideLabel" : "showLabel"),
-                        u_text(s, revealed ? "Hide" : "Show")));
+    return m_default(u_read(props, revealed ? "hideLabel" : "showLabel"),
+                     zxv_string(revealed ? "Hide" : "Show"));
   case FIELD_REVEAL_PRESSED:
-    UI_RETURN(u_text(s, revealed ? "true" : "false"));
+    return zxv_string(revealed ? "true" : "false");
   case FIELD_REVEAL_CLICK:
-    if (!zx_truth(u_read(s, props, "disabled"))) {
-      u_set(s, context, "revealed", zx_boolean(!revealed));
+    if (!zxv_truth(u_read(props, "disabled"))) {
+      u_set(context, "revealed", zxv_boolean(!revealed));
     }
     break;
   }
-  UI_RETURN(zx_void());
+  return zxv_undefined();
 }
 
-static UI_NATIVE(text_field) {
-  UI_SCOPE;
-  ZxValue props = m_argument(args, count, 0);
-  ZxValue state = u_object(s);
-  u_set(s, state, "props", props);
-  u_set(s, state, "revealed", zx_boolean(0));
+zx_value mui_text_field(zx_value props) {
+  zx_value state = zxv_object();
+  u_set(state, "props", props);
+  u_set(state, "revealed", zxv_boolean(0));
   int reveal =
-      zx_truth(u_get(s, props, "reveal")) && u_is(u_get(s, props, "type"), "password");
-  ZxValue id = u_get(s, props, "id");
-  ZxValue label = u_node(s, "label", "", u_get(s, props, "label"));
-  u_attr(s, label, "for", id);
-  ZxValue input = u_node(s, "input", reveal ? "mui-field-reveal" : "", zx_void());
+      zxv_truth(u_get(props, "reveal")) && u_is(u_get(props, "type"), "password");
+  zx_value id = u_get(props, "id");
+  zx_value label = u_node("label", "", u_get(props, "label"));
+  u_attr(label, "for", id);
+  zx_value input = u_node("input", reveal ? "mui-field-reveal" : "", zxv_undefined());
   const char *keys[] = {"id",           "name",      "value",       "onInput",
                         "autoComplete", "inputMode", "placeholder", "disabled",
                         "readOnly",     "required",  "maxLength"};
   for (size_t i = 0; i < sizeof keys / sizeof *keys; i++) {
-    m_copy(s, input, props, keys[i]);
+    m_copy(input, props, keys[i]);
   }
-  u_attr(s, input, "type", u_bind(s, field_binding, state, FIELD_TYPE, 0));
-  u_attr(s, input, "aria-invalid", u_bind(s, field_binding, state, FIELD_INVALID, 0));
-  u_attr(s, input, "aria-describedby",
-         u_bind(s, field_binding, state, FIELD_DESCRIPTION, 0));
-  ZxValue controls = u_array(s);
-  u_push(s, controls, input);
+  u_attr(input, "type", u_bind(field_binding, state, FIELD_TYPE, 0));
+  u_attr(input, "aria-invalid", u_bind(field_binding, state, FIELD_INVALID, 0));
+  u_attr(input, "aria-describedby", u_bind(field_binding, state, FIELD_DESCRIPTION, 0));
+  zx_value controls = zxv_array();
+  u_push(controls, input);
   if (reveal) {
-    ZxValue button = u_node(s, "button", "mui-field-toggle",
-                            u_bind(s, field_binding, state, FIELD_REVEAL_TEXT, 0));
-    u_attr(s, button, "id", u_suffix(s, id, "-reveal"));
-    u_attr(s, button, "type", u_text(s, "button"));
-    u_attr(s, button, "aria-controls", id);
-    u_attr(s, button, "aria-pressed",
-           u_bind(s, field_binding, state, FIELD_REVEAL_PRESSED, 0));
-    u_attr(s, button, "onClick",
-           u_bind(s, field_binding, state, FIELD_REVEAL_CLICK, 0));
-    m_copy(s, button, props, "disabled");
-    u_push(s, controls, button);
+    zx_value button = u_node("button", "mui-field-toggle",
+                             u_bind(field_binding, state, FIELD_REVEAL_TEXT, 0));
+    u_attr(button, "id", u_suffix(id, "-reveal"));
+    u_attr(button, "type", zxv_string("button"));
+    u_attr(button, "aria-controls", id);
+    u_attr(button, "aria-pressed",
+           u_bind(field_binding, state, FIELD_REVEAL_PRESSED, 0));
+    u_attr(button, "onClick", u_bind(field_binding, state, FIELD_REVEAL_CLICK, 0));
+    m_copy(button, props, "disabled");
+    u_push(controls, button);
   }
-  ZxValue message = u_node(s, "small", "mui-field-message",
-                           u_bind(s, field_binding, state, FIELD_MESSAGE, 0));
-  u_attr(s, message, "id", u_suffix(s, id, "-message"));
-  u_attr(s, message, "when", u_bind(s, field_binding, state, FIELD_MESSAGE_VISIBLE, 0));
-  ZxValue children = u_array(s);
-  u_push(s, children, label);
-  u_push(s, children, u_node(s, "div", "mui-field-control", controls));
-  u_push(s, children, message);
-  ZxValue node = u_node(s, "div", "", children);
-  u_attr(s, node, "className", u_bind(s, field_binding, state, FIELD_CLASS, 0));
-  UI_RETURN(node);
-}
-
-void mui_forms_register(ZxRuntime *r) {
-  zx_register_native(r, "mui.TextField", text_field);
+  zx_value message = u_node("small", "mui-field-message",
+                            u_bind(field_binding, state, FIELD_MESSAGE, 0));
+  u_attr(message, "id", u_suffix(id, "-message"));
+  u_attr(message, "when", u_bind(field_binding, state, FIELD_MESSAGE_VISIBLE, 0));
+  zx_value children = zxv_array();
+  u_push(children, label);
+  u_push(children, u_node("div", "mui-field-control", controls));
+  u_push(children, message);
+  zx_value node = u_node("div", "", children);
+  u_attr(node, "className", u_bind(field_binding, state, FIELD_CLASS, 0));
+  return node;
 }

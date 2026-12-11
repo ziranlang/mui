@@ -1,127 +1,120 @@
-#include "native.h"
+#include "mui.h"
 
 static int finite_range(double value, double min, double max) {
-  return isfinite(value) && value >= min && value <= max;
+  return u_is_finite(value) && value >= min && value <= max;
 }
 
-ZxValue mui_theme(UiScope *s, ZxValue options) {
+zx_value mui_theme(zx_value options) {
   static const char *palettes[] = {"primary", "secondary", "error",
                                    "warning", "info",      "success"};
   static const char *variants[] = {"h1",     "h2",        "h3",        "h4",    "h5",
                                    "h6",     "subtitle1", "subtitle2", "body1", "body2",
                                    "button", "caption",   "overline"};
-  int dark = u_is(u_get(s, options, "mode"), "dark");
-  ZxValue style = u_text(s, ""), palette = u_get(s, options, "palette");
+  int dark = u_is(u_get(options, "mode"), "dark");
+  zx_value style = zxv_string(""), palette = u_get(options, "palette");
   for (size_t i = 0; i < 6; i++) {
-    ZxValue value = zx_truth(palette) ? u_get(s, palette, palettes[i]) : zx_void();
-    if (value.type == ZX_VOID) {
+    zx_value value = zxv_truth(palette) ? u_get(palette, palettes[i]) : zxv_undefined();
+    if (u_is_undefined(value)) {
       continue;
     }
-    ZxValue p = mui_palette(s, value, dark);
-    if (p.type == ZX_VOID) {
-      return zx_void();
+    zx_value p = mui_palette(value, dark);
+    if (u_is_undefined(p)) {
+      return zxv_undefined();
     }
     const char *keys[] = {"main",      "light",       "dark",  "contrast",
                           "container", "onContainer", "hover", "pressed"};
     const char *tokens[] = {"main",      "light",        "dark",  "contrast",
                             "container", "on-container", "hover", "pressed"};
     for (size_t j = 0; j < 8; j++) {
-      char name[64];
-      snprintf(name, sizeof name, "%s-%s", palettes[i], tokens[j]);
-      m_token(s, &style, name, u_get(s, p, keys[j]));
+      zx_value name = m_add(m_add(zxv_string(palettes[i]), "-"), tokens[j]);
+      m_named_token(&style, name, u_get(p, keys[j]));
     }
   }
-  ZxValue spacing = m_optional(s, options, "spacing", zx_number(8));
-  if (!finite_range(spacing.number, 0, 128)) {
-    return zx_void();
+  zx_value spacing = m_optional(options, "spacing", zxv_number(8));
+  if (!finite_range(u_value_number(spacing), 0, 128)) {
+    return zxv_undefined();
   }
-  if (u_get(s, options, "spacing").type != ZX_VOID) {
+  if (!u_is_undefined(u_get(options, "spacing"))) {
     for (int i = 0; i <= 12; i++) {
-      char name[32];
-      snprintf(name, sizeof name, "space-%d", i);
-      m_pixels_token(s, &style, name, spacing.number * i);
+      zx_value name = m_join(zxv_string("space-"), zxv_number(i));
+      m_named_token(&style, name, m_pixels(u_value_number(spacing) * i));
     }
   }
-  ZxValue radius = u_get(s, options, "radius");
-  if (radius.type != ZX_VOID) {
-    if (!finite_range(radius.number, 0, 63)) {
-      return zx_void();
+  zx_value radius = u_get(options, "radius");
+  if (!u_is_undefined(radius)) {
+    if (!finite_range(u_value_number(radius), 0, 63)) {
+      return zxv_undefined();
     }
-    m_pixels_token(s, &style, "radius", radius.number);
-    m_pixels_token(s, &style, "radius-card", radius.number * 3);
-    m_pixels_token(s, &style, "radius-dialog", radius.number * 4);
+    m_pixels_token(&style, "radius", u_value_number(radius));
+    m_pixels_token(&style, "radius-card", u_value_number(radius) * 3);
+    m_pixels_token(&style, "radius-dialog", u_value_number(radius) * 4);
   }
-  ZxValue button = u_get(s, options, "buttonRadius");
-  if (button.type != ZX_VOID) {
-    if (!finite_range(button.number, 0, 255)) {
-      return zx_void();
+  zx_value button = u_get(options, "buttonRadius");
+  if (!u_is_undefined(button)) {
+    if (!finite_range(u_value_number(button), 0, 255)) {
+      return zxv_undefined();
     }
-    m_pixels_token(s, &style, "radius-button", button.number);
+    m_pixels_token(&style, "radius-button", u_value_number(button));
   }
-  ZxValue typography = u_get(s, options, "typography");
+  zx_value typography = u_get(options, "typography");
   for (size_t i = 0; i < 13; i++) {
-    ZxValue type = zx_truth(typography) ? u_get(s, typography, variants[i]) : zx_void();
-    if (!zx_truth(type)) {
+    zx_value type =
+        zxv_truth(typography) ? u_get(typography, variants[i]) : zxv_undefined();
+    if (!zxv_truth(type)) {
       continue;
     }
     const char *keys[] = {"size", "weight", "lineHeight", "letterSpacing"};
     const char *tokens[] = {"size", "weight", "line-height", "letter-spacing"};
     double min[] = {1, 100, 0, -32}, max[] = {255, 900, 20, 64};
     for (size_t j = 0; j < 4; j++) {
-      ZxValue n = u_get(s, type, keys[j]);
-      if (n.type == ZX_VOID) {
+      zx_value n = u_get(type, keys[j]);
+      if (u_is_undefined(n)) {
         continue;
       }
-      if (!finite_range(n.number, min[j], max[j]) ||
-          (j == 1 && fmod(n.number, 10) != 0)) {
-        return zx_void();
+      if (!finite_range(u_value_number(n), min[j], max[j]) ||
+          (j == 1 && fmod(u_value_number(n), 10) != 0)) {
+        return zxv_undefined();
       }
-      char name[64];
-      snprintf(name, sizeof name, "%s-%s", variants[i], tokens[j]);
+      zx_value name = m_add(m_add(zxv_string(variants[i]), "-"), tokens[j]);
       if (j == 0 || j == 3) {
-        m_pixels_token(s, &style, name, n.number);
+        m_named_token(&style, name, m_pixels(u_value_number(n)));
       } else {
-        m_token(s, &style, name, m_text(s, n));
+        m_named_token(&style, name, zxv_to_string(n));
       }
     }
   }
-  ZxValue result = u_object(s);
-  const char *density = u_is(u_get(s, options, "density"), "compact") ? " mui-compact"
-                        : u_is(u_get(s, options, "density"), "comfortable")
+  zx_value result = zxv_object();
+  const char *density = u_is(u_get(options, "density"), "compact") ? " mui-compact"
+                        : u_is(u_get(options, "density"), "comfortable")
                             ? " mui-comfortable"
                             : "";
-  u_set(s, result, "className",
-        m_add(s, u_text(s, dark ? "mui mui-dark" : "mui mui-light"), density));
-  u_set(s, result, "style", style);
-  u_set(s, result, "spacing", spacing);
+  u_set(result, "className",
+        m_add(zxv_string(dark ? "mui mui-dark" : "mui mui-light"), density));
+  u_set(result, "style", style);
+  u_set(result, "spacing", spacing);
   return result;
 }
 
-static UI_NATIVE(create_theme) {
-  UI_SCOPE;
-  UI_RETURN(mui_theme(s, count && args[0].type != ZX_VOID ? args[0] : u_object(s)));
+zx_value mui_create_theme(zx_value options) {
+  return mui_theme(m_default(options, zxv_object()));
 }
 
-static UI_NATIVE(theme_spacing) {
-  UI_SCOPE;
-  ZxValue result = u_text(s, "");
-  double unit = u_num(s, m_argument(args, count, 0), "spacing");
-  for (size_t i = 1; i < count && i <= 4; i++) {
-    if (args[i].type == ZX_VOID) {
+zx_value mui_spacing(zx_value theme, zx_value a, zx_value b, zx_value c, zx_value d) {
+  zx_value result = zxv_string("");
+  double unit = u_num(theme, "spacing");
+  zx_value factors[] = {a, b, c, d};
+  for (size_t i = 0; i < 4; i++) {
+    if (u_is_undefined(factors[i])) {
       break;
     }
-    if (!finite_range(args[i].number, -128, 128)) {
-      UI_RETURN(u_text(s, ""));
+    double factor = u_value_number(factors[i]);
+    if (!finite_range(factor, -128, 128)) {
+      return zxv_string("");
     }
-    result = m_add(s,
-                   m_join(s, i > 1 ? m_add(s, result, " ") : result,
-                          m_text(s, zx_number(args[i].number * unit))),
-                   "px");
+    if (i > 0) {
+      result = m_add(result, " ");
+    }
+    result = m_join(result, m_pixels(factor * unit));
   }
-  UI_RETURN(result);
-}
-
-void mui_theme_register(ZxRuntime *r) {
-  zx_register_native(r, "mui.createTheme", create_theme);
-  zx_register_native(r, "mui.spacing", theme_spacing);
+  return result;
 }

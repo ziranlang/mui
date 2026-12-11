@@ -1,4 +1,4 @@
-import { native } from "ziran";
+import { mui_switch } from "./controls.c";
 
 import type { Element } from "ziran";
 
@@ -10,4 +10,4 @@ interface SwitchProps {
   onChange: (checked: boolean) => void;
 }
 
-export const Switch: (props: SwitchProps) => Element = native("mui.Switch");
+export const Switch = mui_switch as (props: SwitchProps) => Element;

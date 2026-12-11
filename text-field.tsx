@@ -1,4 +1,4 @@
-import { native } from "ziran";
+import { mui_text_field } from "./forms.c";
 import type { Element } from "ziran";
 import "./forms.css";
 
@@ -24,4 +24,4 @@ export interface TextFieldProps {
   hideLabel?: () => string;
 }
 
-export const TextField: (props: TextFieldProps) => Element = native("mui.TextField");
+export const TextField = mui_text_field as (props: TextFieldProps) => Element;

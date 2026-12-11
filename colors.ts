@@ -1,18 +1,25 @@
-import { native } from "ziran";
+import {
+  mui_normalize_color,
+  mui_mix_color,
+  mui_luminance,
+  mui_contrast_ratio,
+  mui_contrast_text,
+  mui_create_palette
+} from "./colors.c";
 
-import "../color/rgb";
+export const normalizeColor = mui_normalize_color as (value: string) => string;
 
-export const normalizeColor: (value: string) => string = native("mui.normalizeColor");
+export const mixColor = mui_mix_color as (
+  a: string,
+  b: string,
+  amount: number
+) => string;
 
-export const mixColor: (a: string, b: string, amount: number) => string =
-  native("mui.mixColor");
+export const luminance = mui_luminance as (value: string) => number;
 
-export const luminance: (value: string) => number = native("mui.luminance");
+export const contrastRatio = mui_contrast_ratio as (a: string, b: string) => number;
 
-export const contrastRatio: (a: string, b: string) => number =
-  native("mui.contrastRatio");
-
-export const contrastText: (color: string) => string = native("mui.contrastText");
+export const contrastText = mui_contrast_text as (color: string) => string;
 
 export interface Palette {
   main: string;
@@ -25,5 +32,7 @@ export interface Palette {
   pressed: string;
 }
 
-export const createPalette: (value: string, dark?: boolean) => Palette | undefined =
-  native("mui.createPalette");
+export const createPalette = mui_create_palette as (
+  value: string,
+  dark?: boolean
+) => Palette | undefined;

@@ -1,4 +1,4 @@
-import { native } from "ziran";
+import { mui_radio_group } from "./controls.c";
 
 import type { Element } from "ziran";
 
@@ -23,4 +23,4 @@ interface RadioGroupProps {
   className?: string;
 }
 
-export const RadioGroup: (props: RadioGroupProps) => Element = native("mui.RadioGroup");
+export const RadioGroup = mui_radio_group as (props: RadioGroupProps) => Element;

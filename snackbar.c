@@ -1,4 +1,4 @@
-#include "native.h"
+#include "mui.h"
 
 enum {
   SNACKBAR_OPEN,
@@ -17,128 +17,122 @@ static const double snackbar_bottom = 16;
 static const double snackbar_max_width = 568;
 static const double snackbar_default_height = 48;
 
-static int snackbar_open(UiScope *s, ZxValue props) {
-  return zx_truth(u_read(s, props, "open")) &&
-         u_length(m_text(s, u_read(s, props, "message"))) > 0;
+static int snackbar_open(zx_value props) {
+  return zxv_truth(u_read(props, "open")) &&
+         u_length(zxv_to_string(u_read(props, "message"))) > 0;
 }
 
-static double snackbar_width(UiScope *s) {
-  double width = u_num(s, u_viewport(s), "width") - 2 * snackbar_margin;
-  return fmax(1, fmin(snackbar_max_width, width));
+static double snackbar_width(void) {
+  double width = u_num(zxv_viewport(), "width") - 2 * snackbar_margin;
+  return u_max(1, u_min(snackbar_max_width, width));
 }
 
-static double snackbar_height(UiScope *s, ZxValue props) {
-  ZxValue box = u_bounds(s, u_get(s, props, "id"));
-  return zx_truth(box) ? u_num(s, box, "height") : snackbar_default_height;
+static double snackbar_height(zx_value props) {
+  zx_value box = zxv_bounds(u_get(props, "id"));
+  return zxv_truth(box) ? u_num(box, "height") : snackbar_default_height;
 }
 
-static double snackbar_duration(UiScope *s, ZxValue props) {
-  ZxValue duration = m_optional(s, props, "autoHideDuration", zx_number(4000));
-  if (duration.type != ZX_NUMBER || !isfinite(duration.number) || duration.number < 0) {
-    zx_error("mui.Snackbar: autoHideDuration must be a non-negative number");
+static double snackbar_duration(zx_value props) {
+  zx_value duration = m_optional(props, "autoHideDuration", zxv_number(4000));
+  if (!zxv_is_number(duration) || !u_is_finite(u_value_number(duration)) ||
+      u_value_number(duration) < 0) {
+    mui_error("mui.Snackbar: autoHideDuration must be a non-negative number");
   }
-  return duration.number;
+  return u_value_number(duration);
 }
 
-static ZxValue snackbar_frame(UiScope *s, ZxValue model, double time) {
-  ZxValue props = u_get(s, model, "props");
-  ZxValue message = m_text(s, u_read(s, props, "message"));
-  if (u_num(s, model, "start") < 0 || !m_equal(message, u_get(s, model, "shown"))) {
-    u_set(s, model, "shown", message);
-    u_number(s, model, "start", time);
+static zx_value snackbar_frame(zx_value model, double time) {
+  zx_value props = u_get(model, "props");
+  zx_value message = zxv_to_string(u_read(props, "message"));
+  if (u_num(model, "start") < 0 || !zxv_equal(message, u_get(model, "shown"))) {
+    u_set(model, "shown", message);
+    u_number(model, "start", time);
   }
-  double height = snackbar_height(s, props);
-  int moved = height != u_num(s, model, "height");
-  if (time - u_num(s, model, "start") < snackbar_duration(s, props)) {
-    return zx_boolean(moved);
+  double height = snackbar_height(props);
+  int moved = height != u_num(model, "height");
+  if (time - u_num(model, "start") < snackbar_duration(props)) {
+    return zxv_boolean(moved);
   }
-  u_number(s, model, "start", INFINITY);
-  u_call(s, u_get(s, props, "onClose"), NULL, 0);
-  return zx_boolean(1);
+  u_number(model, "start", (1.0 / 0.0));
+  zxv_call0(u_get(props, "onClose"));
+  return zxv_boolean(1);
 }
 
-static UI_NATIVE(snackbar_binding) {
-  UI_SCOPE;
-  UI_CONTEXT;
-  ZxValue props = u_get(s, context, "props");
+static zx_value snackbar_binding(zx_value capture, zx_value arguments) {
+  zx_value context = u_at(capture, 0);
+  int op = u_int(capture, 1);
+  zx_value props = u_get(context, "props");
   if (op == SNACKBAR_OPEN) {
-    int open = snackbar_open(s, props);
+    int open = snackbar_open(props);
     if (!open) {
-      u_number(s, context, "start", -1);
+      u_number(context, "start", -1);
     }
-    UI_RETURN(zx_boolean(open));
+    return zxv_boolean(open);
   }
   if (op == SNACKBAR_MESSAGE) {
-    UI_RETURN(m_text(s, u_read(s, props, "message")));
+    return zxv_to_string(u_read(props, "message"));
   }
   if (op == SNACKBAR_ACTION) {
-    UI_RETURN(u_read(s, props, "action"));
+    return u_read(props, "action");
   }
   if (op == SNACKBAR_HAS_ACTION) {
-    ZxValue action = u_get(s, props, "action");
-    UI_RETURN(
-        zx_boolean(zx_truth(action) && u_length(m_text(s, u_eval(s, action))) > 0));
+    zx_value action = u_get(props, "action");
+    return zxv_boolean(zxv_truth(action) &&
+                       u_length(zxv_to_string(u_eval(action))) > 0);
   }
   if (op == SNACKBAR_WIDTH) {
-    UI_RETURN(zx_number(snackbar_width(s)));
+    return zxv_number(snackbar_width());
   }
   if (op == SNACKBAR_X) {
-    UI_RETURN(
-        zx_number(floor((u_num(s, u_viewport(s), "width") - snackbar_width(s)) / 2)));
+    return zxv_number(floor((u_num(zxv_viewport(), "width") - snackbar_width()) / 2));
   }
   if (op == SNACKBAR_Y) {
-    double height = snackbar_height(s, props);
-    u_number(s, context, "height", height);
-    double top = u_num(s, u_viewport(s), "height") - snackbar_bottom - height;
-    UI_RETURN(zx_number(floor(fmax(0, top))));
+    double height = snackbar_height(props);
+    u_number(context, "height", height);
+    double top = u_num(zxv_viewport(), "height") - snackbar_bottom - height;
+    return zxv_number(floor(u_max(0, top)));
   }
   if (op == SNACKBAR_CLOSE) {
-    u_number(s, context, "start", INFINITY);
-    u_call(s, u_get(s, props, "onClose"), NULL, 0);
-    UI_RETURN(zx_void());
+    u_number(context, "start", (1.0 / 0.0));
+    zxv_call0(u_get(props, "onClose"));
+    return zxv_undefined();
   }
-  double time = count > 0 && args[0].type == ZX_NUMBER ? args[0].number : 0;
-  UI_RETURN(snackbar_frame(s, context, time));
+  double time = zxv_is_number(u_at(arguments, 0)) ? u_at_number(arguments, 0) : 0;
+  return snackbar_frame(context, time);
 }
 
-static UI_NATIVE(snackbar) {
-  UI_SCOPE;
-  ZxValue props = m_argument(args, count, 0), model = u_object(s);
-  if (!zx_truth(u_get(s, props, "id"))) {
-    zx_error("mui.Snackbar: id is required");
+zx_value mui_snackbar(zx_value props) {
+  zx_value model = zxv_object();
+  if (!zxv_truth(u_get(props, "id"))) {
+    mui_error("mui.Snackbar: id is required");
   }
-  u_set(s, model, "props", props);
-  u_set(s, model, "shown", u_text(s, ""));
-  u_number(s, model, "start", -1);
-  u_number(s, model, "height", snackbar_default_height);
-  ZxValue children = u_array(s);
-  u_push(s, children,
-         u_node(s, "p", "mui-snackbar-message",
-                u_bind(s, snackbar_binding, model, SNACKBAR_MESSAGE, 0)));
-  ZxValue action = u_node(s, "button", "mui-snackbar-action",
-                          u_bind(s, snackbar_binding, model, SNACKBAR_ACTION, 0));
-  u_attr(s, action, "type", u_text(s, "button"));
-  u_attr(s, action, "when", u_bind(s, snackbar_binding, model, SNACKBAR_HAS_ACTION, 0));
-  u_attr(s, action, "onClick", u_bind(s, snackbar_binding, model, SNACKBAR_CLOSE, 0));
-  u_push(s, children, action);
-  ZxValue node = u_node(s, "div", "ziran-popover mui-snackbar", children);
-  m_copy(s, node, props, "id");
-  u_attr(s, node, "role", u_text(s, "status"));
-  u_attr(s, node, "aria-live", u_text(s, "polite"));
-  u_attr(s, node, "popover", u_text(s, "manual"));
-  u_attr(s, node, "popoverPlacement", u_text(s, "top-start"));
+  u_set(model, "props", props);
+  u_set(model, "shown", zxv_string(""));
+  u_number(model, "start", -1);
+  u_number(model, "height", snackbar_default_height);
+  zx_value children = zxv_array();
+  u_push(children, u_node("p", "mui-snackbar-message",
+                          u_bind(snackbar_binding, model, SNACKBAR_MESSAGE, 0)));
+  zx_value action = u_node("button", "mui-snackbar-action",
+                           u_bind(snackbar_binding, model, SNACKBAR_ACTION, 0));
+  u_attr(action, "type", zxv_string("button"));
+  u_attr(action, "when", u_bind(snackbar_binding, model, SNACKBAR_HAS_ACTION, 0));
+  u_attr(action, "onClick", u_bind(snackbar_binding, model, SNACKBAR_CLOSE, 0));
+  u_push(children, action);
+  zx_value node = u_node("div", "ziran-popover mui-snackbar", children);
+  m_copy(node, props, "id");
+  u_attr(node, "role", zxv_string("status"));
+  u_attr(node, "aria-live", zxv_string("polite"));
+  u_attr(node, "popover", zxv_string("manual"));
+  u_attr(node, "popoverPlacement", zxv_string("top-start"));
   const char *keys[] = {"popoverOpen", "width", "popoverX", "popoverY"};
   const int ops[] = {SNACKBAR_OPEN, SNACKBAR_WIDTH, SNACKBAR_X, SNACKBAR_Y};
   for (int i = 0; i < 4; i++) {
-    u_attr(s, node, keys[i], u_bind(s, snackbar_binding, model, ops[i], 0));
+    u_attr(node, keys[i], u_bind(snackbar_binding, model, ops[i], 0));
   }
-  u_attr(s, node, "onDismiss", u_bind(s, snackbar_binding, model, SNACKBAR_CLOSE, 0));
-  if (snackbar_duration(s, props) > 0) {
-    u_attr(s, node, "onFrame", u_bind(s, snackbar_binding, model, SNACKBAR_FRAME, 0));
+  u_attr(node, "onDismiss", u_bind(snackbar_binding, model, SNACKBAR_CLOSE, 0));
+  if (snackbar_duration(props) > 0) {
+    u_attr(node, "onFrame", u_bind(snackbar_binding, model, SNACKBAR_FRAME, 0));
   }
-  UI_RETURN(node);
-}
-
-void mui_snackbar_register(ZxRuntime *r) {
-  zx_register_native(r, "mui.Snackbar", snackbar);
+  return node;
 }

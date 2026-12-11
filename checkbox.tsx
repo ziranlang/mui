@@ -1,4 +1,4 @@
-import { native } from "ziran";
+import { mui_checkbox } from "./controls.c";
 
 import type { Element } from "ziran";
 
@@ -18,4 +18,4 @@ interface CheckboxProps {
   className?: string;
 }
 
-export const Checkbox: (props: CheckboxProps) => Element = native("mui.Checkbox");
+export const Checkbox = mui_checkbox as (props: CheckboxProps) => Element;

@@ -1,6 +1,4 @@
-import { native } from "ziran";
-
-import "../text/ascii";
+import { mui_menu } from "./menu.c";
 
 import { Popover } from "../ui/popover";
 
@@ -36,8 +34,10 @@ interface MenuProps {
   triggerClassName?: string;
 }
 
-const create: (props: MenuProps, popover: (props: PopoverProps) => Element) => Element =
-  native("mui.Menu");
+const create = mui_menu as (
+  props: MenuProps,
+  popover: (props: PopoverProps) => Element
+) => Element;
 
 export function Menu(props: MenuProps): Element {
   return create(props, Popover);

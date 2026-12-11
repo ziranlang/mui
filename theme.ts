@@ -1,4 +1,5 @@
-import { native } from "ziran";
+import { mui_create_theme, mui_spacing } from "./theme.c";
+import "./colors.c";
 
 export type PaletteName =
   "primary" | "secondary" | "error" | "warning" | "info" | "success";
@@ -66,13 +67,14 @@ export interface Theme {
   spacing: number;
 }
 
-export const createTheme: (options?: ThemeOptions) => Theme | undefined =
-  native("mui.createTheme");
+export const createTheme = mui_create_theme as (
+  options?: ThemeOptions
+) => Theme | undefined;
 
-export const spacing: (
+export const spacing = mui_spacing as (
   theme: Theme,
   a: number,
   b?: number,
   c?: number,
   d?: number
-) => string = native("mui.spacing");
+) => string;

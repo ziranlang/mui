@@ -1,6 +1,7 @@
-import { native } from "ziran";
+import { mui_linear_progress } from "./progress-ui.c";
+import "./progress.c";
 
-import "../ui/animation";
+import { animationClock } from "../ui/animation";
 
 import type { Element } from "ziran";
 
@@ -18,5 +19,5 @@ interface LinearProgressProps {
   className?: string;
 }
 
-export const LinearProgress: (props: LinearProgressProps) => Element =
-  native("mui.LinearProgress");
+export const LinearProgress: (props: LinearProgressProps) => Element = (props) =>
+  mui_linear_progress(props, animationClock) as Element;

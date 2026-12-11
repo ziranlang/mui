@@ -1,6 +1,7 @@
-import { native } from "ziran";
+import { mui_circular_progress } from "./progress-ui.c";
+import "./progress.c";
 
-import "../ui/animation";
+import { animationClock } from "../ui/animation";
 
 import type { Element } from "ziran";
 
@@ -19,5 +20,5 @@ interface CircularProgressProps {
   className?: string;
 }
 
-export const CircularProgress: (props: CircularProgressProps) => Element =
-  native("mui.CircularProgress");
+export const CircularProgress: (props: CircularProgressProps) => Element = (props) =>
+  mui_circular_progress(props, animationClock) as Element;

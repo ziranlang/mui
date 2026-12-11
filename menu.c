@@ -1,4 +1,4 @@
-#include "native.h"
+#include "mui.h"
 #include "../text/ziran_text.h"
 
 enum {
@@ -15,84 +15,85 @@ enum {
   MENU_ITEM_CHECKED
 };
 
-static void close_menu(UiScope *s, ZxValue model) {
-  ZxValue props = u_get(s, model, "props"), open = zx_boolean(0);
-  u_call(s, u_get(s, props, "onOpenChange"), &open, 1);
-  u_set(s, model, "prefix", u_text(s, ""));
+static void close_menu(zx_value model) {
+  zx_value props = u_get(model, "props"), open = zxv_boolean(0);
+  u_call(u_get(props, "onOpenChange"), &open, 1);
+  u_set(model, "prefix", zxv_string(""));
 }
 
-static ZxValue menu_item_id(UiScope *s, ZxValue props, ZxValue item) {
-  return m_id(s, props, "-item-", u_get(s, item, "id"));
+static zx_value menu_item_id(zx_value props, zx_value item) {
+  return m_id(props, "-item-", u_get(item, "id"));
 }
 
-static int separator(UiScope *s, ZxValue item) {
-  return u_is(u_get(s, item, "kind"), "separator");
+static int separator(zx_value item) {
+  return u_is(u_get(item, "kind"), "separator");
 }
 
-static void show_menu(UiScope *s, ZxValue model, int last) {
-  ZxValue props = u_get(s, model, "props");
-  if (zx_truth(u_read(s, props, "disabled"))) {
+static void show_menu(zx_value model, int last) {
+  zx_value props = u_get(model, "props");
+  if (zxv_truth(u_read(props, "disabled"))) {
     return;
   }
-  ZxValue items = u_read(s, props, "items"), open = zx_boolean(1);
-  u_call(s, u_get(s, props, "onOpenChange"), &open, 1);
-  u_set(s, model, "prefix", u_text(s, ""));
+  zx_value items = u_read(props, "items"), open = zxv_boolean(1);
+  u_call(u_get(props, "onOpenChange"), &open, 1);
+  u_set(model, "prefix", zxv_string(""));
   for (size_t n = 0; n < u_length(items); n++) {
-    ZxValue item = u_at(s, items, last ? u_length(items) - 1 - n : n);
-    if (!separator(s, item)) {
-      u_focus(s, menu_item_id(s, props, item));
+    zx_value item = u_at(items, last ? u_length(items) - 1 - n : n);
+    if (!separator(item)) {
+      zxv_focus(menu_item_id(props, item));
       return;
     }
   }
-  u_focus(s, m_add(s, u_get(s, props, "id"), "-list"));
+  zxv_focus(m_add(u_get(props, "id"), "-list"));
 }
 
-static void choose_menu(UiScope *s, ZxValue model, ZxValue item) {
-  ZxValue props = u_get(s, model, "props");
-  if (zx_truth(u_read(s, props, "disabled")) || zx_truth(u_get(s, item, "disabled")) ||
-      separator(s, item)) {
+static void choose_menu(zx_value model, zx_value item) {
+  zx_value props = u_get(model, "props");
+  if (zxv_truth(u_read(props, "disabled")) || zxv_truth(u_get(item, "disabled")) ||
+      separator(item)) {
     return;
   }
-  ZxValue id = u_get(s, item, "id");
-  u_call(s, u_get(s, props, "onSelect"), &id, 1);
-  close_menu(s, model);
+  zx_value id = u_get(item, "id");
+  u_call(u_get(props, "onSelect"), &id, 1);
+  close_menu(model);
 }
 
-static int equal_case(ZxValue a, ZxValue b) {
-  if (a.type != ZX_STRING || b.type != ZX_STRING) {
-    zx_error("text.equalIgnoringCase requires a string");
+static int starts_with_folded(zx_value label, zx_value search) {
+  if (!zxv_is_string(label) || !zxv_is_string(search)) {
+    mui_error("text.equalIgnoringCase requires a string");
   }
-  if (a.heap->length != b.heap->length) {
+  size_t length = u_length(search);
+  if (u_length(label) < length) {
     return 0;
   }
-  for (size_t i = 0; i < a.heap->length; i++) {
-    if (zx_text_fold_ascii(a.heap->text[i]) != zx_text_fold_ascii(b.heap->text[i])) {
+  for (size_t i = 0; i < length; i++) {
+    if (zx_text_fold_ascii(u_code(label, i)) != zx_text_fold_ascii(u_code(search, i))) {
       return 0;
     }
   }
   return 1;
 }
 
-static int menu_move(UiScope *s, ZxValue model, ZxValue id, ZxValue event) {
-  if (zx_truth(u_get(s, event, "ctrlKey")) || zx_truth(u_get(s, event, "altKey"))) {
+static int menu_move(zx_value model, zx_value id, zx_value event) {
+  if (zxv_truth(u_get(event, "ctrlKey")) || zxv_truth(u_get(event, "altKey"))) {
     return 0;
   }
-  ZxValue props = u_get(s, model, "props"), key = u_get(s, event, "key");
-  ZxValue items = u_read(s, props, "items");
+  zx_value props = u_get(model, "props"), key = u_get(event, "key");
+  zx_value items = u_read(props, "items");
   long count = (long)u_length(items), current = -1;
   if (u_is(key, "Tab")) {
-    close_menu(s, model);
+    close_menu(model);
     return 0;
   }
   for (long i = 0; i < count; i++) {
-    if (m_equal(u_get(s, u_at(s, items, i), "id"), id)) {
+    if (zxv_equal(u_get(u_at(items, i), "id"), id)) {
       current = i;
     }
   }
   int before = u_is(key, "ArrowUp"), after = u_is(key, "ArrowDown");
   int home = u_is(key, "Home"), end = u_is(key, "End");
   if (before || after || home || end) {
-    u_set(s, model, "prefix", u_text(s, ""));
+    u_set(model, "prefix", zxv_string(""));
     if (home) {
       current = -1;
     }
@@ -100,10 +101,10 @@ static int menu_move(UiScope *s, ZxValue model, ZxValue id, ZxValue event) {
       current = count;
     }
     for (long n = 1; n <= count; n++) {
-      ZxValue item =
-          u_at(s, items, (current + (before || end ? -n : n) + count * 2) % count);
-      if (!separator(s, item)) {
-        u_focus(s, menu_item_id(s, props, item));
+      zx_value item =
+          u_at(items, (current + (before || end ? -n : n) + count * 2) % count);
+      if (!separator(item)) {
+        zxv_focus(menu_item_id(props, item));
         return 1;
       }
     }
@@ -111,24 +112,18 @@ static int menu_move(UiScope *s, ZxValue model, ZxValue id, ZxValue event) {
   }
   if (u_is(key, "Enter") || u_is(key, " ")) {
     if (current >= 0) {
-      choose_menu(s, model, u_at(s, items, current));
+      choose_menu(model, u_at(items, current));
     }
     return 1;
   }
   if (u_length(key) != 1) {
     return 0;
   }
-  if (!s->runtime->now) {
-    zx_error("mui.Menu: clock host unavailable");
-  }
-  double now = s->runtime->now(s->runtime->host),
-         gap = now - u_num(s, model, "lastTyped");
-  ZxValue search =
-      gap >= 0 && gap < 500 ? m_join(s, u_get(s, model, "prefix"), key) : key;
+  double now = zxv_now(), gap = now - u_num(model, "lastTyped");
+  zx_value search = gap >= 0 && gap < 500 ? m_join(u_get(model, "prefix"), key) : key;
   int repeated = 1;
   for (size_t i = 0; i < u_length(search); i++) {
-    ZxValue letter = u_keep(s, zx_string(s->runtime, search.heap->text + i, 1));
-    if (!equal_case(letter, key)) {
+    if (zx_text_fold_ascii(u_code(search, i)) != zx_text_fold_ascii(u_code(key, 0))) {
       repeated = 0;
     }
   }
@@ -138,178 +133,163 @@ static int menu_move(UiScope *s, ZxValue model, ZxValue id, ZxValue event) {
   long start = u_length(search) > 1 ? 0 : 1;
   for (int attempt = 0; attempt < 2; attempt++) {
     for (long n = start; n < count + start; n++) {
-      ZxValue item = u_at(s, items, (current + n + count) % count);
-      ZxValue label = u_get(s, item, "label");
-      size_t length =
-          u_length(search) < u_length(label) ? u_length(search) : u_length(label);
-      ZxValue prefix = u_keep(s, zx_string(s->runtime, label.heap->text, length));
-      if (!separator(s, item) && equal_case(prefix, search)) {
-        u_set(s, model, "prefix", search);
-        u_number(s, model, "lastTyped", now);
-        u_focus(s, menu_item_id(s, props, item));
+      zx_value item = u_at(items, (current + n + count) % count);
+      zx_value label = u_get(item, "label");
+      if (!separator(item) && starts_with_folded(label, search)) {
+        u_set(model, "prefix", search);
+        u_number(model, "lastTyped", now);
+        zxv_focus(menu_item_id(props, item));
         return 1;
       }
     }
     search = key;
   }
-  u_set(s, model, "prefix", key);
-  u_number(s, model, "lastTyped", now);
+  u_set(model, "prefix", key);
+  u_number(model, "lastTyped", now);
   return 1;
 }
 
-static UI_NATIVE(menu_binding);
+static zx_value menu_binding(zx_value capture, zx_value arguments);
 
-static ZxValue menu_items(UiScope *s, ZxValue model) {
-  ZxValue props = u_get(s, model, "props"), children = u_array(s);
-  if (!zx_truth(u_read(s, props, "open"))) {
+static zx_value menu_items(zx_value model) {
+  zx_value props = u_get(model, "props"), children = zxv_array();
+  if (!zxv_truth(u_read(props, "open"))) {
     return children;
   }
-  ZxValue items = u_read(s, props, "items");
+  zx_value items = u_read(props, "items");
   for (size_t i = 0; i < u_length(items); i++) {
-    ZxValue item = u_at(s, items, i), state = u_object(s), pair = u_array(s);
-    u_set(s, state, "model", model);
-    u_set(s, state, "item", item);
-    int is_separator = separator(s, item);
-    ZxValue divider = u_node(s, "div", "mui-divider", zx_void());
-    u_attr(s, divider, "when", zx_boolean(is_separator));
-    u_attr(s, divider, "role", u_text(s, "separator"));
-    u_push(s, pair, divider);
-    ZxValue label = u_node(s, "span", "", u_get(s, item, "label"));
-    ZxValue button = u_node(s, "button", "mui-menu-item", label);
-    u_attr(s, button, "when", zx_boolean(!is_separator));
-    u_attr(s, button, "id", menu_item_id(s, props, item));
-    u_attr(s, button, "type", u_text(s, "button"));
-    u_attr(s, button, "lang", u_get(s, item, "lang"));
-    u_attr(s, button, "dir", u_get(s, item, "dir"));
-    ZxValue kind = u_get(s, item, "kind");
-    u_attr(s, button, "role",
-           u_text(s, u_is(kind, "checkbox") ? "menuitemcheckbox"
-                     : u_is(kind, "radio")  ? "menuitemradio"
-                                            : "menuitem"));
-    u_attr(s, button, "tabIndex", zx_number(-1));
+    zx_value item = u_at(items, i), state = zxv_object(), pair = zxv_array();
+    u_set(state, "model", model);
+    u_set(state, "item", item);
+    int is_separator = separator(item);
+    zx_value divider = u_node("div", "mui-divider", zxv_undefined());
+    u_attr(divider, "when", zxv_boolean(is_separator));
+    u_attr(divider, "role", zxv_string("separator"));
+    u_push(pair, divider);
+    zx_value label = u_node("span", "", u_get(item, "label"));
+    zx_value button = u_node("button", "mui-menu-item", label);
+    u_attr(button, "when", zxv_boolean(!is_separator));
+    u_attr(button, "id", menu_item_id(props, item));
+    u_attr(button, "type", zxv_string("button"));
+    u_attr(button, "lang", u_get(item, "lang"));
+    u_attr(button, "dir", u_get(item, "dir"));
+    zx_value kind = u_get(item, "kind");
+    u_attr(button, "role",
+           zxv_string(u_is(kind, "checkbox") ? "menuitemcheckbox"
+                      : u_is(kind, "radio")  ? "menuitemradio"
+                                             : "menuitem"));
+    u_attr(button, "tabIndex", zxv_number(-1));
     const char *keys[] = {"onClick", "onKeyDown", "aria-disabled", "aria-checked"};
     for (int j = 0; j < 4; j++) {
-      u_attr(s, button, keys[j], u_bind(s, menu_binding, state, MENU_CHOOSE + j, 0));
+      u_attr(button, keys[j], u_bind(menu_binding, state, MENU_CHOOSE + j, 0));
     }
-    u_push(s, pair, button);
-    u_push(s, children, u_node(s, "div", "", pair));
+    u_push(pair, button);
+    u_push(children, u_node("div", "", pair));
   }
   return children;
 }
 
-static UI_NATIVE(menu_binding) {
-  UI_SCOPE;
-  UI_CONTEXT;
+static zx_value menu_binding(zx_value capture, zx_value arguments) {
+  zx_value context = u_at(capture, 0);
+  int op = u_int(capture, 1);
   if (op >= MENU_CHOOSE) {
-    ZxValue model = u_get(s, context, "model"), item = u_get(s, context, "item");
-    ZxValue props = u_get(s, model, "props");
+    zx_value model = u_get(context, "model"), item = u_get(context, "item");
+    zx_value props = u_get(model, "props");
     if (op == MENU_CHOOSE) {
-      choose_menu(s, model, item);
-      UI_RETURN(zx_void());
+      choose_menu(model, item);
+      return zxv_undefined();
     }
     if (op == MENU_ITEM_KEY) {
-      UI_RETURN(zx_boolean(menu_move(s, model, u_get(s, item, "id"), args[0])));
+      return zxv_boolean(menu_move(model, u_get(item, "id"), u_at(arguments, 0)));
     }
     if (op == MENU_ITEM_DISABLED) {
-      UI_RETURN(zx_boolean(zx_truth(u_get(s, item, "disabled")) ||
-                           zx_truth(u_read(s, props, "disabled"))));
+      return zxv_boolean(zxv_truth(u_get(item, "disabled")) ||
+                         zxv_truth(u_read(props, "disabled")));
     }
-    ZxValue kind = u_get(s, item, "kind");
-    UI_RETURN(u_is(kind, "checkbox") || u_is(kind, "radio")
-                  ? zx_boolean(zx_truth(u_get(s, item, "checked")))
-                  : zx_void());
+    zx_value kind = u_get(item, "kind");
+    return u_is(kind, "checkbox") || u_is(kind, "radio")
+               ? zxv_boolean(zxv_truth(u_get(item, "checked")))
+               : zxv_undefined();
   }
-  ZxValue props = u_get(s, context, "props");
+  zx_value props = u_get(context, "props");
   if (op == MENU_TRIGGER) {
-    ZxValue trigger = u_get(s, props, "trigger");
-    UI_RETURN(zx_truth(trigger) ? u_call(s, trigger, NULL, 0)
-                                : u_read(s, props, "label"));
+    zx_value trigger = u_get(props, "trigger");
+    return zxv_truth(trigger) ? zxv_call0(trigger) : u_read(props, "label");
   }
   if (op == MENU_ITEMS) {
-    UI_RETURN(menu_items(s, context));
+    return menu_items(context);
   }
   if (op == MENU_STYLE) {
-    ZxValue height = u_get(s, props, "maxHeight");
-    UI_RETURN(height.type == ZX_VOID
-                  ? u_text(s, "")
-                  : m_add(s, m_join(s, u_text(s, "max-height:"), u_eval(s, height)),
-                          "px;overflow-y:auto"));
+    zx_value height = u_get(props, "maxHeight");
+    return u_is_undefined(height)
+               ? zxv_string("")
+               : m_add(m_join(zxv_string("max-height:"), u_eval(height)),
+                       "px;overflow-y:auto");
   }
   if (op == MENU_KEY) {
-    ZxValue key = u_get(s, args[0], "key");
+    zx_value key = u_get(u_at(arguments, 0), "key");
     if (!u_is(key, "ArrowDown") && !u_is(key, "ArrowUp")) {
-      UI_RETURN(zx_boolean(0));
+      return zxv_boolean(0);
     }
-    show_menu(s, context, u_is(key, "ArrowUp"));
-    UI_RETURN(zx_boolean(1));
+    show_menu(context, u_is(key, "ArrowUp"));
+    return zxv_boolean(1);
   }
   if (op == MENU_LIST_KEY) {
-    ZxValue items = u_read(s, props, "items");
+    zx_value items = u_read(props, "items");
     for (size_t i = 0; i < u_length(items); i++) {
-      if (!separator(s, u_at(s, items, i))) {
-        UI_RETURN(zx_boolean(0));
+      if (!separator(u_at(items, i))) {
+        return zxv_boolean(0);
       }
     }
-    UI_RETURN(zx_boolean(menu_move(s, context, u_text(s, ""), args[0])));
+    return zxv_boolean(menu_move(context, zxv_string(""), u_at(arguments, 0)));
   }
-  if (op == MENU_CLICK && !zx_truth(u_read(s, props, "open"))) {
-    show_menu(s, context, 0);
+  if (op == MENU_CLICK && !zxv_truth(u_read(props, "open"))) {
+    show_menu(context, 0);
   } else {
-    close_menu(s, context);
+    close_menu(context);
   }
-  UI_RETURN(zx_void());
+  return zxv_undefined();
 }
 
-ZxValue mui_menu(UiScope *s, ZxValue props, ZxValue render_popover) {
-  ZxValue model = u_object(s), children = u_array(s);
-  u_set(s, model, "props", props);
-  u_set(s, model, "prefix", u_text(s, ""));
-  u_number(s, model, "lastTyped", 0);
-  ZxValue trigger =
-      u_node(s, "button", "", u_bind(s, menu_binding, model, MENU_TRIGGER, 0));
-  ZxValue id = u_get(s, props, "id"), trigger_id = m_add(s, id, "-trigger");
-  u_attr(s, trigger, "id", trigger_id);
-  u_attr(s, trigger, "type", u_text(s, "button"));
-  u_attr(s, trigger, "className",
-         m_optional(s, props, "triggerClassName", u_text(s, "")));
-  u_attr(s, trigger, "aria-label", u_get(s, props, "label"));
-  u_attr(s, trigger, "title", u_get(s, props, "label"));
-  u_attr(s, trigger, "aria-haspopup", u_text(s, "menu"));
-  u_attr(s, trigger, "aria-expanded", u_get(s, props, "open"));
-  u_attr(s, trigger, "aria-controls", m_add(s, id, "-list"));
-  u_attr(s, trigger, "disabled", m_optional(s, props, "disabled", zx_boolean(0)));
-  u_attr(s, trigger, "onClick", u_bind(s, menu_binding, model, MENU_CLICK, 0));
-  u_attr(s, trigger, "onKeyDown", u_bind(s, menu_binding, model, MENU_KEY, 0));
-  u_push(s, children, trigger);
-  ZxValue list = u_node(s, "div", "", u_bind(s, menu_binding, model, MENU_ITEMS, 0));
-  u_attr(s, list, "id", m_add(s, id, "-list"));
-  u_attr(s, list, "role", u_text(s, "menu"));
-  u_attr(s, list, "aria-labelledby", trigger_id);
-  u_attr(s, list, "tabIndex", zx_number(-1));
-  u_attr(s, list, "style", u_bind(s, menu_binding, model, MENU_STYLE, 0));
-  u_attr(s, list, "onKeyDown", u_bind(s, menu_binding, model, MENU_LIST_KEY, 0));
-  ZxValue popover = u_object(s);
-  u_set(s, popover, "id", id);
-  u_set(s, popover, "anchor", trigger_id);
-  u_set(s, popover, "open", u_get(s, props, "open"));
-  u_set(s, popover, "onClose", u_bind(s, menu_binding, model, MENU_CLOSE, 0));
-  u_set(s, popover, "width", u_get(s, props, "width"));
-  u_set(s, popover, "placement", u_get(s, props, "placement"));
-  u_set(s, popover, "className", u_text(s, "mui-menu"));
-  u_set(s, popover, "children", list);
-  u_push(s, children, u_call(s, render_popover, &popover, 1));
-  ZxValue node = u_node(s, "div", "", children);
-  u_attr(s, node, "className",
-         m_join(s, u_text(s, "mui-menu-control "),
-                m_optional(s, props, "className", u_text(s, ""))));
+zx_value mui_menu(zx_value props, zx_value render_popover) {
+  zx_value model = zxv_object(), children = zxv_array();
+  u_set(model, "props", props);
+  u_set(model, "prefix", zxv_string(""));
+  u_number(model, "lastTyped", 0);
+  zx_value trigger = u_node("button", "", u_bind(menu_binding, model, MENU_TRIGGER, 0));
+  zx_value id = u_get(props, "id"), trigger_id = m_add(id, "-trigger");
+  u_attr(trigger, "id", trigger_id);
+  u_attr(trigger, "type", zxv_string("button"));
+  u_attr(trigger, "className", m_optional(props, "triggerClassName", zxv_string("")));
+  u_attr(trigger, "aria-label", u_get(props, "label"));
+  u_attr(trigger, "title", u_get(props, "label"));
+  u_attr(trigger, "aria-haspopup", zxv_string("menu"));
+  u_attr(trigger, "aria-expanded", u_get(props, "open"));
+  u_attr(trigger, "aria-controls", m_add(id, "-list"));
+  u_attr(trigger, "disabled", m_optional(props, "disabled", zxv_boolean(0)));
+  u_attr(trigger, "onClick", u_bind(menu_binding, model, MENU_CLICK, 0));
+  u_attr(trigger, "onKeyDown", u_bind(menu_binding, model, MENU_KEY, 0));
+  u_push(children, trigger);
+  zx_value list = u_node("div", "", u_bind(menu_binding, model, MENU_ITEMS, 0));
+  u_attr(list, "id", m_add(id, "-list"));
+  u_attr(list, "role", zxv_string("menu"));
+  u_attr(list, "aria-labelledby", trigger_id);
+  u_attr(list, "tabIndex", zxv_number(-1));
+  u_attr(list, "style", u_bind(menu_binding, model, MENU_STYLE, 0));
+  u_attr(list, "onKeyDown", u_bind(menu_binding, model, MENU_LIST_KEY, 0));
+  zx_value popover = zxv_object();
+  u_set(popover, "id", id);
+  u_set(popover, "anchor", trigger_id);
+  u_set(popover, "open", u_get(props, "open"));
+  u_set(popover, "onClose", u_bind(menu_binding, model, MENU_CLOSE, 0));
+  u_set(popover, "width", u_get(props, "width"));
+  u_set(popover, "placement", u_get(props, "placement"));
+  u_set(popover, "className", zxv_string("mui-menu"));
+  u_set(popover, "children", list);
+  u_push(children, u_call(render_popover, &popover, 1));
+  zx_value node = u_node("div", "", children);
+  u_attr(node, "className",
+         m_join(zxv_string("mui-menu-control "),
+                m_optional(props, "className", zxv_string(""))));
   return node;
-}
-
-static UI_NATIVE(menu) {
-  UI_SCOPE;
-  UI_RETURN(mui_menu(s, m_argument(args, count, 0), m_argument(args, count, 1)));
-}
-
-void mui_menu_register(ZxRuntime *r) {
-  zx_register_native(r, "mui.Menu", menu);
 }

@@ -1,4 +1,4 @@
-import { native } from "ziran";
+import { mui_slider } from "./controls.c";
 
 import type { Element } from "ziran";
 
@@ -17,4 +17,4 @@ interface SliderProps {
   valueText?: () => string;
 }
 
-export const Slider: (props: SliderProps) => Element = native("mui.Slider");
+export const Slider = mui_slider as (props: SliderProps) => Element;

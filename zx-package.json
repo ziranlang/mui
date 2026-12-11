@@ -91,11 +91,5 @@
     "typography.css",
     "settings.css",
     "forms.css"
-  ],
-  "hosts": {
-    "native": "native.json",
-    "include": [
-      "native.h"
-    ]
-  }
+  ]
 }

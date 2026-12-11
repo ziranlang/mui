@@ -1,4 +1,6 @@
-import { native } from "ziran";
+import { mui_from_system_theme, mui_system_theme } from "./system.c";
+import "./colors.c";
+import "./theme.c";
 
 import { readSystemTheme } from "../theme/system";
 
@@ -6,10 +8,10 @@ import type { SystemTheme, SystemThemeResult } from "../theme/types";
 
 import type { Theme, ThemeOptions } from "./theme";
 
-export const fromSystemTheme: (
+export const fromSystemTheme = mui_from_system_theme as (
   system: SystemTheme,
   options?: ThemeOptions
-) => Theme | undefined = native("mui.fromSystemTheme");
+) => Theme | undefined;
 
 interface SystemThemeController {
   result: { value: SystemThemeResult };
@@ -20,10 +22,10 @@ interface SystemThemeController {
   style: () => string;
 }
 
-const create: (
+const create = mui_system_theme as (
   options: ThemeOptions,
   read: () => SystemThemeResult
-) => SystemThemeController = native("mui.systemTheme");
+) => SystemThemeController;
 
 export function systemTheme(options: ThemeOptions = {}): SystemThemeController {
   return create(options, readSystemTheme);

@@ -1,10 +1,9 @@
-import { native } from "ziran";
+import { mui_language_menu } from "./language-menu.c";
+import "./menu.c";
 
 import { Icon } from "../icons/icon";
 
 import { languageCodes, languageNames, languageDirections } from "../i18n/languages";
-
-import "../text/ascii";
 
 import { Popover } from "../ui/popover";
 import type { PopoverProps } from "../ui/popover";
@@ -23,7 +22,7 @@ interface LanguageMenuProps {
   disabled?: () => boolean;
 }
 
-const create: (
+const create = mui_language_menu as (
   props: LanguageMenuProps,
   providers: {
     Popover: (props: PopoverProps) => Element;
@@ -37,7 +36,7 @@ const create: (
     names: string[];
     directions: ("ltr" | "rtl")[];
   }
-) => Element = native("mui.LanguageMenu");
+) => Element;
 const providers = {
   Popover,
   Icon,

@@ -1,4 +1,10 @@
-import { native } from "ziran";
+import {
+  mui_progress_value,
+  mui_buffered_progress_value,
+  mui_circular_progress_path,
+  mui_linear_progress_frame,
+  mui_circular_progress_frame
+} from "./progress.c";
 
 export interface ProgressValue {
   value: number;
@@ -12,34 +18,30 @@ export interface BufferedProgressValue {
   buffer: ProgressValue;
 }
 
-export const progressValue: (
+export const progressValue = mui_progress_value as (
   value: number,
   min?: number,
   max?: number
-) => ProgressValue | undefined = native("mui.progressValue");
+) => ProgressValue | undefined;
 
-export const bufferedProgressValue: (
+export const bufferedProgressValue = mui_buffered_progress_value as (
   value: number,
   buffer: number,
   min?: number,
   max?: number
-) => BufferedProgressValue | undefined = native("mui.bufferedProgressValue");
+) => BufferedProgressValue | undefined;
 
-export const circularProgressPath: (
+export const circularProgressPath = mui_circular_progress_path as (
   percent: number,
   thickness?: number,
   rotation?: number
-) => string | undefined = native("mui.circularProgressPath");
+) => string | undefined;
 
-export const linearProgressFrame: (
+export const linearProgressFrame = mui_linear_progress_frame as (
   elapsed: number,
   reverse?: boolean
-) => { before: number; bar: number; after: number } | undefined = native(
-  "mui.linearProgressFrame"
-);
+) => { before: number; bar: number; after: number } | undefined;
 
-export const circularProgressFrame: (
+export const circularProgressFrame = mui_circular_progress_frame as (
   elapsed: number
-) => { percent: number; rotation: number } | undefined = native(
-  "mui.circularProgressFrame"
-);
+) => { percent: number; rotation: number } | undefined;

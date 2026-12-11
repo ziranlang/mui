@@ -1,4 +1,4 @@
-import { native } from "ziran";
+import { mui_accordion } from "./controls.c";
 
 import type { Element } from "ziran";
 
@@ -13,4 +13,4 @@ interface AccordionProps {
   children?: unknown;
 }
 
-export const Accordion: (props: AccordionProps) => Element = native("mui.Accordion");
+export const Accordion = mui_accordion as (props: AccordionProps) => Element;

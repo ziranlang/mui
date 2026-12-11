@@ -1,4 +1,4 @@
-import { native } from "ziran";
+import { mui_tabs, mui_tab_panel } from "./tabs.c";
 
 import type { Element } from "ziran";
 
@@ -27,6 +27,6 @@ interface TabPanelProps {
   children?: unknown;
 }
 
-export const Tabs: (props: TabsProps) => Element = native("mui.Tabs");
+export const Tabs = mui_tabs as (props: TabsProps) => Element;
 
-export const TabPanel: (props: TabPanelProps) => Element = native("mui.TabPanel");
+export const TabPanel = mui_tab_panel as (props: TabPanelProps) => Element;

@@ -1,4 +1,4 @@
-#include "native.h"
+#include "mui.h"
 
 enum {
   PROGRESS_VISIBLE,
@@ -16,183 +16,171 @@ enum {
   LINEAR_AFTER
 };
 
-static ZxValue progress_data(UiScope *s, ZxValue props, int circular) {
-  if (!zx_truth(u_get(s, props, "value"))) {
-    return zx_void();
+static zx_value progress_data(zx_value props, int circular) {
+  if (!zxv_truth(u_get(props, "value"))) {
+    return zxv_undefined();
   }
-  double current = u_num(s, props, "value");
-  double min = m_default(u_get(s, props, "min"), zx_number(0)).number;
-  double max = m_default(u_get(s, props, "max"), zx_number(100)).number;
+  double current = u_num(props, "value");
+  double min = u_value_number(m_default(u_get(props, "min"), zxv_number(0)));
+  double max = u_value_number(m_default(u_get(props, "max"), zxv_number(100)));
   if (circular) {
-    return mui_progress(s, current, min, max);
+    return mui_progress(current, min, max);
   }
-  double buffer =
-      zx_truth(u_get(s, props, "buffer")) ? u_num(s, props, "buffer") : current;
-  return mui_buffered(s, current, buffer, min, max);
+  double buffer = zxv_truth(u_get(props, "buffer")) ? u_num(props, "buffer") : current;
+  return mui_buffered(current, buffer, min, max);
 }
 
-static double metric(UiScope *s, ZxValue props, const char *key, double otherwise) {
-  return u_eval(s, m_optional(s, props, key, zx_number(otherwise))).number;
+static double metric(zx_value props, const char *key, double otherwise) {
+  return u_value_number(u_eval(m_optional(props, key, zxv_number(otherwise))));
 }
 
-static ZxValue progress_path(UiScope *s, ZxValue model) {
-  ZxValue props = u_get(s, model, "props"), data = progress_data(s, props, 1);
-  double thickness = metric(s, props, "thickness", 3.6);
-  if (zx_truth(u_get(s, props, "value"))) {
-    return data.type == ZX_VOID ? zx_void()
-                                : mui_arc(s, u_num(s, data, "percent"), thickness, 0);
+static zx_value progress_path(zx_value model) {
+  zx_value props = u_get(model, "props"), data = progress_data(props, 1);
+  double thickness = metric(props, "thickness", 3.6);
+  if (zxv_truth(u_get(props, "value"))) {
+    return u_is_undefined(data) ? zxv_undefined()
+                                : mui_arc(u_num(data, "percent"), thickness, 0);
   }
-  ZxValue clock = u_get(s, model, "clock");
-  ZxValue frame = mui_circular_frame(s, u_num(s, clock, "elapsed"));
-  return mui_arc(s, u_num(s, frame, "percent"), thickness, u_num(s, frame, "rotation"));
+  zx_value clock = u_get(model, "clock");
+  zx_value frame = mui_circular_frame(u_num(clock, "elapsed"));
+  return mui_arc(u_num(frame, "percent"), thickness, u_num(frame, "rotation"));
 }
 
-static UI_NATIVE(progress_binding) {
-  UI_SCOPE;
-  UI_CONTEXT;
-  ZxValue props = u_get(s, context, "props");
-  int circular = zx_truth(u_get(s, context, "circular"));
-  int determinate = zx_truth(u_get(s, props, "value"));
+static zx_value progress_binding(zx_value capture, zx_value arguments) {
+  (void)arguments;
+  zx_value context = u_at(capture, 0);
+  int op = u_int(capture, 1);
+  zx_value props = u_get(context, "props");
+  int circular = zxv_truth(u_get(context, "circular"));
+  int determinate = zxv_truth(u_get(props, "value"));
   if (op == PROGRESS_SIZE) {
-    UI_RETURN(zx_number(metric(s, props, "size", 40)));
+    return zxv_number(metric(props, "size", 40));
   }
   if (op == PROGRESS_THICKNESS || op == PROGRESS_RADIUS) {
-    double thickness = metric(s, props, "thickness", 3.6);
-    UI_RETURN(zx_number(op == PROGRESS_RADIUS ? (40 - thickness) / 2 : thickness));
+    double thickness = metric(props, "thickness", 3.6);
+    return zxv_number(op == PROGRESS_RADIUS ? (40 - thickness) / 2 : thickness);
   }
   if (op == PROGRESS_PATH) {
-    UI_RETURN(progress_path(s, context));
+    return progress_path(context);
   }
-  ZxValue data = progress_data(s, props, circular);
+  zx_value data = progress_data(props, circular);
   if (op == PROGRESS_VISIBLE) {
     if (circular) {
-      double size = metric(s, props, "size", 40);
-      UI_RETURN(zx_boolean(size == floor(size) && size > 0 && size <= 32767 &&
-                           progress_path(s, context).type != ZX_VOID));
+      double size = metric(props, "size", 40);
+      return zxv_boolean(size == floor(size) && size > 0 && size <= 32767 &&
+                         !u_is_undefined(progress_path(context)));
     }
-    UI_RETURN(zx_boolean(determinate ? data.type != ZX_VOID
-                                     : !zx_truth(u_get(s, props, "buffer"))));
+    return zxv_boolean(determinate ? !u_is_undefined(data)
+                                   : !zxv_truth(u_get(props, "buffer")));
   }
-  ZxValue progress =
-      circular || data.type == ZX_VOID ? data : u_get(s, data, "progress");
+  zx_value progress = circular || u_is_undefined(data) ? data : u_get(data, "progress");
   if (op == PROGRESS_TEXT) {
-    ZxValue text = u_get(s, props, "valueText");
-    UI_RETURN(zx_truth(text) ? u_eval(s, text)
-              : determinate && progress.type != ZX_VOID
-                  ? m_text(s, u_get(s, progress, "value"))
-                  : zx_void());
+    zx_value text = u_get(props, "valueText");
+    return zxv_truth(text) ? u_eval(text)
+           : determinate && !u_is_undefined(progress)
+               ? zxv_to_string(u_get(progress, "value"))
+               : zxv_undefined();
   }
   if (op >= PROGRESS_MIN && op <= PROGRESS_VALUE) {
     const char *keys[] = {"min", "max", "value"};
-    UI_RETURN(determinate && progress.type != ZX_VOID
-                  ? u_get(s, progress, keys[op - PROGRESS_MIN])
-                  : zx_void());
+    return determinate && !u_is_undefined(progress)
+               ? u_get(progress, keys[op - PROGRESS_MIN])
+               : zxv_undefined();
   }
   double grow = 0;
-  if (determinate && data.type != ZX_VOID) {
-    double percent = u_num(s, progress, "percent"),
-           buffer = u_num(s, u_get(s, data, "buffer"), "percent");
+  if (determinate && !u_is_undefined(data)) {
+    double percent = u_num(progress, "percent"),
+           buffer = u_num(u_get(data, "buffer"), "percent");
     grow = op == LINEAR_BAR      ? percent
            : op == LINEAR_BUFFER ? buffer - percent
                                  : 100 - buffer;
   } else if (!determinate) {
-    ZxValue frame = mui_linear_frame(s, u_num(s, u_get(s, context, "clock"), "elapsed"),
-                                     zx_truth(u_get(s, props, "reverse")));
-    grow = u_num(s, frame,
-                 op == LINEAR_BEFORE ? "before"
-                 : op == LINEAR_BAR  ? "bar"
-                                     : "after");
+    zx_value frame = mui_linear_frame(u_num(u_get(context, "clock"), "elapsed"),
+                                      zxv_truth(u_get(props, "reverse")));
+    grow = u_num(frame, op == LINEAR_BEFORE ? "before"
+                        : op == LINEAR_BAR  ? "bar"
+                                            : "after");
   }
-  UI_RETURN(m_add(s, m_join(s, u_text(s, "flex-grow:"), zx_number(grow)), ";"));
+  return m_add(m_join(zxv_string("flex-grow:"), zxv_number(grow)), ";");
 }
 
-static ZxValue progress_model(UiScope *s, ZxValue props, int circular) {
-  ZxValue model = u_object(s);
-  u_set(s, model, "props", props);
-  u_set(s, model, "circular", zx_boolean(circular));
-  if (!zx_truth(u_get(s, props, "value"))) {
-    u_set(s, model, "clock", m_native(s, "ui.animationClock", NULL, 0));
+static zx_value progress_model(zx_value props, int circular, zx_value animation_clock) {
+  zx_value model = zxv_object();
+  u_set(model, "props", props);
+  u_set(model, "circular", zxv_boolean(circular));
+  if (!zxv_truth(u_get(props, "value"))) {
+    u_set(model, "clock", zxv_call0(animation_clock));
   }
   return model;
 }
 
-static void progress_attributes(UiScope *s, ZxValue node, ZxValue model) {
-  ZxValue props = u_get(s, model, "props");
-  m_copy(s, node, props, "id");
-  u_attr(s, node, "role", u_text(s, "progressbar"));
-  u_attr(s, node, "aria-label", u_get(s, props, "label"));
-  ZxValue clock = u_get(s, model, "clock");
-  u_attr(s, node, "onFrame",
-         clock.type == ZX_VOID ? zx_void() : u_get(s, clock, "frame"));
+static void progress_attributes(zx_value node, zx_value model) {
+  zx_value props = u_get(model, "props");
+  m_copy(node, props, "id");
+  u_attr(node, "role", zxv_string("progressbar"));
+  u_attr(node, "aria-label", u_get(props, "label"));
+  zx_value clock = u_get(model, "clock");
+  u_attr(node, "onFrame",
+         u_is_undefined(clock) ? zxv_undefined() : u_get(clock, "frame"));
   const char *keys[] = {"when", "aria-valuemin", "aria-valuemax", "aria-valuenow",
                         "aria-valuetext"};
   for (int i = 0; i < 5; i++) {
-    u_attr(s, node, keys[i],
-           u_bind(s, progress_binding, model, PROGRESS_VISIBLE + i, 0));
+    u_attr(node, keys[i], u_bind(progress_binding, model, PROGRESS_VISIBLE + i, 0));
   }
 }
 
-static UI_NATIVE(linear_progress) {
-  UI_SCOPE;
-  ZxValue props = m_argument(args, count, 0), model = progress_model(s, props, 0),
-          children = u_array(s);
+zx_value mui_linear_progress(zx_value props, zx_value animation_clock) {
+  zx_value model = progress_model(props, 0, animation_clock), children = zxv_array();
   for (int i = 0; i < 4; i++) {
     const char *class_name = i == 1   ? "mui-linear-progress-bar"
                              : i == 2 ? "mui-linear-progress-buffer"
                                       : "mui-linear-progress-remaining";
-    ZxValue child = u_node(s, "div", class_name, zx_void());
-    u_attr(s, child, "aria-hidden", zx_boolean(1));
-    u_attr(s, child, "style", u_bind(s, progress_binding, model, LINEAR_BEFORE + i, 0));
+    zx_value child = u_node("div", class_name, zxv_undefined());
+    u_attr(child, "aria-hidden", zxv_boolean(1));
+    u_attr(child, "style", u_bind(progress_binding, model, LINEAR_BEFORE + i, 0));
     if (i == 0 || i == 2) {
-      u_attr(s, child, "when",
-             zx_boolean(i == 0 ? !zx_truth(u_get(s, props, "value"))
-                               : zx_truth(u_get(s, props, "buffer"))));
+      u_attr(child, "when",
+             zxv_boolean(i == 0 ? !zxv_truth(u_get(props, "value"))
+                                : zxv_truth(u_get(props, "buffer"))));
     }
-    u_push(s, children, child);
+    u_push(children, child);
   }
-  ZxValue node = u_node(s, "div", "", children);
-  ZxValue prefix = u_text(s, zx_truth(u_get(s, props, "buffer"))
-                                 ? "mui-linear-progress mui-linear-progress-buffered "
-                                 : "mui-linear-progress  ");
-  u_attr(s, node, "className",
-         m_join(s, prefix, m_optional(s, props, "className", u_text(s, ""))));
-  progress_attributes(s, node, model);
-  UI_RETURN(node);
+  zx_value node = u_node("div", "", children);
+  zx_value prefix = zxv_string(zxv_truth(u_get(props, "buffer"))
+                                   ? "mui-linear-progress mui-linear-progress-buffered "
+                                   : "mui-linear-progress  ");
+  u_attr(node, "className",
+         m_join(prefix, m_optional(props, "className", zxv_string(""))));
+  progress_attributes(node, model);
+  return node;
 }
 
-static UI_NATIVE(circular_progress) {
-  UI_SCOPE;
-  ZxValue props = m_argument(args, count, 0), model = progress_model(s, props, 1),
-          children = u_array(s);
-  ZxValue circle = u_node(s, "circle", "", zx_void());
-  u_attr(s, circle, "when", zx_boolean(zx_truth(u_get(s, props, "track"))));
-  u_attr(s, circle, "cx", zx_number(20));
-  u_attr(s, circle, "cy", zx_number(20));
-  u_attr(s, circle, "r", u_bind(s, progress_binding, model, PROGRESS_RADIUS, 0));
-  u_attr(s, circle, "stroke-opacity", zx_number(0.2));
-  ZxValue path = u_node(s, "path", "", zx_void());
-  u_attr(s, path, "d", u_bind(s, progress_binding, model, PROGRESS_PATH, 0));
-  ZxValue nodes[] = {circle, path};
+zx_value mui_circular_progress(zx_value props, zx_value animation_clock) {
+  zx_value model = progress_model(props, 1, animation_clock), children = zxv_array();
+  zx_value circle = u_node("circle", "", zxv_undefined());
+  u_attr(circle, "when", zxv_boolean(zxv_truth(u_get(props, "track"))));
+  u_attr(circle, "cx", zxv_number(20));
+  u_attr(circle, "cy", zxv_number(20));
+  u_attr(circle, "r", u_bind(progress_binding, model, PROGRESS_RADIUS, 0));
+  u_attr(circle, "stroke-opacity", zxv_number(0.2));
+  zx_value path = u_node("path", "", zxv_undefined());
+  u_attr(path, "d", u_bind(progress_binding, model, PROGRESS_PATH, 0));
+  zx_value nodes[] = {circle, path};
   for (size_t i = 0; i < 2; i++) {
-    u_attr(s, nodes[i], "fill", u_text(s, "none"));
-    u_attr(s, nodes[i], "stroke", u_text(s, "currentColor"));
-    u_attr(s, nodes[i], "stroke-width",
-           u_bind(s, progress_binding, model, PROGRESS_THICKNESS, 0));
-    u_attr(s, nodes[i], "aria-hidden", u_text(s, "true"));
-    u_push(s, children, nodes[i]);
+    u_attr(nodes[i], "fill", zxv_string("none"));
+    u_attr(nodes[i], "stroke", zxv_string("currentColor"));
+    u_attr(nodes[i], "stroke-width",
+           u_bind(progress_binding, model, PROGRESS_THICKNESS, 0));
+    u_attr(nodes[i], "aria-hidden", zxv_string("true"));
+    u_push(children, nodes[i]);
   }
-  ZxValue node = u_node(s, "svg", "", children);
-  u_attr(s, node, "className",
-         m_join(s, u_text(s, "mui-circular-progress "),
-                m_optional(s, props, "className", u_text(s, ""))));
-  progress_attributes(s, node, model);
-  u_attr(s, node, "width", u_bind(s, progress_binding, model, PROGRESS_SIZE, 0));
-  u_attr(s, node, "height", u_bind(s, progress_binding, model, PROGRESS_SIZE, 0));
-  u_attr(s, node, "viewBox", u_text(s, "0 0 40 40"));
-  UI_RETURN(node);
-}
-
-void mui_progress_ui_register(ZxRuntime *r) {
-  zx_register_native(r, "mui.LinearProgress", linear_progress);
-  zx_register_native(r, "mui.CircularProgress", circular_progress);
+  zx_value node = u_node("svg", "", children);
+  u_attr(node, "className",
+         m_join(zxv_string("mui-circular-progress "),
+                m_optional(props, "className", zxv_string(""))));
+  progress_attributes(node, model);
+  u_attr(node, "width", u_bind(progress_binding, model, PROGRESS_SIZE, 0));
+  u_attr(node, "height", u_bind(progress_binding, model, PROGRESS_SIZE, 0));
+  u_attr(node, "viewBox", zxv_string("0 0 40 40"));
+  return node;
 }

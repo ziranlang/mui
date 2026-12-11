@@ -1,4 +1,4 @@
-import { native } from "ziran";
+import { mui_snackbar } from "./snackbar.c";
 
 import "../ui/popover";
 
@@ -13,4 +13,4 @@ interface SnackbarProps {
   action?: () => string;
 }
 
-export const Snackbar: (props: SnackbarProps) => Element = native("mui.Snackbar");
+export const Snackbar = mui_snackbar as (props: SnackbarProps) => Element;
