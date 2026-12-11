@@ -86,7 +86,7 @@ double mui_contrast(UiScope *s, ZxValue a, ZxValue b);
 ZxValue mui_contrast_text(UiScope *s, ZxValue color);
 ZxValue mui_palette(UiScope *s, ZxValue value, int dark);
 ZxValue mui_theme(UiScope *s, ZxValue options);
-ZxValue mui_menu(UiScope *s, ZxValue props);
+ZxValue mui_menu(UiScope *s, ZxValue props, ZxValue render_popover);
 ZxValue mui_progress(UiScope *s, double value, double min, double max);
 ZxValue mui_buffered(UiScope *s, double value, double buffer, double min, double max);
 ZxValue mui_arc(UiScope *s, double percent, double thickness, double rotation);

@@ -6,7 +6,8 @@ import { languageCodes, languageNames, languageDirections } from "../i18n/langua
 
 import "../text/ascii";
 
-import "../ui/popover";
+import { Popover } from "../ui/popover";
+import type { PopoverProps } from "../ui/popover";
 
 import type { Element } from "ziran";
 
@@ -25,6 +26,7 @@ interface LanguageMenuProps {
 const create: (
   props: LanguageMenuProps,
   providers: {
+    Popover: (props: PopoverProps) => Element;
     Icon: (props: {
       id: () => number;
       size?: number;
@@ -37,6 +39,7 @@ const create: (
   }
 ) => Element = native("mui.LanguageMenu");
 const providers = {
+  Popover,
   Icon,
   codes: languageCodes,
   names: languageNames,

@@ -82,7 +82,8 @@ static UI_NATIVE(language_menu) {
   UI_SCOPE;
   ZxValue props = m_argument(args, count, 0), context = u_object(s), menu = u_object(s);
   u_set(s, context, "props", props);
-  u_set(s, context, "providers", m_argument(args, count, 1));
+  ZxValue providers = m_argument(args, count, 1);
+  u_set(s, context, "providers", providers);
   u_set(s, context, "open", zx_boolean(0));
   const char *keys[] = {"id", "label", "disabled"};
   for (size_t i = 0; i < 3; i++) {
@@ -98,7 +99,7 @@ static UI_NATIVE(language_menu) {
   }
   u_set(s, menu, "width", u_bind(s, language_binding, context, LANGUAGE_WIDTH, 0));
   u_set(s, menu, "maxHeight", u_bind(s, language_binding, context, LANGUAGE_HEIGHT, 0));
-  UI_RETURN(mui_menu(s, menu));
+  UI_RETURN(mui_menu(s, menu, u_get(s, providers, "Popover")));
 }
 
 void mui_language_register(ZxRuntime *r) {

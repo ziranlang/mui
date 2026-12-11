@@ -260,7 +260,7 @@ static UI_NATIVE(menu_binding) {
   UI_RETURN(zx_void());
 }
 
-ZxValue mui_menu(UiScope *s, ZxValue props) {
+ZxValue mui_menu(UiScope *s, ZxValue props, ZxValue render_popover) {
   ZxValue model = u_object(s), children = u_array(s);
   u_set(s, model, "props", props);
   u_set(s, model, "prefix", u_text(s, ""));
@@ -297,7 +297,7 @@ ZxValue mui_menu(UiScope *s, ZxValue props) {
   u_set(s, popover, "placement", u_get(s, props, "placement"));
   u_set(s, popover, "className", u_text(s, "mui-menu"));
   u_set(s, popover, "children", list);
-  u_push(s, children, ui_popover(s, popover));
+  u_push(s, children, u_call(s, render_popover, &popover, 1));
   ZxValue node = u_node(s, "div", "", children);
   u_attr(s, node, "className",
          m_join(s, u_text(s, "mui-menu-control "),
@@ -307,7 +307,7 @@ ZxValue mui_menu(UiScope *s, ZxValue props) {
 
 static UI_NATIVE(menu) {
   UI_SCOPE;
-  UI_RETURN(mui_menu(s, args[0]));
+  UI_RETURN(mui_menu(s, m_argument(args, count, 0), m_argument(args, count, 1)));
 }
 
 void mui_menu_register(ZxRuntime *r) {

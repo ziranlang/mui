@@ -13,8 +13,5 @@
     "progress-ui.c",
     "snackbar.c",
     "forms.c"
-  ],
-  "dependencies": [
-    "ui"
   ]
 }

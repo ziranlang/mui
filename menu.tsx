@@ -2,13 +2,13 @@ import { native } from "ziran";
 
 import "../text/ascii";
 
-import "../ui/popover";
+import { Popover } from "../ui/popover";
 
 import type { Element } from "ziran";
 
 import type { KeyEvent } from "ziran";
 
-import type { PopoverPlacement } from "../ui/popover";
+import type { PopoverPlacement, PopoverProps } from "../ui/popover";
 
 export interface MenuItem {
   id: string;
@@ -36,4 +36,9 @@ interface MenuProps {
   triggerClassName?: string;
 }
 
-export const Menu: (props: MenuProps) => Element = native("mui.Menu");
+const create: (props: MenuProps, popover: (props: PopoverProps) => Element) => Element =
+  native("mui.Menu");
+
+export function Menu(props: MenuProps): Element {
+  return create(props, Popover);
+}
