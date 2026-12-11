@@ -1,4 +1,5 @@
 #include "native.h"
+#include "../color/ziran_color.h"
 
 ZxValue mui_normalize(UiScope *s, ZxValue value) {
   char text[8] = "#";
@@ -43,7 +44,12 @@ ZxValue mui_mix(UiScope *s, ZxValue a, ZxValue b, double amount) {
     channels[i] = zx_number(
         floor(channel(a, 1 + i * 2) * (1 - n) + channel(b, 1 + i * 2) * n + 0.5));
   }
-  return m_native(s, "color.rgb", channels, 3);
+  char text[8];
+  if (!zx_color_rgb_format(text, channels[0].number, channels[1].number,
+                           channels[2].number)) {
+    zx_error("invalid array index");
+  }
+  return u_text(s, text);
 }
 
 static double linear(double value) {
