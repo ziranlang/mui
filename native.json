@@ -15,7 +15,6 @@
     "forms.c"
   ],
   "dependencies": [
-    "text",
     "ui"
   ]
 }

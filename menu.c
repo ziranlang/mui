@@ -1,4 +1,5 @@
 #include "native.h"
+#include "../text/ziran_text.h"
 
 enum {
   MENU_TRIGGER,
@@ -57,9 +58,19 @@ static void choose_menu(UiScope *s, ZxValue model, ZxValue item) {
   close_menu(s, model);
 }
 
-static int equal_case(UiScope *s, ZxValue a, ZxValue b) {
-  ZxValue args[] = {a, b};
-  return zx_truth(m_native(s, "text.equalIgnoringCase", args, 2));
+static int equal_case(ZxValue a, ZxValue b) {
+  if (a.type != ZX_STRING || b.type != ZX_STRING) {
+    zx_error("text.equalIgnoringCase requires a string");
+  }
+  if (a.heap->length != b.heap->length) {
+    return 0;
+  }
+  for (size_t i = 0; i < a.heap->length; i++) {
+    if (zx_text_fold_ascii(a.heap->text[i]) != zx_text_fold_ascii(b.heap->text[i])) {
+      return 0;
+    }
+  }
+  return 1;
 }
 
 static int menu_move(UiScope *s, ZxValue model, ZxValue id, ZxValue event) {
@@ -117,7 +128,7 @@ static int menu_move(UiScope *s, ZxValue model, ZxValue id, ZxValue event) {
   int repeated = 1;
   for (size_t i = 0; i < u_length(search); i++) {
     ZxValue letter = u_keep(s, zx_string(s->runtime, search.heap->text + i, 1));
-    if (!equal_case(s, letter, key)) {
+    if (!equal_case(letter, key)) {
       repeated = 0;
     }
   }
@@ -132,7 +143,7 @@ static int menu_move(UiScope *s, ZxValue model, ZxValue id, ZxValue event) {
       size_t length =
           u_length(search) < u_length(label) ? u_length(search) : u_length(label);
       ZxValue prefix = u_keep(s, zx_string(s->runtime, label.heap->text, length));
-      if (!separator(s, item) && equal_case(s, prefix, search)) {
+      if (!separator(s, item) && equal_case(prefix, search)) {
         u_set(s, model, "prefix", search);
         u_number(s, model, "lastTyped", now);
         u_focus(s, menu_item_id(s, props, item));
