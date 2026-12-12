@@ -48,9 +48,7 @@ zx_value mui_checkbox(zx_value props) {
   zx_value children = zxv_array();
   zx_value input = u_node("input", "", zxv_undefined());
   const char *keys[] = {"id", "name", "value", "checked"};
-  for (size_t i = 0; i < 4; i++) {
-    m_copy(input, props, keys[i]);
-  }
+  u_copy_attrs(input, props, keys, u_count(keys));
   u_attr(input, "onChange", u_bind(control_event, props, 0, 0));
   u_attr(input, "type", zxv_string("checkbox"));
   u_attr(input, "className", m_optional(props, "className", zxv_string("")));
@@ -71,9 +69,7 @@ zx_value mui_checkbox(zx_value props) {
 zx_value mui_slider(zx_value props) {
   zx_value node = u_node("input", "", zxv_undefined());
   const char *keys[] = {"id", "name", "value"};
-  for (size_t i = 0; i < 3; i++) {
-    m_copy(node, props, keys[i]);
-  }
+  u_copy_attrs(node, props, keys, u_count(keys));
   u_attr(node, "className",
          m_join(zxv_string("mui-slider "),
                 m_optional(props, "className", zxv_string(""))));

@@ -27,6 +27,10 @@
       "source": "linear-progress.tsx",
       "kind": "library"
     },
+    "material": {
+      "source": "material.ts",
+      "kind": "library"
+    },
     "menu": {
       "source": "menu.tsx",
       "kind": "library"
@@ -74,7 +78,7 @@
     "ziran/icons": "7fa7c0a379dfb90ed49e562e935a4edf13c4fa22",
     "ziran/text": "726cfd92f015fd47efad7687785cb2ea6ff74f71",
     "ziran/theme": "f7fcce7dbc1192d83523dfad5831de74b59bd506",
-    "ziran/ui": "758e04f37a636daa154c8301a8a9d40ff8d380b9"
+    "ziran/ui": "eccaa0763599e775d473a6cc96423f9f023967f8"
   },
   "assets": [
     "accordion.css",

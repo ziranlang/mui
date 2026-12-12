@@ -53,6 +53,18 @@ static zx_value field_binding(zx_value capture, zx_value arguments) {
   return zxv_undefined();
 }
 
+/* Material exposes a change event. The existing binding-based entry still
+ * delivers its input string directly. Both entries build the same field. */
+static zx_value change_text(zx_value props, zx_value arguments) {
+  zx_value event = zxv_object(), target = zxv_object();
+  u_set(target, "value", u_at(arguments, 0));
+  u_set(target, "name", u_get(props, "name"));
+  u_set(target, "id", u_get(props, "id"));
+  u_set(event, "target", target);
+  u_set(event, "currentTarget", target);
+  return zxv_call1(u_get(props, "onChange"), event);
+}
+
 zx_value mui_text_field(zx_value props) {
   zx_value state = zxv_object();
   u_set(state, "props", props);
@@ -66,8 +78,9 @@ zx_value mui_text_field(zx_value props) {
   const char *keys[] = {"id",           "name",      "value",       "onInput",
                         "autoComplete", "inputMode", "placeholder", "disabled",
                         "readOnly",     "required",  "maxLength"};
-  for (size_t i = 0; i < sizeof keys / sizeof *keys; i++) {
-    m_copy(input, props, keys[i]);
+  u_copy_attrs(input, props, keys, u_count(keys));
+  if (u_is_function(u_get(props, "onChange"))) {
+    u_attr(input, "onInput", zxv_bind(change_text, props));
   }
   u_attr(input, "type", u_bind(field_binding, state, FIELD_TYPE, 0));
   u_attr(input, "aria-invalid", u_bind(field_binding, state, FIELD_INVALID, 0));

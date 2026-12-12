@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add the Material component entry for TSX applications. Share attribute
+  forwarding between forms, selection controls and the new components.
+
 - Compile all public theme and widget entries to portable ZX. Indeterminate
   progress uses the shared UI animation clock.
 

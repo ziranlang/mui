@@ -154,6 +154,10 @@
   padding: var(--mui-item-padding);
   border-radius: var(--mui-radius);
 }
+li.mui-list-item {
+  display: flex;
+  align-items: center;
+}
 .mui-list-item:hover {
   background: var(--mui-hover);
 }

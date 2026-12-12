@@ -35,6 +35,34 @@ Input and textarea placeholders inherit the field's text color, including dark
 and disabled states. App styles can override their color and opacity; browser
 forced-color settings continue to control their system colors.
 
+## Material components for TSX
+
+Import `ziran/mui/material` inside a `.mui` scope to use familiar component names
+and props with Ziran. The entry includes its CSS and builds ordinary ZX elements.
+It works with plain TSX or the `ziran/react` hook module.
+
+```tsx
+import { Button, Card, Stack, Typography } from "ziran/mui/material";
+
+export default (
+  <main className="mui">
+    <Card variant="outlined">
+      <Stack spacing={2}>
+        <Typography component="h1" variant="h5">Profile</Typography>
+        <Button variant="contained" onClick={() => print("Saved")}>Save</Button>
+      </Stack>
+    </Card>
+  </main>
+);
+```
+
+The entry also exports `Alert`, `Avatar`, `Box`, `Chip`, `Divider`, `List`,
+`ListItem`, `Paper` and `TextField`. `Stack` uses eight pixels per spacing unit.
+A controlled `TextField` passes `event.target.value` to `onChange`. The separate
+`text-field` entry keeps its existing string `onInput` callback. The supported
+prop subset is defined in `material.ts`. Styling uses the module's theme CSS,
+without Emotion or an `sx` interpreter. See the [measured component behaviors](https://ziran-lang.org/coverage#mui).
+
 ## Controlled forms
 
 Import `TextField` from `ziran/mui/text-field`. Its C component renders a semantic
@@ -498,9 +526,9 @@ Run the interactive [showcase](../../examples/mui/main.tsx):
 ```
 
 The opt-in `npm run coverage:css` suite measures the shared native CSS engine,
-including typography, shadows, theme variables, states and media queries. It is
-not a claim of full CSS coverage. This module implements Ziran's Material theme;
-it does not expose the React MUI component API. The organization follows
+including typography, shadows, theme variables, states and media queries.
+The separate `npm run coverage:mui` suite compares selected component behavior
+with upstream Material UI. The theme organization follows
 [MUI's theme system](https://mui.com/material-ui/customization/theming/).
 
 ## System appearance by default
