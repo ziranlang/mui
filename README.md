@@ -78,6 +78,38 @@ stylesheet or a flat declaration map per selector. Client rendering leaves
 renderer. The measured interactions do not cover every MUI prop, theme,
 transition timing, keyboard gesture or rendering target.
 
+## Carousel
+
+Import `Carousel` and `carouselState` from `ziran/mui/carousel` inside a `.mui`
+scope. This entry supplies the carousel CSS. Import the base theme, as in the
+Material example above. Keep the selected index in the parent. Each mounted
+carousel needs one stable state object for gesture tracking and transitions.
+
+```tsx
+const [index, select] = useState(0);
+const state = useMemo(carouselState, []);
+return <Carousel
+  id="routes"
+  state={state}
+  index={() => index}
+  count={() => routes.length}
+  onChange={select}
+  label={() => "Routes"}
+  previousLabel={() => "Previous route"}
+  nextLabel={() => "Next route"}
+  reducedMotion={() => reduceMotion}
+  render={(i) => <RouteArtwork route={routes[i]} />}
+/>;
+```
+
+Use a pure slide view. During a fade the outgoing and incoming views coexist.
+Keep focusable controls, media playback and hooks in the parent. Give `scope`
+a new value when replacing or reordering the data set. This cancels a pending
+gesture and drops the old slide. Keep labels localized. Arrow keys and the two
+navigation buttons wrap, and the position is announced through a live region.
+The pager disappears for zero or one slide. With signals, create the state
+once alongside the index signal and read the signal from `index`.
+
 ## Controlled forms
 
 Import `TextField` from `ziran/mui/text-field`. Its C component renders a semantic

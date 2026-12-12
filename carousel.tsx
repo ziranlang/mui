@@ -1,0 +1,26 @@
+import type { Element } from "ziran";
+import { mui_carousel, mui_carousel_state } from "./carousel.c";
+import "./carousel.css";
+
+/** Keep one state per mounted carousel. Use useMemo(carouselState, []) in a hook view. */
+export interface CarouselState {
+  readonly current: number;
+}
+
+export interface CarouselProps {
+  id: string;
+  state: CarouselState;
+  label: () => string;
+  previousLabel: () => string;
+  nextLabel: () => string;
+  index: () => number;
+  count: () => number;
+  onChange: (index: number) => void;
+  /** A presentation-only slide. Place interactive actions below the carousel. */
+  render: (index: number) => Element;
+  scope?: () => string;
+  reducedMotion?: () => boolean;
+}
+
+export const carouselState = mui_carousel_state as () => CarouselState;
+export const Carousel = mui_carousel as (props: CarouselProps) => Element;

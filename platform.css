@@ -44,6 +44,8 @@
 .mui-platform-gtk button.mui-icon-button {
   appearance: -ziran-flat-button;
 }
+.mui-platform-gtk button.mui-tab,
+.mui-platform-gtk button.mui-nav-tab,
 .mui-platform-gtk button.mui-menu-item,
 .mui-platform-gtk button.mui-switch,
 .mui-platform-gtk input[type="range"] {
@@ -53,6 +55,8 @@
   appearance: none;
   color: var(--mui-surface);
 }
+.mui-platform-gtk button.mui-tab:focus-visible,
+.mui-platform-gtk button.mui-nav-tab:focus-visible,
 .mui-platform-gtk button.mui-menu-item:focus-visible,
 .mui-platform-gtk button.mui-switch:focus-visible,
 .mui-platform-gtk input[type="range"]:focus-visible {

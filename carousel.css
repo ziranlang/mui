@@ -1,0 +1,56 @@
+.mui-carousel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+.mui-carousel-stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.mui-carousel-outgoing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--mui-surface);
+  pointer-events: none;
+}
+.mui-carousel-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+}
+.mui-carousel-count {
+  min-width: 60px;
+  font-size: var(--mui-font-18);
+  font-weight: 500;
+  text-align: center;
+  color: var(--mui-text);
+}
+.mui .mui-carousel-pager button.mui-carousel-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  background: transparent;
+  color: var(--mui-text);
+  border: 0;
+  border-radius: 24px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 12px;
+  box-shadow: none;
+}
+.mui .mui-carousel-pager button.mui-carousel-arrow:enabled:hover {
+  background: var(--mui-hover);
+}
+.mui .mui-carousel-pager button.mui-carousel-arrow:enabled:active {
+  background: var(--mui-pressed);
+}
+.mui .mui-carousel-pager button.mui-carousel-arrow:focus-visible {
+  outline: var(--mui-focus-width) solid var(--mui-tone);
+}

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add a controlled carousel with swipes, keyboard and button navigation,
+  a position indicator, reduced motion and transitions between slides.
+  Preserve selected tab styling under GTK.
+
 - Connect stateful Material controls to ZX component frames. Add JSX input
   forwarding for autocomplete, menu keyboard navigation, swipe gestures,
   browser portals and measured popper placement.

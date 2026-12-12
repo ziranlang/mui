@@ -7,6 +7,10 @@
       "source": "accordion.tsx",
       "kind": "library"
     },
+    "carousel": {
+      "source": "carousel.tsx",
+      "kind": "library"
+    },
     "checkbox": {
       "source": "checkbox.tsx",
       "kind": "library"
@@ -83,6 +87,7 @@
   },
   "assets": [
     "accordion.css",
+    "carousel.css",
     "controls.css",
     "foundation.css",
     "layout.css",
