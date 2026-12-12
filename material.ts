@@ -21,6 +21,7 @@ import "./typography.css";
 import "./controls.css";
 import "./surfaces.css";
 import "./layout.css";
+import "./material.css";
 
 interface CommonProps {
   id?: string;
@@ -103,3 +104,572 @@ export const Paper = mui_paper as (props: SurfaceProps) => Element;
 export const Stack = mui_stack as (props: StackProps) => Element;
 export const TextField = mui_text_field as (props: TextFieldProps) => Element;
 export const Typography = mui_typography as (props: TypographyProps) => Element;
+
+// Material component families
+import {
+  mat_circular_progress,
+  mat_linear_progress,
+  mat_fade,
+  mat_grow,
+  mat_zoom,
+  mat_slide,
+  mat_tooltip,
+  mat_popover,
+  mat_menu_item,
+  mat_menu_list,
+  mat_menu
+} from "./material-feedback.c";
+import {
+  mat_input,
+  mat_input_base,
+  mat_outlined_input,
+  mat_filled_input,
+  mat_checkbox,
+  mat_radio,
+  mat_switch,
+  mat_form_group,
+  mat_form_control,
+  mat_radio_group,
+  mat_form_control_label,
+  mat_form_label,
+  mat_input_label,
+  mat_form_helper_text,
+  mat_input_adornment,
+  mat_slider,
+  mat_native_select
+} from "./material-forms.c";
+import {
+  mat_container,
+  mat_toolbar,
+  mat_app_bar,
+  mat_grid,
+  mat_scoped_css_baseline,
+  mat_button_base,
+  mat_icon_button,
+  mat_fab,
+  mat_button_group,
+  mat_link,
+  mat_icon,
+  mat_svg_icon,
+  mat_image_list,
+  mat_image_list_item,
+  mat_image_list_item_bar
+} from "./material-layout.c";
+import {
+  mat_tab,
+  mat_tabs,
+  mat_toggle_button,
+  mat_toggle_button_group,
+  mat_bottom_navigation,
+  mat_bottom_navigation_action,
+  mat_pagination_item
+} from "./material-navigation.c";
+import {
+  mat_dialog,
+  mat_modal,
+  mat_drawer,
+  mat_backdrop,
+  mat_collapse
+} from "./material-overlays.c";
+import {
+  mat_step_icon,
+  mat_step_label,
+  mat_step_button,
+  mat_step_content,
+  mat_step_connector,
+  mat_step,
+  mat_stepper,
+  mat_mobile_stepper
+} from "./material-steps.c";
+import {
+  mat_card_actions,
+  mat_accordion_actions,
+  mat_dialog_actions,
+  mat_card_action_area,
+  mat_card_content,
+  mat_card_header,
+  mat_card_media,
+  mat_accordion_details,
+  mat_dialog_title,
+  mat_dialog_content,
+  mat_dialog_content_text,
+  mat_alert_title,
+  mat_snackbar_content,
+  mat_snackbar,
+  mat_avatar_group,
+  mat_badge,
+  mat_breadcrumbs,
+  mat_list_item_avatar,
+  mat_list_item_icon,
+  mat_list_item_secondary_action,
+  mat_list_subheader,
+  mat_list_item_button,
+  mat_list_item_text,
+  mat_skeleton
+} from "./material-surfaces.c";
+import {
+  mat_table,
+  mat_table_container,
+  mat_table_body,
+  mat_table_footer,
+  mat_table_row,
+  mat_table_head,
+  mat_table_cell,
+  mat_table_sort_label,
+  mat_table_pagination_actions,
+  mat_table_pagination
+} from "./material-table.c";
+
+interface MaterialProps extends CommonProps {
+  component?: string;
+  tabIndex?: number;
+  disabled?: boolean;
+  href?: string;
+  type?: string;
+}
+
+interface FieldProps extends MaterialProps {
+  name?: string;
+  value?: string | number;
+  defaultValue?: string | number;
+  checked?: boolean;
+  defaultChecked?: boolean;
+  indeterminate?: boolean;
+  row?: boolean;
+  placeholder?: string;
+  required?: boolean;
+  error?: boolean;
+  readOnly?: boolean;
+  autoComplete?: string;
+  startAdornment?: unknown;
+  endAdornment?: unknown;
+  label?: unknown;
+  min?: number;
+  max?: number;
+  step?: number;
+  onChange?: (event: any, value: any) => void;
+}
+
+interface CircularProgressProps extends MaterialProps {
+  variant?: "determinate" | "indeterminate";
+  value?: number;
+  size?: number;
+  thickness?: number;
+}
+
+interface FadeProps extends MaterialProps {
+  in?: boolean;
+  timeout?: number;
+  unmountOnExit?: boolean;
+  direction?: "up" | "down" | "left" | "right";
+}
+
+interface TooltipProps extends MaterialProps {
+  title: unknown;
+  open?: boolean;
+}
+
+interface PopoverProps extends MaterialProps {
+  open?: boolean;
+  anchorReference?: "anchorPosition";
+  anchorPosition?: { top: number; left: number };
+  autoFocus?: boolean;
+}
+
+interface MenuItemProps extends MaterialProps {
+  value?: unknown;
+}
+
+interface MenuListProps extends MaterialProps {
+  autoFocusItem?: boolean;
+}
+
+interface FormGroupProps extends MaterialProps {
+  row?: boolean;
+}
+
+interface FormControlProps extends MaterialProps {
+  error?: boolean;
+  required?: boolean;
+  shrink?: boolean;
+  htmlFor?: string;
+}
+
+interface FormControlLabelProps extends MaterialProps {
+  label?: unknown;
+  control: Element;
+  required?: boolean;
+}
+
+interface InputAdornmentProps extends MaterialProps {
+  position: "start" | "end";
+  disablePointerEvents?: boolean;
+}
+
+interface ContainerProps extends MaterialProps {
+  disableGutters?: boolean;
+  maxWidth?: "xs" | "sm" | "md" | "lg" | "xl" | false;
+}
+
+interface ToolbarProps extends MaterialProps {
+  variant?: "dense" | "regular";
+  disableGutters?: boolean;
+}
+
+interface AppBarProps extends MaterialProps {
+  position?: "fixed" | "absolute" | "relative" | "static" | "sticky";
+}
+
+interface GridProps extends MaterialProps {
+  container?: boolean;
+  columns?: number;
+  size?: number | "grow" | "auto";
+}
+
+interface FabProps extends MaterialProps {
+  size?: "small" | "medium" | "large";
+  variant?: "circular" | "extended";
+}
+
+interface ButtonGroupProps extends MaterialProps {
+  orientation?: "horizontal" | "vertical";
+}
+
+interface LinkProps extends MaterialProps {
+  underline?: "hover" | "always" | "none";
+  target?: string;
+  rel?: string;
+  download?: string;
+}
+
+interface IconProps extends MaterialProps {
+  fontSize?: "small" | "medium" | "large" | "inherit";
+}
+
+interface SvgIconProps extends MaterialProps {
+  titleAccess?: string;
+  viewBox?: string;
+}
+
+interface ImageListProps extends MaterialProps {
+  cols?: number;
+  gap?: number;
+}
+
+interface ImageListItemProps extends MaterialProps {
+  cols?: number;
+  rows?: number;
+}
+
+interface ImageListItemBarProps extends MaterialProps {
+  title?: unknown;
+  subtitle?: unknown;
+  actionIcon?: unknown;
+  position?: "below" | "top" | "bottom";
+}
+
+interface TabProps extends MaterialProps {
+  label?: unknown;
+  icon?: unknown;
+  value?: unknown;
+  selected?: boolean;
+  showLabel?: boolean;
+}
+
+interface TabsProps extends MaterialProps {
+  value?: unknown;
+  onChange?: (event: any, value: any) => void;
+  exclusive?: boolean;
+}
+
+interface PaginationItemProps extends MaterialProps {
+  page: number;
+  selected?: boolean;
+}
+
+interface DialogProps extends MaterialProps {
+  open?: boolean;
+  keepMounted?: boolean;
+  disableEscapeKeyDown?: boolean;
+  onClose?: (event: any, reason: string) => void;
+  anchor?: "left" | "right" | "top" | "bottom";
+  variant?: "temporary" | "permanent" | "persistent";
+}
+
+interface BackdropProps extends MaterialProps {
+  open?: boolean;
+  invisible?: boolean;
+}
+
+interface CollapseProps extends MaterialProps {
+  in?: boolean;
+  unmountOnExit?: boolean;
+  collapsedSize?: number | string;
+  orientation?: "horizontal" | "vertical";
+}
+
+interface StepIconProps extends MaterialProps {
+  icon: unknown;
+  active?: boolean;
+  completed?: boolean;
+}
+
+interface StepLabelProps extends MaterialProps {
+  optional?: unknown;
+}
+
+interface StepProps extends MaterialProps {
+  active?: boolean;
+  completed?: boolean;
+  expanded?: boolean;
+}
+
+interface StepperProps extends MaterialProps {
+  activeStep?: number;
+  orientation?: "vertical" | "horizontal";
+  connector?: unknown;
+  nonLinear?: boolean;
+}
+
+interface MobileStepperProps extends MaterialProps {
+  steps: number;
+  activeStep?: number;
+  variant?: "text" | "dots" | "progress";
+  position?: "top" | "bottom" | "static";
+  backButton: unknown;
+  nextButton: unknown;
+}
+
+interface CardActionsProps extends MaterialProps {
+  disableSpacing?: boolean;
+}
+
+interface CardHeaderProps extends MaterialProps {
+  avatar?: unknown;
+  title?: unknown;
+  subheader?: unknown;
+  action?: unknown;
+}
+
+interface CardMediaProps extends MaterialProps {
+  image?: string;
+  src?: string;
+  alt?: string;
+  title?: string;
+}
+
+interface DialogContentProps extends MaterialProps {
+  dividers?: boolean;
+}
+
+interface SnackbarContentProps extends MaterialProps {
+  message?: unknown;
+  action?: unknown;
+  open?: boolean;
+  anchorOrigin?: {
+    horizontal: "left" | "right" | "center";
+    vertical: "top" | "bottom";
+  };
+}
+
+interface AvatarGroupProps extends MaterialProps {
+  max?: number;
+  total?: number;
+}
+
+interface BadgeProps extends MaterialProps {
+  badgeContent?: unknown;
+  max?: number;
+  showZero?: boolean;
+  invisible?: boolean;
+  variant?: "dot" | "standard";
+}
+
+interface BreadcrumbsProps extends MaterialProps {
+  separator?: unknown;
+}
+
+interface ListSubheaderProps extends MaterialProps {
+  disableSticky?: boolean;
+}
+
+interface ListItemTextProps extends MaterialProps {
+  primary?: unknown;
+  secondary?: unknown;
+}
+
+interface SkeletonProps extends MaterialProps {
+  width?: number | string;
+  height?: number | string;
+  variant?: "text" | "rounded" | "circular" | "rectangular";
+  animation?: false | "pulse";
+}
+
+interface TableRowProps extends MaterialProps {
+  hover?: boolean;
+}
+
+interface TableCellProps extends MaterialProps {
+  align?: "left" | "right" | "center" | "justify" | "inherit";
+  sortDirection?: "asc" | "desc" | false;
+  scope?: string;
+  colSpan?: number;
+  rowSpan?: number;
+  headers?: string;
+}
+
+interface TableSortLabelProps extends MaterialProps {
+  active?: boolean;
+  direction?: "asc" | "desc";
+  hideSortIcon?: boolean;
+}
+
+interface TablePaginationActionsProps extends MaterialProps {
+  page: number;
+  rowsPerPage: number;
+  count: number;
+  getItemAriaLabel?: (type: string) => string;
+  onPageChange: (event: any, page: number) => void;
+}
+
+export const CircularProgress = mat_circular_progress as (
+  props: CircularProgressProps
+) => Element;
+export const LinearProgress = mat_linear_progress as (
+  props: CircularProgressProps
+) => Element;
+export const Fade = mat_fade as (props: FadeProps) => Element;
+export const Grow = mat_grow as (props: FadeProps) => Element;
+export const Zoom = mat_zoom as (props: FadeProps) => Element;
+export const Slide = mat_slide as (props: FadeProps) => Element;
+export const Tooltip = mat_tooltip as (props: TooltipProps) => Element;
+export const Popover = mat_popover as (props: PopoverProps) => Element;
+export const MenuItem = mat_menu_item as (props: MenuItemProps) => Element;
+export const MenuList = mat_menu_list as (props: MenuListProps) => Element;
+export const Menu = mat_menu as (props: PopoverProps) => Element;
+export const Input = mat_input as (props: FieldProps) => Element;
+export const InputBase = mat_input_base as (props: FieldProps) => Element;
+export const OutlinedInput = mat_outlined_input as (props: FieldProps) => Element;
+export const FilledInput = mat_filled_input as (props: FieldProps) => Element;
+export const Checkbox = mat_checkbox as (props: FieldProps) => Element;
+export const Radio = mat_radio as (props: FieldProps) => Element;
+export const Switch = mat_switch as (props: FieldProps) => Element;
+export const FormGroup = mat_form_group as (props: FormGroupProps) => Element;
+export const FormControl = mat_form_control as (props: FormControlProps) => Element;
+export const RadioGroup = mat_radio_group as (props: FieldProps) => Element;
+export const FormControlLabel = mat_form_control_label as (
+  props: FormControlLabelProps
+) => Element;
+export const FormLabel = mat_form_label as (props: FormControlProps) => Element;
+export const InputLabel = mat_input_label as (props: FormControlProps) => Element;
+export const FormHelperText = mat_form_helper_text as (
+  props: FormControlProps
+) => Element;
+export const InputAdornment = mat_input_adornment as (
+  props: InputAdornmentProps
+) => Element;
+export const Slider = mat_slider as (props: FieldProps) => Element;
+export const NativeSelect = mat_native_select as (props: FieldProps) => Element;
+export const Container = mat_container as (props: ContainerProps) => Element;
+export const Toolbar = mat_toolbar as (props: ToolbarProps) => Element;
+export const AppBar = mat_app_bar as (props: AppBarProps) => Element;
+export const Grid = mat_grid as (props: GridProps) => Element;
+export const ScopedCssBaseline = mat_scoped_css_baseline as (
+  props: MaterialProps
+) => Element;
+export const ButtonBase = mat_button_base as (props: MaterialProps) => Element;
+export const IconButton = mat_icon_button as (props: MaterialProps) => Element;
+export const Fab = mat_fab as (props: FabProps) => Element;
+export const ButtonGroup = mat_button_group as (props: ButtonGroupProps) => Element;
+export const Link = mat_link as (props: LinkProps) => Element;
+export const Icon = mat_icon as (props: IconProps) => Element;
+export const SvgIcon = mat_svg_icon as (props: SvgIconProps) => Element;
+export const ImageList = mat_image_list as (props: ImageListProps) => Element;
+export const ImageListItem = mat_image_list_item as (
+  props: ImageListItemProps
+) => Element;
+export const ImageListItemBar = mat_image_list_item_bar as (
+  props: ImageListItemBarProps
+) => Element;
+export const Tab = mat_tab as (props: TabProps) => Element;
+export const Tabs = mat_tabs as (props: TabsProps) => Element;
+export const ToggleButton = mat_toggle_button as (props: TabProps) => Element;
+export const ToggleButtonGroup = mat_toggle_button_group as (
+  props: TabsProps
+) => Element;
+export const BottomNavigation = mat_bottom_navigation as (props: TabsProps) => Element;
+export const BottomNavigationAction = mat_bottom_navigation_action as (
+  props: TabProps
+) => Element;
+export const PaginationItem = mat_pagination_item as (
+  props: PaginationItemProps
+) => Element;
+export const Dialog = mat_dialog as (props: DialogProps) => Element;
+export const Modal = mat_modal as (props: DialogProps) => Element;
+export const Drawer = mat_drawer as (props: DialogProps) => Element;
+export const Backdrop = mat_backdrop as (props: BackdropProps) => Element;
+export const Collapse = mat_collapse as (props: CollapseProps) => Element;
+export const StepIcon = mat_step_icon as (props: StepIconProps) => Element;
+export const StepLabel = mat_step_label as (props: StepLabelProps) => Element;
+export const StepButton = mat_step_button as (props: MaterialProps) => Element;
+export const StepContent = mat_step_content as (props: MaterialProps) => Element;
+export const StepConnector = mat_step_connector as (props: MaterialProps) => Element;
+export const Step = mat_step as (props: StepProps) => Element;
+export const Stepper = mat_stepper as (props: StepperProps) => Element;
+export const MobileStepper = mat_mobile_stepper as (
+  props: MobileStepperProps
+) => Element;
+export const CardActions = mat_card_actions as (props: CardActionsProps) => Element;
+export const AccordionActions = mat_accordion_actions as (
+  props: CardActionsProps
+) => Element;
+export const DialogActions = mat_dialog_actions as (props: CardActionsProps) => Element;
+export const CardActionArea = mat_card_action_area as (props: MaterialProps) => Element;
+export const CardContent = mat_card_content as (props: MaterialProps) => Element;
+export const CardHeader = mat_card_header as (props: CardHeaderProps) => Element;
+export const CardMedia = mat_card_media as (props: CardMediaProps) => Element;
+export const AccordionDetails = mat_accordion_details as (
+  props: MaterialProps
+) => Element;
+export const DialogTitle = mat_dialog_title as (props: MaterialProps) => Element;
+export const DialogContent = mat_dialog_content as (
+  props: DialogContentProps
+) => Element;
+export const DialogContentText = mat_dialog_content_text as (
+  props: MaterialProps
+) => Element;
+export const AlertTitle = mat_alert_title as (props: MaterialProps) => Element;
+export const SnackbarContent = mat_snackbar_content as (
+  props: SnackbarContentProps
+) => Element;
+export const Snackbar = mat_snackbar as (props: SnackbarContentProps) => Element;
+export const AvatarGroup = mat_avatar_group as (props: AvatarGroupProps) => Element;
+export const Badge = mat_badge as (props: BadgeProps) => Element;
+export const Breadcrumbs = mat_breadcrumbs as (props: BreadcrumbsProps) => Element;
+export const ListItemAvatar = mat_list_item_avatar as (props: MaterialProps) => Element;
+export const ListItemIcon = mat_list_item_icon as (props: MaterialProps) => Element;
+export const ListItemSecondaryAction = mat_list_item_secondary_action as (
+  props: MaterialProps
+) => Element;
+export const ListSubheader = mat_list_subheader as (
+  props: ListSubheaderProps
+) => Element;
+export const ListItemButton = mat_list_item_button as (props: MaterialProps) => Element;
+export const ListItemText = mat_list_item_text as (props: ListItemTextProps) => Element;
+export const Skeleton = mat_skeleton as (props: SkeletonProps) => Element;
+export const Table = mat_table as (props: MaterialProps) => Element;
+export const TableContainer = mat_table_container as (props: MaterialProps) => Element;
+export const TableBody = mat_table_body as (props: MaterialProps) => Element;
+export const TableFooter = mat_table_footer as (props: MaterialProps) => Element;
+export const TableRow = mat_table_row as (props: TableRowProps) => Element;
+export const TableHead = mat_table_head as (props: MaterialProps) => Element;
+export const TableCell = mat_table_cell as (props: TableCellProps) => Element;
+export const TableSortLabel = mat_table_sort_label as (
+  props: TableSortLabelProps
+) => Element;
+export const TablePaginationActions = mat_table_pagination_actions as (
+  props: TablePaginationActionsProps
+) => Element;
+export const TablePagination = mat_table_pagination as (
+  props: TablePaginationActionsProps
+) => Element;

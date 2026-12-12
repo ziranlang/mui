@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Share Material TSX layout, action and form primitives across cards, lists,
+  tables, dialogs, navigation, responsive grids and selection controls.
+
 - Add the Material component entry for TSX applications. Share attribute
   forwarding between forms, selection controls and the new components.
 

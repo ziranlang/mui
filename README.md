@@ -56,8 +56,13 @@ export default (
 );
 ```
 
-The entry also exports `Alert`, `Avatar`, `Box`, `Chip`, `Divider`, `List`,
-`ListItem`, `Paper` and `TextField`. `Stack` uses eight pixels per spacing unit.
+The entry includes card, list and dialog sections, navigation, table, grid and
+image layout, labels, text inputs, native form controls and selection groups.
+The C implementations share node construction, event forwarding and theme CSS.
+For example, `TableHead` sets header semantics on its rows, and `Tabs` uses
+`value` and `onChange` for controlled selection. `Stack` uses eight pixels per
+spacing unit. `CardMedia` accepts URL images in the web host. Packaged image
+resources use the ZX image painter.
 A controlled `TextField` passes `event.target.value` to `onChange`. The separate
 `text-field` entry keeps its existing string `onInput` callback. The supported
 prop subset is defined in `material.ts`. Styling uses the module's theme CSS,

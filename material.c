@@ -1,24 +1,4 @@
-#include "mui.h"
-
-/* The public component names share a single conversion from TSX props to
- * semantic ZX nodes. Leave event handlers and lazy children intact. */
-static zx_value material_node(zx_value props, zx_value tag, zx_value classes) {
-  zx_value extra = u_get(props, "className");
-  if (zxv_truth(extra)) {
-    classes = zxv_truth(classes) ? m_join(m_add(classes, " "), extra) : extra;
-  }
-  zx_value content = u_get(props, "children");
-  zx_value node = u_element(tag, zxv_object(),
-                            zxv_is_array(content) ? content : u_children(content));
-  u_attr(node, "className", classes);
-  const char *keys[] = {"id", "role", "aria-label", "onClick"};
-  u_copy_attrs(node, props, keys, u_count(keys));
-  return node;
-}
-
-static zx_value token_class(zx_value value) {
-  return m_join(zxv_string("mui-"), value);
-}
+#include "material.h"
 
 zx_value mui_button(zx_value props) {
   zx_value variant = m_optional(props, "variant", zxv_string("text"));
@@ -33,10 +13,7 @@ zx_value mui_button(zx_value props) {
   if (zxv_truth(u_get(props, "fullWidth"))) {
     classes = m_add(classes, " mui-full-width");
   }
-  zx_value node = material_node(props, zxv_string("button"), classes);
-  u_attr(node, "type", m_optional(props, "type", zxv_string("button")));
-  u_attr(node, "disabled", m_optional(props, "disabled", zxv_boolean(0)));
-  return node;
+  return action(props, classes);
 }
 
 static zx_value surface(zx_value props, const char *base) {
