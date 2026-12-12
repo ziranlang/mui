@@ -253,3 +253,18 @@ zx_value mat_native_select(zx_value props) {
   }
   return node;
 }
+
+zx_value mat_textarea_autosize(zx_value props) {
+  zx_value node = field(props, "textarea", zxv_undefined(), 1);
+  double min = u_max(1, u_num(props, "minRows"));
+  double max = u_num(props, "maxRows");
+  zx_value style = mui_declarations(u_get(props, "style"));
+  style = u_number_suffix(m_add(style, ";field-sizing:content;resize:none;min-height:"),
+                          min, "lh;");
+  if (max > 0) {
+    style = u_number_suffix(m_add(style, "max-height:"), u_max(min, max), "lh;");
+  }
+  u_attr(node, "rows", zxv_number(min));
+  u_attr(node, "style", style);
+  return node;
+}

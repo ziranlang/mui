@@ -75,9 +75,21 @@ zx_value mui_text_field(zx_value props) {
   zx_value label = u_node("label", "", u_get(props, "label"));
   u_attr(label, "for", id);
   zx_value input = u_node("input", reveal ? "mui-field-reveal" : "", zxv_undefined());
-  const char *keys[] = {"id",           "name",      "value",       "onInput",
-                        "autoComplete", "inputMode", "placeholder", "disabled",
-                        "readOnly",     "required",  "maxLength"};
+  const char *keys[] = {"id",
+                        "name",
+                        "value",
+                        "onInput",
+                        "autoComplete",
+                        "inputMode",
+                        "placeholder",
+                        "disabled",
+                        "readOnly",
+                        "required",
+                        "maxLength",
+                        "role",
+                        "aria-autocomplete",
+                        "aria-expanded",
+                        "aria-controls"};
   u_copy_attrs(input, props, keys, u_count(keys));
   if (u_is_function(u_get(props, "onChange"))) {
     u_attr(input, "onInput", zxv_bind(change_text, props));

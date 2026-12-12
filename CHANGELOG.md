@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Connect stateful Material controls to ZX component frames. Add JSX input
+  forwarding for autocomplete, menu keyboard navigation, swipe gestures,
+  browser portals and measured popper placement.
+
 - Share Material TSX layout, action and form primitives across cards, lists,
   tables, dialogs, navigation, responsive grids and selection controls.
 

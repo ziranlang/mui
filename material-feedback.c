@@ -69,6 +69,9 @@ static zx_value transition(zx_value props, const char *kind) {
   u_attr(child, "className", classes);
   double timeout = u_value_number(m_optional(props, "timeout", zxv_number(225)));
   zx_value style = m_optional(attrs, "style", zxv_string(""));
+  if (!entering && timeout == 0) {
+    style = m_add(style, ";visibility: hidden");
+  }
   u_attr(child, "style",
          u_number_suffix(m_add(style, ";--mui-transition-duration:"), timeout, "ms"));
   return child;
@@ -137,26 +140,81 @@ zx_value mat_menu_item(zx_value props) {
   return node;
 }
 
-zx_value mat_menu_list(zx_value props) {
+static zx_value menu_key(zx_value context, zx_value args) {
+  zx_value event = u_at(args, 0), key = u_get(event, "key");
+  zx_value items = u_get(context, "entries");
+  int count = (int)u_length(items), current = (int)u_num(context, "index");
+  int up = u_is(key, "ArrowUp"), down = u_is(key, "ArrowDown");
+  int home = u_is(key, "Home"), end = u_is(key, "End");
+  if (u_is(key, "Enter") || u_is(key, " ")) {
+    zx_value click = u_get(u_get(u_at(items, current), "props"), "onClick");
+    if (u_is_function(click)) {
+      zxv_call1(click, event);
+    }
+    return zxv_boolean(1);
+  }
+  if (!(up || down || home || end) || zxv_truth(u_get(event, "altKey")) ||
+      zxv_truth(u_get(event, "ctrlKey"))) {
+    return zxv_boolean(0);
+  }
+  if (home || end) {
+    current = home ? -1 : count;
+  }
+  for (int i = 1; i <= count; ++i) {
+    int index = (current + (up || end ? -i : i) + count) % count;
+    zx_value item = u_at(items, index);
+    if (!u_is_object(item)) {
+      continue;
+    }
+    zx_value attrs = u_get(item, "props");
+    if (u_is(u_get(attrs, "role"), "menuitem") &&
+        !u_is(u_get(attrs, "aria-disabled"), "true")) {
+      zxv_focus(u_get(attrs, "id"));
+      break;
+    }
+  }
+  return zxv_boolean(1);
+}
+
+static zx_value menu_list(zx_value props, zx_value prefix) {
   zx_value node = part(props, "ul", "mui-list mui-menu-list");
   u_attr(node, "role", zxv_string("menu"));
   zx_value entries = u_get(node, "children");
+  int first = 1;
   for (size_t i = 0; i < u_length(entries); i++) {
     zx_value entry = u_at(entries, i);
-    if (!u_is_object(entry) ||
-        zxv_truth(u_get(u_get(entry, "props"), "aria-disabled"))) {
+    if (!u_is_object(entry)) {
       continue;
     }
-    u_attr(entry, "tabIndex", zxv_number(0));
-    if (zxv_truth(u_get(props, "autoFocusItem"))) {
-      u_attr(entry, "autoFocus", zxv_boolean(1));
+    zx_value attrs = u_get(entry, "props");
+    if (!u_is(u_get(attrs, "role"), "menuitem") ||
+        u_is(u_get(attrs, "aria-disabled"), "true")) {
+      continue;
     }
-    break;
+    if (u_is_undefined(u_get(attrs, "id"))) {
+      u_attr(entry, "id", u_number_suffix(m_add(prefix, "-item-"), i, ""));
+    }
+    zx_value context = zxv_object();
+    u_set(context, "entries", entries);
+    u_number(context, "index", i);
+    u_attr(entry, "onKeyDown", zxv_bind(menu_key, context));
+    if (first) {
+      u_attr(entry, "tabIndex", zxv_number(0));
+      if (zxv_truth(u_get(props, "autoFocusItem"))) {
+        u_attr(entry, "autoFocus", zxv_boolean(1));
+      }
+      first = 0;
+    }
   }
   return node;
 }
 
-zx_value mat_menu(zx_value props) {
+zx_value mat_menu_list(zx_value props, zx_value hooks) {
+  return menu_list(props, zxv_call0(u_get(hooks, "id")));
+}
+
+zx_value mat_menu(zx_value props, zx_value hooks) {
+  zx_value id = zxv_call0(u_get(hooks, "id"));
   zx_value node = mat_popover(props);
   if (u_is_null(node)) {
     return node;
@@ -164,6 +222,65 @@ zx_value mat_menu(zx_value props) {
   zx_value list = zxv_object();
   u_set(list, "children", u_get(props, "children"));
   u_set(list, "autoFocusItem", m_optional(props, "autoFocus", zxv_boolean(1)));
-  u_set(node, "children", u_children(mat_menu_list(list)));
+  u_set(node, "children", u_children(menu_list(list, id)));
   return node;
+}
+
+/* Anchor geometry is read through the shared ZX layout interface. The host
+ * settles sibling measurements after patching and invalidates them on scroll. */
+zx_value mat_popper(zx_value props) {
+  if (!zxv_truth(u_get(props, "open"))) {
+    return zxv_null();
+  }
+  zx_value anchor = u_eval(u_get(props, "anchorEl"));
+  if (u_is_null(anchor) || u_is_undefined(anchor)) {
+    return zxv_null();
+  }
+  zx_value id = zxv_is_string(anchor) ? anchor : u_get(anchor, "id");
+  if (!zxv_is_string(id) || !u_length(id)) {
+    mui_error("Popper requires an anchor with an element ID");
+    return zxv_undefined();
+  }
+  zx_value box = zxv_bounds(id);
+  if (!u_is_object(box)) {
+    return zxv_null();
+  }
+  zx_value placement = m_optional(props, "placement", zxv_string("bottom"));
+  int top = u_is(placement, "top") || u_is(placement, "top-start") ||
+            u_is(placement, "top-end");
+  int bottom = u_is(placement, "bottom") || u_is(placement, "bottom-start") ||
+               u_is(placement, "bottom-end");
+  int left = u_is(placement, "left") || u_is(placement, "left-start") ||
+             u_is(placement, "left-end");
+  int right = u_is(placement, "right") || u_is(placement, "right-start") ||
+              u_is(placement, "right-end");
+  if (!top && !bottom && !left && !right) {
+    mui_error("Popper placement must identify a side of the anchor");
+    return zxv_undefined();
+  }
+  int start = u_is(placement, "top-start") || u_is(placement, "bottom-start") ||
+              u_is(placement, "left-start") || u_is(placement, "right-start");
+  int end = u_is(placement, "top-end") || u_is(placement, "bottom-end") ||
+            u_is(placement, "left-end") || u_is(placement, "right-end");
+  double alignment = start ? 0 : end ? 1 : 0.5;
+  double x = u_num(box, "x") + u_num(box, "width") * (left ? 0 : right ? 1 : alignment);
+  double y = u_num(box, "y") + u_num(box, "height") * (top      ? 0
+                                                       : bottom ? 1
+                                                                : alignment);
+  double tx = left ? -100 : right ? 0 : -100 * alignment;
+  double ty = top ? -100 : bottom ? 0 : -100 * alignment;
+  zx_value style = u_pixels("position:fixed;left:", x, "px;top:");
+  style = u_number_suffix(style, y, "px;transform:translate(");
+  style = u_number_suffix(style, tx, "%,");
+  style = u_number_suffix(style, ty, "%)");
+  zx_value tip = part(props, "div", "mui-popper");
+  u_attr(tip, "role", m_optional(props, "role", zxv_string("tooltip")));
+  u_attr(tip, "data-popper-placement", placement);
+  u_attr(tip, "style", style);
+  if (zxv_truth(u_get(props, "disablePortal"))) {
+    return tip;
+  }
+  zx_value portal = u_node("div", "", tip);
+  u_attr(portal, "portal", zxv_string("body"));
+  return portal;
 }

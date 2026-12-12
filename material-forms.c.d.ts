@@ -31,3 +31,5 @@ export function mat_input_adornment(props: unknown): unknown;
 export function mat_slider(props: unknown): unknown;
 
 export function mat_native_select(props: unknown): unknown;
+
+export function mat_textarea_autosize(props: unknown): unknown;

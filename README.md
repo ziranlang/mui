@@ -68,6 +68,16 @@ A controlled `TextField` passes `event.target.value` to `onChange`. The separate
 prop subset is defined in `material.ts`. Styling uses the module's theme CSS,
 without Emotion or an `sx` interpreter. See the [measured component behaviors](https://ziran-lang.org/coverage#mui).
 
+Use `createRoot` from `ziran/react` for stateful Material components. Each
+accordion, autocomplete, menu, pagination control, rating, select and speed
+dial has its own component frame. Controlled values remain with the caller.
+The browser host supports body portals, outside clicks and ID-based popper
+anchors. `TextareaAutosize` uses CSS field sizing. `GlobalStyles` accepts a
+stylesheet or a flat declaration map per selector. Client rendering leaves
+`InitColorSchemeScript` empty, as in upstream MUI. There is no server HTML
+renderer. The measured interactions do not cover every MUI prop, theme,
+transition timing, keyboard gesture or rendering target.
+
 ## Controlled forms
 
 Import `TextField` from `ziran/mui/text-field`. Its C component renders a semantic

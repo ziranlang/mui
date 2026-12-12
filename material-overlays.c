@@ -78,3 +78,109 @@ zx_value mat_collapse(zx_value props) {
   }
   return node;
 }
+
+static zx_value mount_children(zx_value state, zx_value args) {
+  (void)args;
+  change_value(state, zxv_boolean(1));
+  return zxv_boolean(1);
+}
+
+zx_value mat_no_ssr(zx_value props, zx_value hooks) {
+  zx_value ready = local_value(hooks, zxv_undefined(), zxv_boolean(0));
+  if (!zxv_truth(u_get(props, "defer")) || zxv_truth(u_at(ready, 0))) {
+    return u_get(props, "children");
+  }
+  zx_value node = u_node("span", "", u_get(props, "fallback"));
+  u_attr(node, "onFrame", zxv_bind(mount_children, ready));
+  return node;
+}
+
+zx_value mat_click_away_listener(zx_value props) {
+  zx_value children = u_get(props, "children"), child = u_at(children, 0);
+  if (u_length(children) != 1 || !u_is_object(child)) {
+    mui_error("ClickAwayListener requires one element child");
+    return zxv_undefined();
+  }
+  u_attr(child, "onClickOutside", u_get(props, "onClickAway"));
+  return child;
+}
+
+zx_value mat_portal(zx_value props) {
+  zx_value children = u_get(props, "children");
+  if (zxv_truth(u_get(props, "disablePortal"))) {
+    return children;
+  }
+  zx_value node = u_node("div", "", children);
+  u_attr(node, "portal", zxv_string("body"));
+  return node;
+}
+
+/* A touch gesture starts on the open panel or the closed edge. Keep its
+ * origin across refreshes, and let scrolls on the other axis pass through. */
+static zx_value swipe_start(zx_value model, zx_value args) {
+  zx_value event = u_at(args, 0);
+  if (u_is(u_get(event, "pointerType"), "mouse")) {
+    return zxv_boolean(0);
+  }
+  u_set(u_get(model, "drag"), "origin", event);
+  return zxv_boolean(1);
+}
+
+static zx_value swipe_cancel(zx_value model, zx_value args) {
+  (void)args;
+  u_set(u_get(model, "drag"), "origin", zxv_undefined());
+  return zxv_boolean(0);
+}
+
+static zx_value swipe_end(zx_value model, zx_value args) {
+  zx_value event = u_at(args, 0), origin = u_get(u_get(model, "drag"), "origin");
+  if (!u_is_object(origin)) {
+    return zxv_boolean(0);
+  }
+  swipe_cancel(model, args);
+  zx_value props = u_get(model, "props"), anchor = u_get(model, "anchor");
+  int open = zxv_truth(u_get(props, "open"));
+  double dx = u_num(event, "clientX") - u_num(origin, "clientX");
+  double dy = u_num(event, "clientY") - u_num(origin, "clientY");
+  int horizontal = u_is(anchor, "left") || u_is(anchor, "right");
+  double along = horizontal ? dx : dy, across = horizontal ? dy : dx;
+  if (u_is(anchor, "right") || u_is(anchor, "bottom")) {
+    along = -along;
+  }
+  if (open) {
+    along = -along;
+  }
+  if (along < 40 || along < across || along < -across) {
+    return zxv_boolean(0);
+  }
+  zxv_call1(u_get(props, open ? "onClose" : "onOpen"), event);
+  return zxv_boolean(1);
+}
+
+zx_value mat_swipeable_drawer(zx_value props, zx_value hooks) {
+  zx_value drag = zxv_call1(u_get(hooks, "state"), zxv_object());
+  zx_value anchor = m_optional(props, "anchor", zxv_string("left"));
+  zx_value root = mat_drawer(props), surface;
+  if (u_is_null(root)) {
+    if (zxv_truth(u_get(props, "disableSwipeToOpen"))) {
+      return root;
+    }
+    surface = root = u_node("div", "mui-swipe-edge", zxv_undefined());
+    u_attr(surface, "aria-hidden", zxv_string("true"));
+  } else {
+    surface = u_at(u_get(root, "children"), 0);
+  }
+  zx_value model = zxv_object();
+  u_set(model, "props", props);
+  u_set(model, "drag", u_at(drag, 0));
+  u_set(model, "anchor", anchor);
+  u_attr(surface, "data-swipe-edge", anchor);
+  u_attr(surface, "style",
+         u_pixels("--mui-edge-width:",
+                  u_value_number(m_optional(props, "swipeAreaWidth", zxv_number(20))),
+                  "px"));
+  u_attr(surface, "onPointerDown", zxv_bind(swipe_start, model));
+  u_attr(surface, "onPointerUp", zxv_bind(swipe_end, model));
+  u_attr(surface, "onPointerCancel", zxv_bind(swipe_cancel, model));
+  return root;
+}

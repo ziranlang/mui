@@ -835,3 +835,200 @@
   opacity: 0.38;
   pointer-events: none;
 }
+.mui-summary-heading {
+  margin: 0;
+  font: inherit;
+}
+.mui-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  font: inherit;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+.mui-summary[aria-expanded="true"] .mui-summary-icon {
+  transform: rotate(180deg);
+}
+.mui-page-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.mui-page-list button[aria-current="page"] {
+  background: var(--mui-selected, #0002);
+}
+.mui-scroll-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.mui-scroll-control:disabled {
+  opacity: 0;
+  cursor: default;
+}
+html:has(.mui-css-baseline) {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html:has(.mui-css-baseline) *,
+html:has(.mui-css-baseline) *::before,
+html:has(.mui-css-baseline) *::after {
+  box-sizing: inherit;
+}
+body:has(.mui-css-baseline) {
+  margin: 0;
+  color: var(--mui-text, rgba(0, 0, 0, 0.87));
+  background-color: var(--mui-background, #fff);
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.mui .mui-scroll-control {
+  min-width: 0;
+}
+.mui-stars {
+  display: inline-flex;
+  color: #faaf00;
+}
+.mui-star {
+  position: relative;
+  cursor: pointer;
+}
+.mui-rating-choice {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.mui-rating-choice:focus-visible + svg {
+  outline: 2px solid currentColor;
+}
+.mui-select-field {
+  display: inline-block;
+  position: relative;
+}
+.mui-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--mui-outline, #888);
+  border-radius: 4px;
+  color: inherit;
+  background: transparent;
+}
+.mui-select-trigger::after {
+  content: "▾";
+}
+.mui-select-choices {
+  position: absolute;
+  z-index: 2;
+  min-width: 100%;
+  background: var(--mui-surface, white);
+  box-shadow: 0 3px 8px #0003;
+}
+.mui-select-choices[hidden] {
+  display: none;
+}
+.mui-select-choices [aria-selected="true"] {
+  background: var(--mui-selected, #0002);
+}
+.mui-dial,
+.mui-dial-options {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 12px;
+}
+.mui-dial[data-direction="down"],
+.mui-dial[data-direction="down"] .mui-dial-options {
+  flex-direction: column;
+}
+.mui-dial[data-direction="left"],
+.mui-dial[data-direction="left"] .mui-dial-options {
+  flex-direction: row-reverse;
+}
+.mui-dial[data-direction="right"],
+.mui-dial[data-direction="right"] .mui-dial-options {
+  flex-direction: row;
+}
+.mui .mui-dial-trigger,
+.mui .mui-dial-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  min-width: 0;
+  box-shadow: 0 3px 8px #0003;
+  background: var(--mui-primary, #1976d2);
+  color: var(--mui-on-primary, white);
+  cursor: pointer;
+}
+.mui .mui-dial-option {
+  width: 40px;
+  height: 40px;
+  color: var(--mui-text, #222);
+  background: var(--mui-surface, white);
+}
+.mui-dial-icon {
+  font-size: 24px;
+  transition: transform 0.2s;
+}
+.mui-dial-icon[data-open="true"]:not([data-alternate]) {
+  transform: rotate(45deg);
+}
+.mui-dial-icon[data-open="true"][data-alternate] .mui-dial-closed-icon,
+.mui-dial-icon[data-open="false"] .mui-dial-open-icon,
+.mui-dial-options[hidden] {
+  display: none;
+}
+[data-swipe-edge="left"],
+[data-swipe-edge="right"] {
+  touch-action: pan-y;
+}
+[data-swipe-edge="top"],
+[data-swipe-edge="bottom"] {
+  touch-action: pan-x;
+}
+.mui-swipe-edge {
+  position: fixed;
+  z-index: 1200;
+}
+.mui-swipe-edge[data-swipe-edge="left"] {
+  inset: 0 auto 0 0;
+  width: var(--mui-edge-width);
+}
+.mui-swipe-edge[data-swipe-edge="right"] {
+  inset: 0 0 0 auto;
+  width: var(--mui-edge-width);
+}
+.mui-swipe-edge[data-swipe-edge="top"] {
+  inset: 0 0 auto;
+  height: var(--mui-edge-width);
+}
+.mui-swipe-edge[data-swipe-edge="bottom"] {
+  inset: auto 0 0;
+  height: var(--mui-edge-width);
+}

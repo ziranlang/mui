@@ -1,5 +1,7 @@
 import type { Element } from "ziran";
+import { component, useId, useState } from "../react";
 import {
+  material_control,
   mui_alert,
   mui_avatar,
   mui_chip,
@@ -106,6 +108,20 @@ export const TextField = mui_text_field as (props: TextFieldProps) => Element;
 export const Typography = mui_typography as (props: TypographyProps) => Element;
 
 // Material component families
+import { mat_autocomplete } from "./material-autocomplete.c";
+import {
+  mat_accordion_summary,
+  mat_accordion,
+  mat_pagination,
+  mat_tab_scroll_button,
+  mat_rating,
+  mat_select
+} from "./material-controls.c";
+import {
+  mat_speed_dial_icon,
+  mat_speed_dial_action,
+  mat_speed_dial
+} from "./material-dial.c";
 import {
   mat_circular_progress,
   mat_linear_progress,
@@ -117,7 +133,8 @@ import {
   mat_popover,
   mat_menu_item,
   mat_menu_list,
-  mat_menu
+  mat_menu,
+  mat_popper
 } from "./material-feedback.c";
 import {
   mat_input,
@@ -136,7 +153,8 @@ import {
   mat_form_helper_text,
   mat_input_adornment,
   mat_slider,
-  mat_native_select
+  mat_native_select,
+  mat_textarea_autosize
 } from "./material-forms.c";
 import {
   mat_container,
@@ -169,7 +187,11 @@ import {
   mat_modal,
   mat_drawer,
   mat_backdrop,
-  mat_collapse
+  mat_collapse,
+  mat_no_ssr,
+  mat_click_away_listener,
+  mat_portal,
+  mat_swipeable_drawer
 } from "./material-overlays.c";
 import {
   mat_step_icon,
@@ -181,6 +203,11 @@ import {
   mat_stepper,
   mat_mobile_stepper
 } from "./material-steps.c";
+import {
+  mat_global_styles,
+  mat_css_baseline,
+  mat_init_color_scheme_script
+} from "./material-styles.c";
 import {
   mat_card_actions,
   mat_accordion_actions,
@@ -250,6 +277,77 @@ interface FieldProps extends MaterialProps {
   onChange?: (event: any, value: any) => void;
 }
 
+interface AutocompleteProps extends MaterialProps {
+  options: readonly unknown[];
+  renderInput: (params: any) => Element;
+  getOptionLabel?: (option: any) => string;
+  noOptionsText?: unknown;
+  inputValue?: string;
+  value?: unknown;
+  open?: boolean;
+  onInputChange?: (event: any, text: string, reason: string) => void;
+  onChange?: (event: any, value: any, reason: string) => void;
+}
+
+interface AccordionSummaryProps extends MaterialProps {
+  expandIcon?: unknown;
+}
+
+interface AccordionProps extends MaterialProps {
+  expanded?: boolean;
+  defaultExpanded?: boolean;
+  onChange?: (event: any, expanded: boolean) => void;
+}
+
+interface PaginationProps extends MaterialProps {
+  page?: number;
+  defaultPage?: number;
+  count?: number;
+  onChange?: (event: any, page: number) => void;
+}
+
+interface TabScrollButtonProps extends MaterialProps {
+  direction: "left" | "right";
+  orientation?: "horizontal" | "vertical";
+}
+
+interface RatingProps extends MaterialProps {
+  value?: number;
+  defaultValue?: number;
+  max?: number;
+  readOnly?: boolean;
+  name?: string;
+  onChange?: (event: any, rating: number) => void;
+}
+
+interface SelectProps extends MaterialProps {
+  value?: unknown;
+  defaultValue?: unknown;
+  name?: string;
+  onChange?: (event: any, child: any) => void;
+}
+
+interface SpeedDialIconProps extends MaterialProps {
+  icon?: unknown;
+  openIcon?: unknown;
+  open?: boolean;
+}
+
+interface SpeedDialActionProps extends MaterialProps {
+  icon?: unknown;
+  title?: string;
+  slotProps?: { tooltip?: { title?: string } };
+}
+
+interface SpeedDialProps extends MaterialProps {
+  open?: boolean;
+  icon?: unknown;
+  ariaLabel: string;
+  direction?: "up" | "down" | "left" | "right";
+  onOpen?: (event: any, reason: string) => void;
+  onClose?: (event: any, reason: string) => void;
+}
+
 interface CircularProgressProps extends MaterialProps {
   variant?: "determinate" | "indeterminate";
   value?: number;
@@ -284,6 +382,25 @@ interface MenuListProps extends MaterialProps {
   autoFocusItem?: boolean;
 }
 
+interface PopperProps extends MaterialProps {
+  open: boolean;
+  anchorEl: string | { id: string } | (() => { id: string } | null);
+  placement?:
+    | "top"
+    | "bottom"
+    | "left"
+    | "right"
+    | "top-start"
+    | "top-end"
+    | "bottom-start"
+    | "bottom-end"
+    | "left-start"
+    | "left-end"
+    | "right-start"
+    | "right-end";
+  disablePortal?: boolean;
+}
+
 interface FormGroupProps extends MaterialProps {
   row?: boolean;
 }
@@ -304,6 +421,17 @@ interface FormControlLabelProps extends MaterialProps {
 interface InputAdornmentProps extends MaterialProps {
   position: "start" | "end";
   disablePointerEvents?: boolean;
+}
+
+interface TextareaAutosizeProps extends MaterialProps {
+  minRows?: number;
+  maxRows?: number;
+  style?: string | Record<string, string | number>;
+  value?: string;
+  defaultValue?: string;
+  name?: string;
+  placeholder?: string;
+  onChange?: (event: any) => void;
 }
 
 interface ContainerProps extends MaterialProps {
@@ -408,6 +536,28 @@ interface CollapseProps extends MaterialProps {
   orientation?: "horizontal" | "vertical";
 }
 
+interface NoSsrProps extends MaterialProps {
+  defer?: boolean;
+  fallback?: unknown;
+}
+
+interface ClickAwayListenerProps extends MaterialProps {
+  onClickAway: (event: any) => void;
+}
+
+interface PortalProps extends MaterialProps {
+  disablePortal?: boolean;
+}
+
+interface SwipeableDrawerProps extends MaterialProps {
+  open: boolean;
+  onOpen: (event: any) => void;
+  onClose: (event: any) => void;
+  anchor?: "left" | "right" | "top" | "bottom";
+  swipeAreaWidth?: number;
+  disableSwipeToOpen?: boolean;
+}
+
 interface StepIconProps extends MaterialProps {
   icon: unknown;
   active?: boolean;
@@ -438,6 +588,18 @@ interface MobileStepperProps extends MaterialProps {
   position?: "top" | "bottom" | "static";
   backButton: unknown;
   nextButton: unknown;
+}
+
+interface GlobalStylesProps extends MaterialProps {
+  styles: string | Record<string, Record<string, string | number>>;
+}
+
+interface InitColorSchemeScriptProps extends MaterialProps {
+  attribute?: string;
+  defaultMode?: "light" | "dark" | "system";
+  modeStorageKey?: string;
+  colorSchemeStorageKey?: string;
+  nonce?: string;
 }
 
 interface CardActionsProps extends MaterialProps {
@@ -532,6 +694,48 @@ interface TablePaginationActionsProps extends MaterialProps {
   onPageChange: (event: any, page: number) => void;
 }
 
+export const Autocomplete = material_control(
+  mat_autocomplete,
+  useState,
+  useId,
+  component
+) as (props: AutocompleteProps) => Element;
+export const AccordionSummary = mat_accordion_summary as (
+  props: AccordionSummaryProps
+) => Element;
+export const Accordion = material_control(
+  mat_accordion,
+  useState,
+  useId,
+  component
+) as (props: AccordionProps) => Element;
+export const Pagination = material_control(
+  mat_pagination,
+  useState,
+  useId,
+  component
+) as (props: PaginationProps) => Element;
+export const TabScrollButton = mat_tab_scroll_button as (
+  props: TabScrollButtonProps
+) => Element;
+export const Rating = material_control(mat_rating, useState, useId, component) as (
+  props: RatingProps
+) => Element;
+export const Select = material_control(mat_select, useState, useId, component) as (
+  props: SelectProps
+) => Element;
+export const SpeedDialIcon = mat_speed_dial_icon as (
+  props: SpeedDialIconProps
+) => Element;
+export const SpeedDialAction = mat_speed_dial_action as (
+  props: SpeedDialActionProps
+) => Element;
+export const SpeedDial = material_control(
+  mat_speed_dial,
+  useState,
+  useId,
+  component
+) as (props: SpeedDialProps) => Element;
 export const CircularProgress = mat_circular_progress as (
   props: CircularProgressProps
 ) => Element;
@@ -545,8 +749,13 @@ export const Slide = mat_slide as (props: FadeProps) => Element;
 export const Tooltip = mat_tooltip as (props: TooltipProps) => Element;
 export const Popover = mat_popover as (props: PopoverProps) => Element;
 export const MenuItem = mat_menu_item as (props: MenuItemProps) => Element;
-export const MenuList = mat_menu_list as (props: MenuListProps) => Element;
-export const Menu = mat_menu as (props: PopoverProps) => Element;
+export const MenuList = material_control(mat_menu_list, useState, useId, component) as (
+  props: MenuListProps
+) => Element;
+export const Menu = material_control(mat_menu, useState, useId, component) as (
+  props: PopoverProps
+) => Element;
+export const Popper = mat_popper as (props: PopperProps) => Element;
 export const Input = mat_input as (props: FieldProps) => Element;
 export const InputBase = mat_input_base as (props: FieldProps) => Element;
 export const OutlinedInput = mat_outlined_input as (props: FieldProps) => Element;
@@ -570,6 +779,9 @@ export const InputAdornment = mat_input_adornment as (
 ) => Element;
 export const Slider = mat_slider as (props: FieldProps) => Element;
 export const NativeSelect = mat_native_select as (props: FieldProps) => Element;
+export const TextareaAutosize = mat_textarea_autosize as (
+  props: TextareaAutosizeProps
+) => Element;
 export const Container = mat_container as (props: ContainerProps) => Element;
 export const Toolbar = mat_toolbar as (props: ToolbarProps) => Element;
 export const AppBar = mat_app_bar as (props: AppBarProps) => Element;
@@ -609,6 +821,19 @@ export const Modal = mat_modal as (props: DialogProps) => Element;
 export const Drawer = mat_drawer as (props: DialogProps) => Element;
 export const Backdrop = mat_backdrop as (props: BackdropProps) => Element;
 export const Collapse = mat_collapse as (props: CollapseProps) => Element;
+export const NoSsr = material_control(mat_no_ssr, useState, useId, component) as (
+  props: NoSsrProps
+) => Element;
+export const ClickAwayListener = mat_click_away_listener as (
+  props: ClickAwayListenerProps
+) => Element;
+export const Portal = mat_portal as (props: PortalProps) => Element;
+export const SwipeableDrawer = material_control(
+  mat_swipeable_drawer,
+  useState,
+  useId,
+  component
+) as (props: SwipeableDrawerProps) => Element;
 export const StepIcon = mat_step_icon as (props: StepIconProps) => Element;
 export const StepLabel = mat_step_label as (props: StepLabelProps) => Element;
 export const StepButton = mat_step_button as (props: MaterialProps) => Element;
@@ -618,6 +843,11 @@ export const Step = mat_step as (props: StepProps) => Element;
 export const Stepper = mat_stepper as (props: StepperProps) => Element;
 export const MobileStepper = mat_mobile_stepper as (
   props: MobileStepperProps
+) => Element;
+export const GlobalStyles = mat_global_styles as (props: GlobalStylesProps) => Element;
+export const CssBaseline = mat_css_baseline as (props: MaterialProps) => Element;
+export const InitColorSchemeScript = mat_init_color_scheme_script as (
+  props: InitColorSchemeScriptProps
 ) => Element;
 export const CardActions = mat_card_actions as (props: CardActionsProps) => Element;
 export const AccordionActions = mat_accordion_actions as (

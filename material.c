@@ -101,3 +101,18 @@ zx_value mui_list(zx_value props) {
 zx_value mui_list_item(zx_value props) {
   return material_node(props, zxv_string("li"), zxv_string("mui-list-item"));
 }
+
+/* A stateful control owns a component frame. Keep its hooks out of the
+ * caller's hook sequence, including when controls are conditional or keyed. */
+static zx_value render_control(zx_value hooks, zx_value args) {
+  return zxv_call2(u_get(hooks, "render"), u_at(args, 0), hooks);
+}
+
+zx_value material_control(zx_value render, zx_value state, zx_value id,
+                          zx_value component) {
+  zx_value hooks = zxv_object();
+  u_set(hooks, "render", render);
+  u_set(hooks, "state", state);
+  u_set(hooks, "id", id);
+  return zxv_call1(component, zxv_bind(render_control, hooks));
+}

@@ -21,3 +21,10 @@ export function mui_avatar(props: unknown): unknown;
 export function mui_list(props: unknown): unknown;
 
 export function mui_list_item(props: unknown): unknown;
+
+export function material_control(
+  render: unknown,
+  state: unknown,
+  id: unknown,
+  component: unknown
+): unknown;
