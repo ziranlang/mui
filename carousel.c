@@ -61,6 +61,11 @@ static zx_value carousel_event(zx_value capture, zx_value args) {
   zx_value props = u_at(capture, 0), state = u_get(props, "state"),
            event = u_at(args, 0);
   int op = u_int(capture, 1);
+  // Cancellations never select a slide or need release coordinates.
+  if (op == CANCEL) {
+    u_set(state, "dragging", zxv_boolean(0));
+    return zxv_boolean(0);
+  }
   int index = (int)u_num(props, "index"), count = (int)u_num(props, "count");
   if (op == SCENE) {
     return scene(props, index, count);
