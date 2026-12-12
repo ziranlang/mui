@@ -102,7 +102,10 @@ return <Carousel
 />;
 ```
 
-Use a pure slide view. During a fade the outgoing and incoming views coexist.
+Use a pure slide view. Native hosts slide the current view and its two
+neighbors as one clipped strip during a drag. `render(index, active)` receives
+`active=false` for previews, so they can skip frame updates. With reduced
+motion, only the selected slide is mounted and release changes it directly.
 Keep focusable controls, media playback and hooks in the parent. Give `scope`
 a new value when replacing or reordering the data set. This cancels a pending
 gesture and drops the old slide. Keep labels localized. Arrow keys and the two

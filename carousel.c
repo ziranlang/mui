@@ -1,11 +1,10 @@
 #include "mui.h"
 
-enum { SCENE, PREVIOUS, NEXT, KEY, DOWN, MOVE, UP, CANCEL, POSITION, MULTIPLE, FRAME };
+enum { SCENE, PREVIOUS, NEXT, KEY, DOWN, MOVE, UP, CANCEL, POSITION, MULTIPLE, SWIPE };
 
 zx_value mui_carousel_state(void) {
   zx_value state = zxv_object();
   u_number(state, "current", -1);
-  u_number(state, "outgoing", -1);
   return state;
 }
 
@@ -18,33 +17,33 @@ static void reconcile(zx_value props, int index, int count) {
     u_set(state, "dragging", zxv_boolean(0));
     u_set(state, "scope", scope);
     u_number(state, "count", count);
-    u_number(state, "outgoing", changed ? -1 : current);
     u_number(state, "current", index);
-    u_number(state, "started", -1);
-    u_number(state, "alpha", 1);
-  }
-  if (zxv_truth(u_read(props, "reducedMotion"))) {
-    u_number(state, "outgoing", -1);
   }
 }
 
+static int can_slide(zx_value props, int count) {
+  return count > 1 && !zxv_truth(u_read(props, "reducedMotion"));
+}
+
 static zx_value scene(zx_value props, int index, int count) {
-  zx_value slides = zxv_array(), state = u_get(props, "state");
+  zx_value slides = zxv_array();
   reconcile(props, index, count);
   if (index < 0 || index >= count) {
     return slides;
   }
   zx_value render = u_get(props, "render");
-  u_push(slides, zxv_call1(render, zxv_number(index)));
-  int old = (int)u_num(state, "outgoing");
-  if (old >= 0 && old < count) {
-    // Only the outgoing surface fades. Cross-fading two translucent layers
-    // would expose the page background halfway through the transition.
-    zx_value layer =
-        u_node("div", "mui-carousel-outgoing", zxv_call1(render, zxv_number(old)));
-    u_attr(layer, "aria-hidden", zxv_boolean(1));
-    u_attr(layer, "style",
-           u_number_suffix(zxv_string("opacity:"), u_num(state, "alpha"), ";"));
+  if (!can_slide(props, count)) {
+    u_push(slides, zxv_call2(render, zxv_number(index), zxv_boolean(1)));
+    return slides;
+  }
+  // Keep all three slides in the same measured, clipped paint range.
+  for (int side = -1; side <= 1; side++) {
+    int next = (index + side + count) % count;
+    zx_value layer = u_node("div", "mui-carousel-slide",
+                            zxv_call2(render, zxv_number(next), zxv_boolean(!side)));
+    if (side) {
+      u_attr(layer, "aria-hidden", zxv_boolean(1));
+    }
     u_push(slides, layer);
   }
   return slides;
@@ -62,26 +61,12 @@ static zx_value carousel_event(zx_value capture, zx_value args) {
   zx_value props = u_at(capture, 0), state = u_get(props, "state"),
            event = u_at(args, 0);
   int op = u_int(capture, 1);
-  if (op == FRAME) {
-    if (u_num(state, "outgoing") < 0) {
-      return zxv_boolean(0);
-    }
-    double now = u_value_number(event), start = u_num(state, "started");
-    if (start < 0) {
-      u_number(state, "started", now);
-      return zxv_boolean(0);
-    }
-    double fraction = (now - start) / 220;
-    if (fraction >= 1 || fraction < 0 || zxv_truth(u_read(props, "reducedMotion"))) {
-      u_number(state, "outgoing", -1);
-    } else {
-      u_number(state, "alpha", 1 - fraction * fraction * (3 - 2 * fraction));
-    }
-    return zxv_boolean(1);
-  }
   int index = (int)u_num(props, "index"), count = (int)u_num(props, "count");
   if (op == SCENE) {
     return scene(props, index, count);
+  }
+  if (op == SWIPE) {
+    return zxv_number(can_slide(props, count) ? 40 : 0);
   }
   if (op == MULTIPLE) {
     return zxv_boolean(count > 1);
@@ -152,6 +137,7 @@ zx_value mui_carousel(zx_value props) {
   for (int i = 0; i < 4; i++) {
     u_attr(stage, events[i], u_bind(carousel_event, props, DOWN + i, 0));
   }
+  u_attr(stage, "swipeThreshold", u_bind(carousel_event, props, SWIPE, 0));
   u_attr(stage, "id", m_add(u_get(props, "id"), "-stage"));
   zx_value label =
       u_node("span", "mui-carousel-count", u_bind(carousel_event, props, POSITION, 0));
@@ -166,6 +152,5 @@ zx_value mui_carousel(zx_value props) {
   u_attr(node, "aria-label", u_get(props, "label"));
   u_attr(node, "tabIndex", zxv_number(0));
   u_attr(node, "onKeyDown", u_bind(carousel_event, props, KEY, 0));
-  u_attr(node, "onFrame", u_bind(carousel_event, props, FRAME, 0));
   return node;
 }

@@ -17,7 +17,7 @@ export interface CarouselProps {
   count: () => number;
   onChange: (index: number) => void;
   /** A presentation-only slide. Place interactive actions below the carousel. */
-  render: (index: number) => Element;
+  render: (index: number, active: boolean) => Element;
   scope?: () => string;
   reducedMotion?: () => boolean;
 }

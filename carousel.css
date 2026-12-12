@@ -5,16 +5,21 @@
   min-width: 0;
 }
 .mui-carousel-stage {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
   position: relative;
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
   touch-action: pan-y;
 }
-.mui-carousel-outgoing {
-  position: absolute;
-  top: 0;
-  left: 0;
+.mui-carousel-slide {
+  position: relative;
+  left: -100%;
   width: 100%;
-  background: var(--mui-surface);
+  min-width: 0;
+  flex-shrink: 0;
   pointer-events: none;
 }
 .mui-carousel-pager {
