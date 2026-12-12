@@ -20,7 +20,7 @@
   color: var(--mui-text-secondary);
 }
 :where(.mui) button.mui-tab[aria-selected="true"] {
-  color: var(--mui-tone);
+  color: var(--mui-on-tone-container);
   background: var(--mui-tone-container);
 }
 :where(.mui) button.mui-tab:enabled:hover {
