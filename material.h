@@ -33,6 +33,32 @@ static inline zx_value flag_text(int flag) {
   return zxv_string(flag ? "true" : "false");
 }
 
+/* A decorative 24 by 24 Material icon drawn from one path. */
+static inline zx_value path_icon(const char *d) {
+  zx_value path = u_node("path", "", zxv_undefined());
+  u_attr(path, "d", zxv_string(d));
+  zx_value icon = u_node("svg", "mui-svg-icon", path);
+  u_attr(icon, "aria-hidden", zxv_string("true"));
+  u_attr(icon, "focusable", zxv_string("false"));
+  u_attr(icon, "viewBox", zxv_string("0 0 24 24"));
+  return icon;
+}
+
+/* A focusable element with the button role activates on Enter and Space, after
+ * the caller's own key handler. */
+static inline zx_value activate_key(zx_value props, zx_value args) {
+  zx_value event = u_at(args, 0), own = u_get(props, "onKeyDown");
+  if (u_is_function(own) && zxv_truth(zxv_call1(own, event))) {
+    return zxv_boolean(1);
+  }
+  zx_value key = u_get(event, "key"), click = u_get(props, "onClick");
+  if (!(u_is(key, "Enter") || u_is(key, " ")) || !u_is_function(click)) {
+    return zxv_boolean(0);
+  }
+  zxv_call1(click, event);
+  return zxv_boolean(1);
+}
+
 static inline zx_value action(zx_value props, zx_value classes) {
   zx_value href = u_get(props, "href");
   int disabled = zxv_truth(u_get(props, "disabled"));
@@ -51,6 +77,7 @@ static inline zx_value action(zx_value props, zx_value classes) {
   } else {
     u_attr(node, "role", m_optional(props, "role", zxv_string("button")));
     u_attr(node, "tabIndex", m_optional(props, "tabIndex", zxv_number(0)));
+    u_attr(node, "onKeyDown", zxv_bind(activate_key, props));
   }
   return node;
 }

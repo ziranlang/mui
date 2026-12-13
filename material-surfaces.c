@@ -32,8 +32,19 @@ zx_value mat_card_header(zx_value props) {
   zx_value node = part(props, "div", "mui-card-header");
   add_part(node, "div", "mui-header-avatar", u_get(props, "avatar"));
   zx_value body = u_node("div", "mui-grow", zxv_undefined());
-  add_part(body, "span", "mui-header-title", u_get(props, "title"));
-  add_part(body, "span", "mui-header-subtitle", u_get(props, "subheader"));
+  if (zxv_truth(u_get(props, "disableTypography"))) {
+    zx_value title = u_get(props, "title"), subheader = u_get(props, "subheader");
+    zx_value items = u_get(body, "children");
+    if (!u_is_undefined(title) && !u_is_null(title)) {
+      u_push(items, title);
+    }
+    if (!u_is_undefined(subheader) && !u_is_null(subheader)) {
+      u_push(items, subheader);
+    }
+  } else {
+    add_part(body, "span", "mui-header-title", u_get(props, "title"));
+    add_part(body, "span", "mui-header-subtitle", u_get(props, "subheader"));
+  }
   u_push(u_get(node, "children"), body);
   add_part(node, "div", "mui-header-action", u_get(props, "action"));
   return node;
@@ -144,18 +155,59 @@ zx_value mat_badge(zx_value props) {
   return node;
 }
 
-zx_value mat_breadcrumbs(zx_value props) {
+static zx_value expand_crumbs(zx_value expanded, zx_value args) {
+  (void)args;
+  change_value(expanded, zxv_boolean(1));
+  return zxv_undefined();
+}
+
+/* More items than maxItems collapse between the leading and trailing items
+ * behind a button that expands the full path. */
+MATERIAL_CONTROL(mat_breadcrumbs) {
   zx_value node = part(props, "nav", "mui-crumbs"),
            list = u_node("ol", "", zxv_undefined());
-  zx_value children = u_get(node, "children"),
-           separator = m_optional(props, "separator", zxv_string("/"));
-  for (size_t i = 0; i < u_length(children); i++) {
+  zx_value items = zxv_array(), content = u_get(node, "children");
+  for (size_t i = 0; i < u_length(content); i++) {
+    zx_value item = u_at(content, i);
+    if (!u_is_undefined(item) && !u_is_null(item) &&
+        !u_is(zxv_typeof(item), "boolean")) {
+      u_push(items, item);
+    }
+  }
+  zx_value expanded = local_value(hooks, zxv_undefined(), zxv_boolean(0));
+  double max = u_value_number(m_optional(props, "maxItems", zxv_number(8)));
+  double before =
+      u_value_number(m_optional(props, "itemsBeforeCollapse", zxv_number(1)));
+  double after = u_value_number(m_optional(props, "itemsAfterCollapse", zxv_number(1)));
+  size_t count = u_length(items);
+  zx_value shown = items;
+  if (!zxv_truth(u_at(expanded, 0)) && count > max && before + after < count) {
+    zx_value more =
+        u_node("button", "mui-crumb-more",
+               path_icon("M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 "
+                         "0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 "
+                         "0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"));
+    u_attr(more, "type", zxv_string("button"));
+    u_attr(more, "aria-label",
+           m_optional(props, "expandText", zxv_string("Show path")));
+    u_attr(more, "onClick", zxv_bind(expand_crumbs, expanded));
+    shown = zxv_array();
+    for (size_t i = 0; i < (size_t)before; i++) {
+      u_push(shown, u_at(items, i));
+    }
+    u_push(shown, more);
+    for (size_t i = count - (size_t)after; i < count; i++) {
+      u_push(shown, u_at(items, i));
+    }
+  }
+  zx_value separator = m_optional(props, "separator", zxv_string("/"));
+  for (size_t i = 0; i < u_length(shown); i++) {
     if (i) {
       zx_value divider = u_node("li", "mui-crumb-separator", separator);
       u_attr(divider, "aria-hidden", zxv_string("true"));
       u_push(u_get(list, "children"), divider);
     }
-    add_part(list, "li", "", u_at(children, i));
+    add_part(list, "li", "", u_at(shown, i));
   }
   u_set(node, "children", u_children(list));
   return node;
@@ -192,6 +244,8 @@ zx_value mat_list_item_button(zx_value props) {
     if (disabled) {
       u_attr(node, "aria-disabled", zxv_string("true"));
       u_attr(node, "onClick", zxv_undefined());
+    } else {
+      u_attr(node, "onKeyDown", zxv_bind(activate_key, props));
     }
   }
   return node;
@@ -202,11 +256,13 @@ zx_value mat_list_item_text(zx_value props) {
   if (u_is_null(primary) || u_is_undefined(primary)) {
     primary = material_children(props);
   }
-  zx_value title = u_node("span", "mui-body1", primary);
   zx_value secondary = u_get(props, "secondary");
+  int plain = zxv_truth(u_get(props, "disableTypography"));
+  zx_value title = plain ? primary : u_node("span", "mui-body1", primary);
   zx_value children = u_is_null(secondary) || u_is_undefined(secondary)
                           ? zxv_list(title)
-                          : zxv_list(title, u_node("p", "mui-body2", secondary));
+                      : plain ? zxv_list(title, secondary)
+                              : zxv_list(title, u_node("p", "mui-body2", secondary));
   return material_content(props, zxv_string("div"),
                           zxv_string("mui-grow mui-item-text"), children);
 }

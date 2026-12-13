@@ -2,16 +2,27 @@
 
 /* TSX supplies a record of the caller's own properties. Inspect those keys
  * before loading values so a small component need not read every possible
- * event handler and ARIA attribute. Never pass component-only props to DOM. */
+ * event handler. ARIA and data attributes pass through as in Material UI.
+ * Never pass component-only props to DOM. */
+static int prefixed(zx_value key, const char *prefix) {
+  size_t length = strlen(prefix);
+  if (u_length(key) <= length) {
+    return 0;
+  }
+  for (size_t i = 0; i < length; i++) {
+    if (u_code(key, i) != (unsigned char)prefix[i]) {
+      return 0;
+    }
+  }
+  return 1;
+}
+
 static int material_attribute(zx_value key) {
-  return u_is(key, "id") || u_is(key, "key") || u_is(key, "role") ||
-         u_is(key, "style") || u_is(key, "tabIndex") || u_is(key, "onClick") ||
-         u_is(key, "onKeyDown") || u_is(key, "onPointerDown") ||
-         u_is(key, "onPointerMove") || u_is(key, "onPointerUp") ||
-         u_is(key, "onPointerCancel") || u_is(key, "aria-label") ||
-         u_is(key, "aria-labelledby") || u_is(key, "aria-describedby") ||
-         u_is(key, "aria-controls") || u_is(key, "aria-expanded") ||
-         u_is(key, "aria-pressed") || u_is(key, "aria-current");
+  return prefixed(key, "aria-") || prefixed(key, "data-") || u_is(key, "id") ||
+         u_is(key, "key") || u_is(key, "role") || u_is(key, "style") ||
+         u_is(key, "tabIndex") || u_is(key, "onClick") || u_is(key, "onKeyDown") ||
+         u_is(key, "onPointerDown") || u_is(key, "onPointerMove") ||
+         u_is(key, "onPointerUp") || u_is(key, "onPointerCancel");
 }
 
 /* The public component names share a single conversion from TSX props to
@@ -119,8 +130,39 @@ zx_value mui_typography(zx_value props) {
   return material_node(props, tag, token_class(variant));
 }
 
+/* A vertical divider or one with content is a separator element. */
 zx_value mui_divider(zx_value props) {
-  return material_node(props, zxv_string("hr"), zxv_string("mui-divider"));
+  zx_value orientation = m_optional(props, "orientation", zxv_string("horizontal"));
+  int vertical = u_is(orientation, "vertical");
+  int content = u_length(material_children(props)) > 0;
+  zx_value classes =
+      zxv_string(vertical ? "mui-divider mui-divider-vertical" : "mui-divider");
+  if (zxv_truth(u_get(props, "flexItem"))) {
+    classes = m_add(classes, " mui-divider-flex");
+  }
+  zx_value node =
+      material_node(props, zxv_string(vertical || content ? "div" : "hr"), classes);
+  if (!u_is(u_get(node, "tag"), "hr")) {
+    u_attr(node, "role", m_optional(props, "role", zxv_string("separator")));
+    u_attr(node, "aria-orientation", orientation);
+  } else if (vertical) {
+    u_attr(node, "aria-orientation", orientation);
+  }
+  return node;
+}
+
+/* A deletable chip removes itself with Backspace or Delete. */
+static zx_value chip_key(zx_value props, zx_value args) {
+  zx_value event = u_at(args, 0), own = u_get(props, "onKeyDown");
+  if (u_is_function(own) && zxv_truth(zxv_call1(own, event))) {
+    return zxv_boolean(1);
+  }
+  zx_value key = u_get(event, "key");
+  if (u_is(key, "Backspace") || u_is(key, "Delete")) {
+    zxv_call1(u_get(props, "onDelete"), event);
+    return zxv_boolean(1);
+  }
+  return zxv_boolean(0);
 }
 
 zx_value mui_chip(zx_value props) {
@@ -131,8 +173,23 @@ zx_value mui_chip(zx_value props) {
   if (u_is(u_get(props, "size"), "small")) {
     classes = zxv_concat(classes, zxv_string(" mui-small"));
   }
-  return material_content(props, zxv_string("div"), classes,
-                          u_children(u_get(props, "label")));
+  zx_value remove = u_get(props, "onDelete");
+  if (!u_is_function(remove)) {
+    return material_content(props, zxv_string("div"), classes,
+                            u_children(u_get(props, "label")));
+  }
+  zx_value icon =
+      path_icon("M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 "
+                "12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 "
+                "8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z");
+  u_attr(icon, "className", zxv_string("mui-svg-icon mui-chip-delete"));
+  u_attr(icon, "onClick", remove);
+  zx_value node = material_content(
+      props, zxv_string("div"), m_add(classes, " mui-chip-deletable"),
+      zxv_list(u_node("span", "mui-chip-label", u_get(props, "label")), icon));
+  u_attr(node, "tabIndex", m_optional(props, "tabIndex", zxv_number(0)));
+  u_attr(node, "onKeyDown", zxv_bind(chip_key, props));
+  return node;
 }
 
 zx_value mui_alert(zx_value props) {
@@ -144,11 +201,59 @@ zx_value mui_alert(zx_value props) {
   }
   zx_value node = material_node(props, zxv_string("div"), classes);
   u_attr(node, "role", m_optional(props, "role", zxv_string("alert")));
+  zx_value action = u_get(props, "action"), close = u_get(props, "onClose");
+  if (u_is_undefined(action) && u_is_function(close)) {
+    zx_value button =
+        u_node("button", "mui-icon-button mui-alert-close",
+               path_icon("M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 "
+                         "5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"));
+    u_attr(button, "type", zxv_string("button"));
+    u_attr(button, "aria-label", zxv_string("Close"));
+    u_attr(button, "title", zxv_string("Close"));
+    u_attr(button, "onClick", close);
+    action = button;
+  }
+  if (!u_is_undefined(action)) {
+    u_attr(node, "className",
+           m_add(u_get(u_get(node, "props"), "className"), " mui-alert-actions"));
+    zx_value message = u_node("div", "mui-alert-message", u_get(node, "children"));
+    u_set(node, "children",
+          zxv_list(message, u_node("div", "mui-alert-action", action)));
+  }
   return node;
 }
 
-zx_value mui_avatar(zx_value props) {
-  return material_node(props, zxv_string("div"), zxv_string("mui-avatar"));
+static zx_value image_failed(zx_value state, zx_value args) {
+  (void)args;
+  zxv_call1(u_get(state, "set"), u_get(state, "src"));
+  return zxv_undefined();
+}
+
+/* An image that fails to load falls back to the children, the first letter of
+ * its alternative text or a person icon. */
+MATERIAL_CONTROL(mui_avatar) {
+  zx_value src = u_get(props, "src"),
+           failed = local_value(hooks, zxv_undefined(), zxv_null());
+  zx_value node = material_node(props, zxv_string("div"), zxv_string("mui-avatar"));
+  zx_value alt = u_get(props, "alt");
+  if (zxv_truth(src) && !zxv_equal(u_at(failed, 0), src)) {
+    zx_value image = u_node("img", "mui-avatar-img", zxv_undefined());
+    u_attr(image, "src", src);
+    u_attr(image, "alt", alt);
+    zx_value state = zxv_object();
+    u_set(state, "src", src);
+    u_set(state, "set", u_at(failed, 1));
+    u_attr(image, "onError", zxv_bind(image_failed, state));
+    u_set(node, "children", u_children(image));
+  } else if (!u_length(u_get(node, "children"))) {
+    u_set(node, "children",
+          zxv_truth(src) && zxv_truth(alt)
+              ? u_children(zxv_method2(alt, "slice", zxv_number(0), zxv_number(1)))
+              : u_children(path_icon(
+                    "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 "
+                    "4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z")));
+  }
+  return node;
 }
 
 zx_value mui_list(zx_value props) {
@@ -156,5 +261,12 @@ zx_value mui_list(zx_value props) {
 }
 
 zx_value mui_list_item(zx_value props) {
-  return material_node(props, zxv_string("li"), zxv_string("mui-list-item"));
+  zx_value classes = zxv_string("mui-list-item");
+  if (u_is(u_get(props, "alignItems"), "flex-start")) {
+    classes = m_add(classes, " mui-align-start");
+  }
+  if (zxv_truth(u_get(props, "disableGutters"))) {
+    classes = m_add(classes, " mui-no-gutters");
+  }
+  return material_node(props, zxv_string("li"), classes);
 }

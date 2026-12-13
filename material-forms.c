@@ -194,6 +194,11 @@ zx_value mat_form_control_label(zx_value props) {
   configure_inputs(control, props, 0);
   u_set(node, "children", u_children(control));
   add_part(node, "span", "mui-body1", u_get(props, "label"));
+  if (zxv_truth(u_get(props, "required"))) {
+    zx_value star = u_node("span", "mui-asterisk", zxv_string("\u2009*"));
+    u_attr(star, "aria-hidden", zxv_string("true"));
+    u_push(u_get(node, "children"), star);
+  }
   return node;
 }
 
@@ -217,10 +222,18 @@ zx_value mat_input_label(zx_value props) {
   return node;
 }
 
+/* A single space reserves one line without announcing anything. */
 zx_value mat_form_helper_text(zx_value props) {
-  return part(props, "p",
-              zxv_truth(u_get(props, "error")) ? "mui-helper mui-invalid"
-                                               : "mui-helper");
+  zx_value node =
+      part(props, "p",
+           zxv_truth(u_get(props, "error")) ? "mui-helper mui-invalid" : "mui-helper");
+  zx_value children = u_get(node, "children");
+  if (u_length(children) == 1 && u_is(u_eval(u_at(children, 0)), " ")) {
+    zx_value space = u_node("span", "notranslate", zxv_string("\u200b"));
+    u_attr(space, "aria-hidden", zxv_string("true"));
+    u_set(node, "children", u_children(space));
+  }
+  return node;
 }
 
 zx_value mat_input_adornment(zx_value props) {

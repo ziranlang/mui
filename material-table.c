@@ -1,7 +1,21 @@
 #include "material.h"
 
+/* A custom component keeps the table semantics of the element it replaces. */
+static zx_value table_part(zx_value props, const char *tag, const char *classes,
+                           const char *role) {
+  zx_value node = material_node(props, zxv_string(tag), zxv_string(classes));
+  if (!u_is(u_get(node, "tag"), tag) && u_is_undefined(u_get(props, "role"))) {
+    u_attr(node, "role", zxv_string(role));
+  }
+  return node;
+}
+
 zx_value mat_table(zx_value props) {
-  return part(props, "table", "mui-data-table");
+  return table_part(props, "table",
+                    zxv_truth(u_get(props, "stickyHeader"))
+                        ? "mui-data-table mui-sticky-header"
+                        : "mui-data-table",
+                    "table");
 }
 
 zx_value mat_table_container(zx_value props) {
@@ -9,21 +23,29 @@ zx_value mat_table_container(zx_value props) {
 }
 
 zx_value mat_table_body(zx_value props) {
-  return part(props, "tbody", "");
+  return table_part(props, "tbody", "mui-table-body", "rowgroup");
 }
 
 zx_value mat_table_footer(zx_value props) {
-  return part(props, "tfoot", "mui-table-footer");
+  return table_part(props, "tfoot", "mui-table-footer", "rowgroup");
 }
 
 zx_value mat_table_row(zx_value props) {
-  return part(props, "tr", zxv_truth(u_get(props, "hover")) ? "mui-highlight-row" : "");
+  const char *classes = zxv_truth(u_get(props, "hover"))
+                            ? "mui-table-tr mui-highlight-row"
+                            : "mui-table-tr";
+  zx_value node = table_part(props, "tr", classes, "row");
+  if (zxv_truth(u_get(props, "selected"))) {
+    u_attr(node, "className",
+           m_add(u_get(u_get(node, "props"), "className"), " Mui-selected"));
+  }
+  return node;
 }
 
 /* Components are built inside out. Only cells without an explicit override
  * inherit header semantics from their enclosing section. */
 zx_value mat_table_head(zx_value props) {
-  zx_value node = part(props, "thead", "mui-table-head"),
+  zx_value node = table_part(props, "thead", "mui-table-head", "rowgroup"),
            rows = u_get(node, "children");
   for (size_t r = 0; r < u_length(rows); r++) {
     zx_value row = u_at(rows, r);
@@ -46,7 +68,7 @@ zx_value mat_table_head(zx_value props) {
 }
 
 zx_value mat_table_cell(zx_value props) {
-  zx_value node = part(props, "td", "mui-table-cell");
+  zx_value node = table_part(props, "td", "mui-table-cell", "cell");
   u_set(node, "sectionCell", zxv_boolean(u_is_undefined(u_get(props, "component"))));
   const char *keys[] = {"scope", "colSpan", "rowSpan", "headers"};
   u_copy_attrs(node, props, keys, u_count(keys));
@@ -83,26 +105,36 @@ static zx_value change_page(zx_value state, zx_value args) {
   return zxv_call2(u_at(state, 0), u_at(args, 0), u_at(state, 1));
 }
 
+static zx_value page_button(zx_value props, const char *type, const char *label,
+                            const char *text, double page, int disabled) {
+  zx_value button = u_node("button", "mui-icon-button", zxv_string(text));
+  zx_value name = u_get(props, "getItemAriaLabel");
+  u_attr(button, "aria-label",
+         u_is_function(name) ? zxv_call1(name, zxv_string(type)) : zxv_string(label));
+  u_attr(button, "type", zxv_string("button"));
+  u_attr(button, "disabled",
+         zxv_boolean(disabled || zxv_truth(u_get(props, "disabled"))));
+  zx_value state = u_children(u_get(props, "onPageChange"));
+  u_push(state, zxv_number(page));
+  u_attr(button, "onClick", zxv_bind(change_page, state));
+  return button;
+}
+
 static zx_value page_actions(zx_value props) {
   double page = u_num(props, "page"), count = u_num(props, "count"),
          rows = u_num(props, "rowsPerPage");
-  zx_value result = zxv_array(), label = u_get(props, "getItemAriaLabel");
-  for (int next = 0; next <= 1; next++) {
-    int disabled =
-        next ? (rows < 0 || (count >= 0 && (page + 1) * rows >= count)) : page <= 0;
-    zx_value button = u_node("button", "mui-icon-button", zxv_string(next ? "›" : "‹"));
-    zx_value type = zxv_string(next ? "next" : "previous");
-    zx_value text = u_is_function(label)
-                        ? zxv_call1(label, type)
-                        : zxv_string(next ? "Go to next page" : "Go to previous page");
-    u_attr(button, "aria-label", text);
-    u_attr(button, "type", zxv_string("button"));
-    u_attr(button, "disabled",
-           zxv_boolean(disabled || zxv_truth(u_get(props, "disabled"))));
-    zx_value state = u_children(u_get(props, "onPageChange"));
-    u_push(state, zxv_number(page + (next ? 1 : -1)));
-    u_attr(button, "onClick", zxv_bind(change_page, state));
-    u_push(result, button);
+  double last = rows > 0 && count >= 0 ? u_max(0, ceil(count / rows) - 1) : -1;
+  int first = page <= 0, end = rows < 0 || (last >= 0 && page >= last);
+  zx_value result = zxv_array();
+  if (zxv_truth(u_get(props, "showFirstButton"))) {
+    u_push(result, page_button(props, "first", "Go to first page", "«", 0, first));
+  }
+  u_push(result,
+         page_button(props, "previous", "Go to previous page", "‹", page - 1, first));
+  u_push(result, page_button(props, "next", "Go to next page", "›", page + 1, end));
+  if (zxv_truth(u_get(props, "showLastButton"))) {
+    u_push(result,
+           page_button(props, "last", "Go to last page", "»", last, end || last < 0));
   }
   return result;
 }

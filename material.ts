@@ -42,12 +42,21 @@ type Color = "primary" | "secondary" | "success" | "error" | "info" | "warning";
 interface AlertProps extends CommonProps {
   severity?: "success" | "error" | "info" | "warning";
   variant?: "standard" | "outlined" | "filled";
+  action?: unknown;
+  onClose?: (event: any) => void;
+}
+
+interface AvatarProps extends CommonProps {
+  src?: string;
+  alt?: string;
 }
 
 interface ChipProps extends CommonProps {
   size?: "small" | "medium";
   label: string;
   color?: Color;
+  tabIndex?: number;
+  onDelete?: (event: any) => void;
 }
 
 interface TextFieldProps {
@@ -92,7 +101,7 @@ type Heading = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 interface TypographyProps extends CommonProps {
   style?: string;
-  component?: Heading | "p" | "span" | "div";
+  component?: string;
   variant?:
     | Heading
     | "body1"
@@ -105,7 +114,7 @@ interface TypographyProps extends CommonProps {
 }
 
 export const Alert = mui_alert as (props: AlertProps) => Element;
-export const Avatar = mui_avatar as (props: CommonProps) => Element;
+export const Avatar = mui_avatar as (props: AvatarProps) => Element;
 export const Chip = mui_chip as (props: ChipProps) => Element;
 export const List = mui_list as (props: CommonProps) => Element;
 export const ListItem = mui_list_item as (props: CommonProps) => Element;
@@ -383,6 +392,7 @@ interface PopoverProps extends MaterialProps {
   anchorReference?: "anchorPosition";
   anchorPosition?: { top: number; left: number };
   autoFocus?: boolean;
+  onClose?: (event: any, reason: string) => void;
 }
 
 interface MenuItemProps extends MaterialProps {
@@ -621,6 +631,7 @@ interface CardActionsProps extends MaterialProps {
 }
 
 interface CardHeaderProps extends MaterialProps {
+  disableTypography?: boolean;
   avatar?: unknown;
   title?: unknown;
   subheader?: unknown;
@@ -646,6 +657,7 @@ interface SnackbarContentProps extends MaterialProps {
     horizontal: "left" | "right" | "center";
     vertical: "top" | "bottom";
   };
+  onClose?: (event: any, reason: string) => void;
 }
 
 interface AvatarGroupProps extends MaterialProps {
@@ -663,6 +675,10 @@ interface BadgeProps extends MaterialProps {
 
 interface BreadcrumbsProps extends MaterialProps {
   separator?: unknown;
+  maxItems?: number;
+  itemsBeforeCollapse?: number;
+  itemsAfterCollapse?: number;
+  expandText?: string;
 }
 
 interface ListSubheaderProps extends MaterialProps {
@@ -670,6 +686,7 @@ interface ListSubheaderProps extends MaterialProps {
 }
 
 interface ListItemTextProps extends MaterialProps {
+  disableTypography?: boolean;
   primary?: unknown;
   secondary?: unknown;
 }
@@ -706,6 +723,8 @@ interface TablePaginationActionsProps extends MaterialProps {
   count: number;
   getItemAriaLabel?: (type: string) => string;
   onPageChange: (event: any, page: number) => void;
+  showFirstButton?: boolean;
+  showLastButton?: boolean;
 }
 
 export const Autocomplete = mat_autocomplete as (props: AutocompleteProps) => Element;

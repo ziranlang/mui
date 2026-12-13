@@ -80,6 +80,15 @@ zx_value mat_button_group(zx_value props) {
            u_is(u_get(props, "orientation"), "vertical") ? "mui-button-group mui-column"
                                                          : "mui-button-group");
   u_attr(node, "role", m_optional(props, "role", zxv_string("group")));
+  if (zxv_truth(u_get(props, "disabled"))) {
+    zx_value children = u_get(node, "children");
+    for (size_t i = 0; i < u_length(children); i++) {
+      zx_value child = u_at(children, i);
+      if (u_is_object(child) && u_is(u_get(child, "tag"), "button")) {
+        u_attr(child, "disabled", zxv_boolean(1));
+      }
+    }
+  }
   return node;
 }
 
@@ -101,7 +110,9 @@ zx_value mat_icon(zx_value props) {
 }
 
 zx_value mat_svg_icon(zx_value props) {
-  zx_value node = part(props, "svg", "mui-svg-icon");
+  zx_value size = m_optional(props, "fontSize", zxv_string("medium"));
+  zx_value node = material_node(props, zxv_string("svg"),
+                                m_join(zxv_string("mui-svg-icon mui-icon-"), size));
   u_attr(node, "viewBox", m_optional(props, "viewBox", zxv_string("0 0 24 24")));
   u_attr(node, "focusable", zxv_string("false"));
   zx_value title = u_get(props, "titleAccess");
@@ -120,7 +131,13 @@ zx_value mat_image_list(zx_value props) {
   double gap = u_value_number(m_optional(props, "gap", zxv_number(4)));
   zx_value style =
       u_pixels("grid-template-columns:repeat(", columns, ", minmax(0,1fr));gap:");
-  u_attr(node, "style", u_number_suffix(style, gap, "px"));
+  style = u_number_suffix(style, gap, "px");
+  zx_value height = u_get(props, "rowHeight");
+  if (zxv_is_number(height)) {
+    style =
+        u_number_suffix(m_add(style, ";grid-auto-rows:"), zxv_as_number(height), "px");
+  }
+  u_attr(node, "style", style);
   return node;
 }
 

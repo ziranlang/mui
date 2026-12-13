@@ -70,7 +70,7 @@
   --mui-item-padding: 16px 20px;
 }
 :where(.mui),
-:where(.mui) * {
+:where(.mui) :where([class^="mui-"], [class*=" mui-"]) {
   box-sizing: border-box;
 }
 :where(.mui) p,

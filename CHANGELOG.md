@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Match Material UI in more components: table roles, sticky headers and custom
+  row groups, first and last table page buttons, collapsed breadcrumbs, avatar
+  image fallbacks, alert close buttons, deletable chips, disabled button
+  groups, vertical dividers, aligned and gutterless list items, unwrapped list
+  and card header text, icon sizes, required control labels, reserved helper
+  lines and quilted image row heights. Pass ARIA and data attributes through,
+  and activate role buttons with Enter and Space.
+
 - Support `color="inherit"` on Material buttons, as inside an app bar. Keep
   disabled text, outlined and icon buttons transparent like Material UI.
 
