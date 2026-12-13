@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Support `color="inherit"` on Material buttons, as inside an app bar. Keep
+  disabled text, outlined and icon buttons transparent like Material UI.
+
 - Resolve plain text field validation and descriptions once per render. Keep
   live validation callbacks and password visibility controls interactive.
 

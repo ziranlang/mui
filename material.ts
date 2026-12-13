@@ -71,7 +71,7 @@ interface ButtonProps extends CommonProps {
   endIcon?: Element;
   variant?: "text" | "outlined" | "contained";
   type?: "button" | "submit" | "reset";
-  color?: Color;
+  color?: Color | "inherit";
   size?: "small" | "medium" | "large";
   disabled?: boolean;
   fullWidth?: boolean;

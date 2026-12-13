@@ -55,6 +55,14 @@
   --mui-tone-container: var(--mui-success-container);
   --mui-on-tone-container: var(--mui-success-on-container);
 }
+.mui-inherit {
+  --mui-tone: currentColor;
+  --mui-on-tone: var(--mui-surface);
+  --mui-tone-hover: currentColor;
+  --mui-tone-pressed: currentColor;
+  --mui-tone-container: color-mix(in srgb, currentColor 12%, transparent);
+  --mui-on-tone-container: currentColor;
+}
 
 :where(.mui) button {
   min-width: 64px;
@@ -247,4 +255,11 @@
   border-color: var(--mui-disabled);
   box-shadow: none;
   cursor: not-allowed;
+}
+:where(.mui)
+  button:is(.mui-text, .mui-outlined, .mui-icon-button):is(
+    :disabled,
+    [aria-disabled="true"]
+  ) {
+  background: transparent;
 }
