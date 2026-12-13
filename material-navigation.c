@@ -41,21 +41,21 @@ static zx_value select_item(zx_value context, zx_value args) {
   return zxv_call2(change, event, item);
 }
 
-static zx_value group(zx_value props, const char *classes, int mode) {
-  zx_value node = part(props, "div", classes), children = u_get(node, "children");
-  zx_value value = u_get(props, "value");
-  if (mode == NAV_TABS) {
-    u_attr(node, "role", zxv_string("tablist"));
-  }
-  if (mode == NAV_TOGGLES) {
-    u_attr(node, "role", zxv_string("group"));
-  }
+/* JSX expressions are lazy and maps return nested arrays. Bind exactly the
+ * elements we render, once their values and order are known for this frame. */
+static void append_actions(zx_value output, zx_value children, zx_value props,
+                           zx_value value, int mode) {
   for (size_t i = 0; i < u_length(children); i++) {
-    zx_value child = u_at(children, i);
-    if (!u_is_object(child)) {
+    zx_value child = u_eval(u_at(children, i));
+    if (zxv_is_array(child)) {
+      append_actions(output, child, props, value, mode);
       continue;
     }
-    zx_value item = m_optional(child, "itemValue", zxv_number(i));
+    if (!u_is_object(child)) {
+      u_push(output, child);
+      continue;
+    }
+    zx_value item = m_optional(child, "itemValue", zxv_number(u_length(output)));
     int selected = zxv_equal(item, value);
     if (zxv_is_array(value)) {
       for (size_t j = 0; j < u_length(value); j++) {
@@ -74,11 +74,41 @@ static zx_value group(zx_value props, const char *classes, int mode) {
     }
     zx_value context = zxv_object();
     u_set(context, "group", props);
-    u_set(context, "onClick", u_get(u_get(child, "props"), "onClick"));
+    // A static child may be rendered again with the same group. Never wrap
+    // the previously installed group handler as the original click callback.
+    if (u_is_undefined(u_get(child, "itemClick"))) {
+      u_set(child, "itemClick",
+            m_optional(u_get(child, "props"), "onClick", zxv_null()));
+    }
+    u_set(context, "onClick", u_get(child, "itemClick"));
     u_set(context, "value", item);
     u_number(context, "mode", mode);
     u_attr(child, "onClick", zxv_bind(select_item, context));
+    u_push(output, child);
   }
+}
+
+static zx_value render_actions(zx_value context, zx_value args) {
+  (void)args;
+  zx_value props = u_get(context, "group"), output = zxv_array();
+  append_actions(output, u_get(context, "children"), props, u_get(props, "value"),
+                 (int)u_num(context, "mode"));
+  return output;
+}
+
+static zx_value group(zx_value props, const char *classes, int mode) {
+  zx_value node = part(props, "div", classes), children = u_get(node, "children");
+  if (mode == NAV_TABS) {
+    u_attr(node, "role", zxv_string("tablist"));
+  }
+  if (mode == NAV_TOGGLES) {
+    u_attr(node, "role", zxv_string("group"));
+  }
+  zx_value context = zxv_object();
+  u_set(context, "group", props);
+  u_set(context, "children", children);
+  u_number(context, "mode", mode);
+  u_set(node, "children", u_children(zxv_bind(render_actions, context)));
   return node;
 }
 

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Bind mapped and nested actions as they render in Material navigation,
+  tabs and toggle groups. Keep each original click callback across redraws.
+
 - Bind carousel gestures with constant event names so rebuilding the carousel
   no longer allocates a pointer table and decodes the names on every render.
 
