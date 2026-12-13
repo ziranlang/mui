@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Read the tab list and selection once per render. Resolve keyboard focus
+  across enabled tabs in one pass.
+
 - Add a controlled carousel with swipes, keyboard and button navigation,
   a position indicator, reduced motion and transitions between slides.
   Preserve selected tab styling under GTK.
