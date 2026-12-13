@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Share one Material element builder across component families and skip absent
+  field attributes when rendering forms.
+
 - Honor grid spacing, small chips, form label values and full-width text fields
   with boolean error states and separate helper text.
 

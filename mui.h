@@ -33,6 +33,17 @@ static inline void m_copy(zx_value node, zx_value props, const char *key) {
   u_attr(node, key, u_get(props, key));
 }
 
+/* The ZX frontend can intern literal keys directly. A C pointer table would
+ * have to be constructed and decoded on every render. Keep absent props off
+ * the element so the host only visits the attributes the caller supplied. */
+#define M_FORWARD(attrs, props, key)                                                   \
+  do {                                                                                 \
+    zx_value forwarded = u_get(props, key);                                            \
+    if (!zxv_equal(forwarded, zxv_undefined())) {                                      \
+      u_set(attrs, key, forwarded);                                                    \
+    }                                                                                  \
+  } while (0)
+
 static inline void m_named_token(zx_value *style, zx_value name, zx_value value) {
   *style = m_add(m_join(m_add(m_join(m_add(*style, "--mui-"), name), ":"), value), ";");
 }

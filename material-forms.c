@@ -27,21 +27,21 @@ static zx_value change(zx_value input, zx_value args) {
 
 static zx_value field(zx_value props, const char *tag, zx_value type, int text) {
   zx_value node = u_node(tag, "", zxv_undefined());
-  const char *keys[] = {"id",
-                        "name",
-                        "value",
-                        "defaultValue",
-                        "autoComplete",
-                        "placeholder",
-                        "required",
-                        "readOnly",
-                        "disabled",
-                        "aria-label",
-                        "aria-describedby",
-                        "onClick",
-                        "onKeyDown",
-                        "tabIndex"};
-  u_copy_attrs(node, props, keys, u_count(keys));
+  zx_value attrs = u_get(node, "props");
+  M_FORWARD(attrs, props, "id");
+  M_FORWARD(attrs, props, "name");
+  M_FORWARD(attrs, props, "value");
+  M_FORWARD(attrs, props, "defaultValue");
+  M_FORWARD(attrs, props, "autoComplete");
+  M_FORWARD(attrs, props, "placeholder");
+  M_FORWARD(attrs, props, "required");
+  M_FORWARD(attrs, props, "readOnly");
+  M_FORWARD(attrs, props, "disabled");
+  M_FORWARD(attrs, props, "aria-label");
+  M_FORWARD(attrs, props, "aria-describedby");
+  M_FORWARD(attrs, props, "onClick");
+  M_FORWARD(attrs, props, "onKeyDown");
+  M_FORWARD(attrs, props, "tabIndex");
   if (!u_is_undefined(type)) {
     u_attr(node, "type", type);
   }
@@ -95,8 +95,10 @@ zx_value mat_filled_input(zx_value props) {
 
 static zx_value choice(zx_value props, const char *type, const char *classes) {
   zx_value input = field(props, "input", zxv_string(type), 0);
-  const char *keys[] = {"checked", "defaultChecked", "indeterminate"};
-  u_copy_attrs(input, props, keys, u_count(keys));
+  zx_value attrs = u_get(input, "props");
+  M_FORWARD(attrs, props, "checked");
+  M_FORWARD(attrs, props, "defaultChecked");
+  M_FORWARD(attrs, props, "indeterminate");
   return u_node("span", classes, input);
 }
 

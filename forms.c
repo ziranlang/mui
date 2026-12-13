@@ -81,12 +81,23 @@ zx_value mui_text_field(zx_value props) {
   zx_value label = u_node("label", "", u_get(props, "label"));
   u_attr(label, "for", id);
   zx_value input = u_node("input", reveal ? "mui-field-reveal" : "", zxv_undefined());
-  const char *keys[] = {
-      "id",           "name",      "value",       "onInput",           "onKeyDown",
-      "autoComplete", "inputMode", "placeholder", "disabled",          "readOnly",
-      "required",     "maxLength", "role",        "aria-autocomplete", "aria-expanded",
-      "aria-controls"};
-  u_copy_attrs(input, props, keys, u_count(keys));
+  zx_value attrs = u_get(input, "props");
+  M_FORWARD(attrs, props, "id");
+  M_FORWARD(attrs, props, "name");
+  M_FORWARD(attrs, props, "value");
+  M_FORWARD(attrs, props, "onInput");
+  M_FORWARD(attrs, props, "onKeyDown");
+  M_FORWARD(attrs, props, "autoComplete");
+  M_FORWARD(attrs, props, "inputMode");
+  M_FORWARD(attrs, props, "placeholder");
+  M_FORWARD(attrs, props, "disabled");
+  M_FORWARD(attrs, props, "readOnly");
+  M_FORWARD(attrs, props, "required");
+  M_FORWARD(attrs, props, "maxLength");
+  M_FORWARD(attrs, props, "role");
+  M_FORWARD(attrs, props, "aria-autocomplete");
+  M_FORWARD(attrs, props, "aria-expanded");
+  M_FORWARD(attrs, props, "aria-controls");
   if (u_is_function(u_get(props, "onChange"))) {
     u_attr(input, "onInput", zxv_bind(change_text, props));
   }

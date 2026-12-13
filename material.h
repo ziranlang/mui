@@ -5,50 +5,7 @@
 
 zx_value mui_declarations(zx_value style);
 
-/* The public component names share a single conversion from TSX props to
- * semantic ZX nodes. Leave event handlers and lazy children intact. */
-static inline zx_value material_node(zx_value props, zx_value tag, zx_value classes) {
-  tag = m_optional(props, "component", tag);
-  zx_value extra = u_get(props, "className");
-  if (zxv_truth(extra)) {
-    classes = zxv_truth(classes) ? m_join(m_add(classes, " "), extra) : extra;
-  }
-  zx_value content = u_get(props, "children");
-  zx_value node = u_element(tag, zxv_object(),
-                            zxv_is_array(content) ? content : u_children(content));
-  u_attr(node, "className", classes);
-  /* Keep literal attribute names visible to the ZX compiler. Materializing a
-   * C pointer array here used to decode every key on every component render,
-   * and populated the DOM patch with mostly absent attributes. */
-  zx_value attrs = u_get(node, "props");
-#define COPY_ATTR(key)                                                                 \
-  do {                                                                                 \
-    zx_value value = u_get(props, key);                                                \
-    if (!zxv_equal(value, zxv_undefined())) {                                          \
-      u_set(attrs, key, value);                                                        \
-    }                                                                                  \
-  } while (0)
-  COPY_ATTR("id");
-  COPY_ATTR("key");
-  COPY_ATTR("role");
-  COPY_ATTR("aria-label");
-  COPY_ATTR("aria-labelledby");
-  COPY_ATTR("aria-describedby");
-  COPY_ATTR("aria-controls");
-  COPY_ATTR("aria-expanded");
-  COPY_ATTR("aria-pressed");
-  COPY_ATTR("aria-current");
-  COPY_ATTR("onKeyDown");
-  COPY_ATTR("onPointerDown");
-  COPY_ATTR("onPointerMove");
-  COPY_ATTR("onPointerUp");
-  COPY_ATTR("onPointerCancel");
-  COPY_ATTR("onClick");
-  COPY_ATTR("tabIndex");
-  COPY_ATTR("style");
-#undef COPY_ATTR
-  return node;
-}
+zx_value material_node(zx_value props, zx_value tag, zx_value classes);
 
 static inline zx_value token_class(zx_value value) {
   return m_join(zxv_string("mui-"), value);

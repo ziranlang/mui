@@ -1,5 +1,39 @@
 #include "material.h"
 
+/* The public component names share a single conversion from TSX props to
+ * semantic ZX nodes. Leave event handlers and lazy children intact. */
+zx_value material_node(zx_value props, zx_value tag, zx_value classes) {
+  tag = m_optional(props, "component", tag);
+  zx_value extra = u_get(props, "className");
+  if (zxv_truth(extra)) {
+    classes = zxv_truth(classes) ? m_join(m_add(classes, " "), extra) : extra;
+  }
+  zx_value content = u_get(props, "children");
+  zx_value node = u_element(tag, zxv_object(),
+                            zxv_is_array(content) ? content : u_children(content));
+  u_attr(node, "className", classes);
+  zx_value attrs = u_get(node, "props");
+  M_FORWARD(attrs, props, "id");
+  M_FORWARD(attrs, props, "key");
+  M_FORWARD(attrs, props, "role");
+  M_FORWARD(attrs, props, "aria-label");
+  M_FORWARD(attrs, props, "aria-labelledby");
+  M_FORWARD(attrs, props, "aria-describedby");
+  M_FORWARD(attrs, props, "aria-controls");
+  M_FORWARD(attrs, props, "aria-expanded");
+  M_FORWARD(attrs, props, "aria-pressed");
+  M_FORWARD(attrs, props, "aria-current");
+  M_FORWARD(attrs, props, "onKeyDown");
+  M_FORWARD(attrs, props, "onPointerDown");
+  M_FORWARD(attrs, props, "onPointerMove");
+  M_FORWARD(attrs, props, "onPointerUp");
+  M_FORWARD(attrs, props, "onPointerCancel");
+  M_FORWARD(attrs, props, "onClick");
+  M_FORWARD(attrs, props, "tabIndex");
+  M_FORWARD(attrs, props, "style");
+  return node;
+}
+
 zx_value mui_button(zx_value props) {
   zx_value variant = m_optional(props, "variant", zxv_string("text"));
   zx_value classes =
