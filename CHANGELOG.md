@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Honor grid spacing, small chips, form label values and full-width text fields
+  with boolean error states and separate helper text.
+
 - Bind mapped and nested actions as they render in Material navigation,
   tabs and toggle groups. Keep each original click callback across redraws.
 

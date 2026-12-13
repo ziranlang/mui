@@ -84,8 +84,11 @@ zx_value mui_divider(zx_value props) {
 
 zx_value mui_chip(zx_value props) {
   zx_value color = m_optional(props, "color", zxv_string("primary"));
-  zx_value node = material_node(props, zxv_string("div"),
-                                m_join(zxv_string("mui-chip mui-"), color));
+  zx_value classes = m_join(zxv_string("mui-chip mui-"), color);
+  if (u_is(u_get(props, "size"), "small")) {
+    classes = m_add(classes, " mui-small");
+  }
+  zx_value node = material_node(props, zxv_string("div"), classes);
   u_set(node, "children", u_children(u_get(props, "label")));
   return node;
 }

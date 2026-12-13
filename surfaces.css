@@ -173,6 +173,9 @@ li.mui-list-item {
   font-size: var(--mui-font-13);
   line-height: 1.85;
 }
+.mui-chip.mui-small {
+  padding: 0 8px;
+}
 .mui-alert {
   padding: 12px 16px;
   border-radius: var(--mui-radius);

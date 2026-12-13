@@ -47,6 +47,7 @@ interface AlertProps extends CommonProps {
 }
 
 interface ChipProps extends CommonProps {
+  size?: "small" | "medium";
   label: string;
   color?: Color;
 }
@@ -54,7 +55,9 @@ interface ChipProps extends CommonProps {
 interface TextFieldProps {
   id: string;
   label: string;
-  value: string;
+  value?: string;
+  error?: boolean;
+  fullWidth?: boolean;
   name?: string;
   type?: "text" | "password" | "email" | "url" | "tel" | "search";
   placeholder?: string;
@@ -423,6 +426,7 @@ interface FormControlProps extends MaterialProps {
 }
 
 interface FormControlLabelProps extends MaterialProps {
+  value?: string | number;
   label?: unknown;
   control: Element;
   required?: boolean;
@@ -459,6 +463,7 @@ interface AppBarProps extends MaterialProps {
 }
 
 interface GridProps extends MaterialProps {
+  spacing?: number;
   container?: boolean;
   columns?: number;
   size?: number | "grow" | "auto";

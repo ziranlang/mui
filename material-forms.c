@@ -136,6 +136,9 @@ static void configure_inputs(zx_value node, zx_value props, int radio) {
   }
   zx_value tag = u_get(node, "tag");
   if (u_is(tag, "input") || u_is(tag, "select") || u_is(tag, "textarea")) {
+    if (!radio && !u_is_undefined(u_get(props, "control"))) {
+      inherit(props, node, "value");
+    }
     inherit(props, node, "required");
     inherit(props, node, "disabled");
     if (u_is_undefined(u_get(attrs, "aria-invalid")) &&

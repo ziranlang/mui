@@ -35,11 +35,17 @@ zx_value mat_grid(zx_value props) {
   if (container) {
     double columns = u_value_number(m_optional(props, "columns", zxv_number(12)));
     style = u_pixels("--mui-columns:", columns, ";");
+    double gap = u_max(0, u_num(props, "spacing")) * 8;
+    style = u_number_suffix(m_add(style, "--mui-grid-gap:"), gap,
+                            "px;gap:var(--mui-grid-gap);");
   }
   zx_value size = u_get(props, "size");
   if (zxv_is_number(size)) {
-    style = u_number_suffix(m_add(style, "width:calc(100% * "), zxv_as_number(size),
-                            " / var(--mui-columns,12))");
+    /* A span includes its internal gaps. Two half-width items and the gap
+     * between them must still fit on one row. */
+    style = u_number_suffix(
+        m_add(style, "width:calc((100% + var(--mui-grid-gap,0px)) * "),
+        zxv_as_number(size), " / var(--mui-columns,12) - var(--mui-grid-gap,0px))");
   } else if (u_is(size, "grow")) {
     style = m_add(style, "flex:1 1 0");
   }

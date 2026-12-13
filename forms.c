@@ -18,22 +18,28 @@ static zx_value field_binding(zx_value capture, zx_value arguments) {
   int op = u_int(capture, 1);
   zx_value props = u_get(context, "props");
   zx_value error = u_read(props, "error");
-  int invalid = zxv_is_string(error) && u_length(error) > 0;
+  /* The binding API carries a message. Material uses a boolean error flag
+   * and keeps the supplied helper text in both states. */
+  int has_message = zxv_is_string(error) && u_length(error) > 0;
+  int invalid = has_message || zxv_equal(error, zxv_boolean(1));
   int revealed = zxv_truth(u_get(context, "revealed"));
   switch (op) {
-  case FIELD_CLASS:
-    return zxv_string(invalid ? "mui-field mui-field-error" : "mui-field");
+  case FIELD_CLASS: {
+    zx_value classes = zxv_string(invalid ? "mui-field mui-field-error" : "mui-field");
+    return zxv_truth(u_get(props, "fullWidth")) ? m_add(classes, " mui-full-width")
+                                                : classes;
+  }
   case FIELD_TYPE:
     return revealed ? zxv_string("text")
                     : m_optional(props, "type", zxv_string("text"));
   case FIELD_MESSAGE:
-    return invalid ? error : m_default(u_read(props, "helperText"), zxv_string(""));
+    return has_message ? error : m_default(u_read(props, "helperText"), zxv_string(""));
   case FIELD_INVALID:
     return zxv_string(invalid ? "true" : "false");
   case FIELD_MESSAGE_VISIBLE:
   case FIELD_DESCRIPTION: {
     zx_value helper = u_read(props, "helperText");
-    int visible = invalid || (zxv_is_string(helper) && u_length(helper));
+    int visible = has_message || (zxv_is_string(helper) && u_length(helper));
     if (op == FIELD_DESCRIPTION) {
       return visible ? u_suffix(u_get(props, "id"), "-message") : zxv_undefined();
     }
