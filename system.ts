@@ -13,7 +13,7 @@ export const fromSystemTheme = mui_from_system_theme as (
   options?: ThemeOptions
 ) => Theme | undefined;
 
-interface SystemThemeController {
+export interface SystemThemeController {
   result: { value: SystemThemeResult };
   theme: { value: Theme | undefined };
   frame: (time: number) => boolean;
