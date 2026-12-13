@@ -46,6 +46,7 @@ MATERIAL_CONTROL(mat_accordion) {
   u_attr(summary, "aria-expanded", flag_text(expanded));
   if (zxv_truth(u_get(props, "disabled"))) {
     u_attr(summary, "disabled", zxv_boolean(1));
+    u_attr(summary, "tabIndex", zxv_number(-1));
   } else {
     bind_change(summary, state, zxv_boolean(!expanded), props);
   }
@@ -64,21 +65,26 @@ MATERIAL_CONTROL(mat_accordion) {
   return node;
 }
 
+/* Direction -2 and 2 are the first and last page buttons, -1 and 1 the
+ * previous and next ones, and 0 a numbered page. */
 static void page_button(zx_value list, zx_value state, zx_value props, int page,
                         int direction, int count) {
+  static const char *const labels[] = {"Go to first page", "Go to previous page", "",
+                                       "Go to next page", "Go to last page"};
+  static const char *const texts[] = {"«", "‹", "", "›", "»"};
   int active = page == u_at_number(state, 0);
-  zx_value label =
-      direction ? zxv_string(direction < 0 ? "Go to previous page" : "Go to next page")
-                : u_pixels(active ? "page " : "Go to page ", page, "");
+  zx_value label = direction ? zxv_string(labels[direction + 2])
+                             : u_pixels(active ? "page " : "Go to page ", page, "");
   zx_value button =
       u_node("button", "mui-page-number",
-             direction ? zxv_string(direction < 0 ? "‹" : "›") : zxv_number(page));
+             direction ? zxv_string(texts[direction + 2]) : zxv_number(page));
   u_attr(button, "type", zxv_string("button"));
   u_attr(button, "aria-label", label);
   if (!direction && active) {
     u_attr(button, "aria-current", zxv_string("page"));
   }
-  if (page < 1 || page > count || zxv_truth(u_get(props, "disabled"))) {
+  if (page < 1 || page > count || (direction && active) ||
+      zxv_truth(u_get(props, "disabled"))) {
     u_attr(button, "disabled", zxv_boolean(1));
   } else {
     bind_change(button, state, zxv_number(page), props);
@@ -95,6 +101,9 @@ MATERIAL_CONTROL(mat_pagination) {
   u_attr(node, "aria-label",
          m_optional(props, "aria-label", zxv_string("pagination navigation")));
   zx_value list = u_node("ul", "mui-page-list", zxv_undefined());
+  if (zxv_truth(u_get(props, "showFirstButton"))) {
+    page_button(list, state, props, 1, -2, count);
+  }
   page_button(list, state, props, page - 1, -1, count);
   /* Keep one boundary and one sibling on each side for long lists. */
   int start = u_max(2, u_min(page - 1, count - 4));
@@ -108,14 +117,19 @@ MATERIAL_CONTROL(mat_pagination) {
     }
   }
   page_button(list, state, props, page + 1, 1, count);
+  if (zxv_truth(u_get(props, "showLastButton"))) {
+    page_button(list, state, props, count, 2, count);
+  }
   u_set(node, "children", u_children(list));
   return node;
 }
 
 zx_value mat_tab_scroll_button(zx_value props) {
-  zx_value button = action(props, zxv_string("mui-scroll-control"));
   int previous = u_is(u_get(props, "direction"), "left");
   int vertical = u_is(u_get(props, "orientation"), "vertical");
+  zx_value button =
+      action(props, zxv_string(vertical ? "mui-scroll-control mui-scroll-vertical"
+                                        : "mui-scroll-control"));
   zx_value path = u_node("path", "", zxv_undefined());
   u_attr(path, "d", zxv_string(previous ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"));
   u_attr(path, "stroke", zxv_string("currentColor"));
@@ -176,16 +190,31 @@ MATERIAL_CONTROL(mat_rating) {
       u_push(items, icon);
       continue;
     }
+    /* Choosing the current value again clears the rating. */
     zx_value input = u_node("input", "mui-rating-choice", zxv_undefined());
     u_attr(input, "type", zxv_string("radio"));
     u_attr(input, "name", name);
     u_attr(input, "value", zxv_number(i));
     u_attr(input, "checked", zxv_boolean(value == i));
     u_attr(input, "disabled", u_get(props, "disabled"));
-    u_attr(input, "aria-label", star_label(i));
-    bind_change(input, state, zxv_number(i), props);
+    bind_change(input, state, value == i ? zxv_null() : zxv_number(i), props);
     zx_value label = u_node("label", "mui-star", input);
+    u_push(u_get(label, "children"),
+           u_node("span", "mui-visually-hidden", star_label(i)));
     u_push(u_get(label, "children"), icon);
+    u_push(items, label);
+  }
+  if (!read_only && !zxv_truth(u_get(props, "disabled"))) {
+    zx_value empty = u_node("input", "mui-rating-choice", zxv_undefined());
+    u_attr(empty, "type", zxv_string("radio"));
+    u_attr(empty, "name", name);
+    u_attr(empty, "value", zxv_string(""));
+    u_attr(empty, "checked", zxv_boolean(value == 0));
+    bind_change(empty, state, zxv_null(), props);
+    zx_value label = u_node("label", "mui-rating-empty", empty);
+    u_push(u_get(label, "children"),
+           u_node("span", "mui-visually-hidden",
+                  m_optional(props, "emptyLabelText", zxv_string("Empty"))));
     u_push(items, label);
   }
   u_set(node, "children", items);

@@ -68,6 +68,9 @@ static inline zx_value action(zx_value props, zx_value classes) {
   if (u_is(u_get(node, "tag"), "button")) {
     u_attr(node, "type", m_optional(props, "type", zxv_string("button")));
     u_attr(node, "disabled", zxv_boolean(disabled));
+    if (disabled) {
+      u_attr(node, "tabIndex", zxv_number(-1));
+    }
   } else if (disabled) {
     u_attr(node, "aria-disabled", zxv_string("true"));
     u_attr(node, "tabIndex", zxv_number(-1));

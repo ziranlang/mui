@@ -7,9 +7,16 @@ static zx_value cancel(zx_value props, zx_value args) {
   return zxv_call2(u_get(props, "onClose"), u_at(args, 0), zxv_string("escapeKeyDown"));
 }
 
+/* A closed modal that keeps its children mounted stays hidden in place. */
 static zx_value modal(zx_value props, const char *classes, const char *role) {
-  if (!zxv_truth(u_get(props, "open")) && !zxv_truth(u_get(props, "keepMounted"))) {
-    return zxv_null();
+  if (!zxv_truth(u_get(props, "open"))) {
+    if (!zxv_truth(u_get(props, "keepMounted"))) {
+      return zxv_null();
+    }
+    zx_value hidden = part(props, "div", classes);
+    u_attr(hidden, "aria-hidden", zxv_string("true"));
+    u_attr(hidden, "style", zxv_string("visibility:hidden"));
+    return hidden;
   }
   zx_value node = part(props, "dialog", classes);
   u_attr(node, "open", u_get(props, "open"));
@@ -101,7 +108,10 @@ zx_value mat_click_away_listener(zx_value props) {
     mui_error("ClickAwayListener requires one element child");
     return zxv_undefined();
   }
-  u_attr(child, "onClickOutside", u_get(props, "onClickAway"));
+  /* mouseEvent={false} turns off pointer clicks, the only ones a ZX host reports. */
+  if (!zxv_equal(u_get(props, "mouseEvent"), zxv_boolean(0))) {
+    u_attr(child, "onClickOutside", u_get(props, "onClickAway"));
+  }
   return child;
 }
 
@@ -157,16 +167,26 @@ static zx_value swipe_end(zx_value model, zx_value args) {
   return zxv_boolean(1);
 }
 
+/* A temporary swipeable drawer keeps its closed panel mounted, as in Material
+ * UI, next to the edge area that opens it. */
 MATERIAL_CONTROL(mat_swipeable_drawer) {
   zx_value drag = zxv_call1(u_get(hooks, "state"), zxv_object());
   zx_value anchor = m_optional(props, "anchor", zxv_string("left"));
-  zx_value root = mat_drawer(props), surface;
-  if (u_is_null(root)) {
+  zx_value options = zxv_object(), keys = zxv_keys(props);
+  for (size_t i = 0; i < u_length(keys); i++) {
+    zxv_set(options, u_at(keys, i), zxv_get(props, u_at(keys, i)));
+  }
+  if (u_is_undefined(u_get(props, "keepMounted"))) {
+    u_set(options, "keepMounted", zxv_boolean(1));
+  }
+  zx_value root = mat_drawer(options), surface;
+  if (!zxv_truth(u_get(props, "open"))) {
     if (zxv_truth(u_get(props, "disableSwipeToOpen"))) {
       return root;
     }
-    surface = root = u_node("div", "mui-swipe-edge", zxv_undefined());
+    surface = u_node("div", "mui-swipe-edge", zxv_undefined());
     u_attr(surface, "aria-hidden", zxv_string("true"));
+    root = u_is_null(root) ? surface : zxv_list(root, surface);
   } else {
     surface = u_at(u_get(root, "children"), 0);
   }

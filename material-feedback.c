@@ -97,9 +97,18 @@ zx_value mat_slide(zx_value props) {
                                                       : "mui-slide-down");
 }
 
-zx_value mat_tooltip(zx_value props) {
+/* The title names its child, or describes it with describeChild. */
+MATERIAL_CONTROL(mat_tooltip) {
   zx_value child = u_at(u_get(props, "children"), 0), title = u_get(props, "title");
-  if (zxv_is_string(title)) {
+  zx_value id = m_optional(props, "id", zxv_call0(u_get(hooks, "id")));
+  int shown = zxv_truth(u_get(props, "open"));
+  if (zxv_truth(u_get(props, "describeChild"))) {
+    if (shown) {
+      u_attr(child, "aria-describedby", id);
+    } else if (zxv_is_string(title)) {
+      u_attr(child, "title", title);
+    }
+  } else if (zxv_is_string(title)) {
     u_attr(child, "aria-label", title);
   }
   zx_value node = u_node("span", "mui-tip-anchor", child);
@@ -110,15 +119,35 @@ zx_value mat_tooltip(zx_value props) {
   zx_value tip =
       u_node("span", zxv_truth(open) ? "mui-tip mui-tip-visible" : "mui-tip", title);
   u_attr(tip, "role", zxv_string("tooltip"));
+  u_attr(tip, "id", id);
   u_push(u_get(node, "children"), tip);
   return node;
 }
 
-zx_value mat_popover(zx_value props) {
+/* Escape closes a popover. A menu also closes when Tab moves focus away. */
+static zx_value popover_key(zx_value binding, zx_value args) {
+  zx_value event = u_at(args, 0), key = u_get(event, "key");
+  zx_value close = u_get(u_get(binding, "props"), "onClose");
+  const char *reason = u_is(key, "Escape") ? "escapeKeyDown"
+                       : u_is(key, "Tab") && zxv_truth(u_get(binding, "menu"))
+                           ? "tabKeyDown"
+                           : NULL;
+  if (!reason || !u_is_function(close)) {
+    return zxv_boolean(0);
+  }
+  zxv_call2(close, event, zxv_string(reason));
+  return zxv_boolean(1);
+}
+
+static zx_value popover(zx_value props, int menu) {
   if (!zxv_truth(u_get(props, "open"))) {
     return zxv_null();
   }
   zx_value node = part(props, "div", "mui-positioned-paper");
+  zx_value binding = zxv_object();
+  u_set(binding, "props", props);
+  u_set(binding, "menu", zxv_boolean(menu));
+  u_attr(node, "onKeyDown", zxv_bind(popover_key, binding));
   zx_value position = u_get(props, "anchorPosition");
   if (u_is(u_get(props, "anchorReference"), "anchorPosition") &&
       u_is_object(position)) {
@@ -126,6 +155,10 @@ zx_value mat_popover(zx_value props) {
     u_attr(node, "style", u_number_suffix(style, u_num(position, "left"), "px"));
   }
   return node;
+}
+
+zx_value mat_popover(zx_value props) {
+  return popover(props, 0);
 }
 
 zx_value mat_menu_item(zx_value props) {
@@ -138,6 +171,48 @@ zx_value mat_menu_item(zx_value props) {
     u_attr(node, "onClick", zxv_undefined());
   }
   return node;
+}
+
+static zx_value item_text(zx_value node) {
+  node = u_eval(node);
+  if (zxv_is_string(node) || zxv_is_number(node)) {
+    return zxv_to_string(node);
+  }
+  zx_value text = zxv_string("");
+  zx_value children = zxv_is_array(node)  ? node
+                      : u_is_object(node) ? u_get(node, "children")
+                                          : zxv_array();
+  for (size_t i = 0; i < u_length(children); i++) {
+    text = zxv_concat(text, item_text(u_at(children, i)));
+  }
+  return text;
+}
+
+static int menu_entry(zx_value item) {
+  if (!u_is_object(item)) {
+    return 0;
+  }
+  zx_value attrs = u_get(item, "props");
+  return u_is(u_get(attrs, "role"), "menuitem") &&
+         !u_is(u_get(attrs, "aria-disabled"), "true");
+}
+
+/* A printable key moves to the next item whose text starts with it. */
+static int menu_typeahead(zx_value items, int current, zx_value key) {
+  int count = (int)u_length(items);
+  zx_value letter = zxv_method0(key, "toLowerCase");
+  for (int i = 1; i <= count; ++i) {
+    zx_value item = u_at(items, (current + i) % count);
+    if (!menu_entry(item)) {
+      continue;
+    }
+    zx_value text = zxv_method0(zxv_method0(item_text(item), "trim"), "toLowerCase");
+    if (zxv_truth(zxv_method1(text, "startsWith", letter))) {
+      zxv_focus(u_get(u_get(item, "props"), "id"));
+      return 1;
+    }
+  }
+  return 0;
 }
 
 static zx_value menu_key(zx_value context, zx_value args) {
@@ -153,9 +228,12 @@ static zx_value menu_key(zx_value context, zx_value args) {
     }
     return zxv_boolean(1);
   }
-  if (!(up || down || home || end) || zxv_truth(u_get(event, "altKey")) ||
-      zxv_truth(u_get(event, "ctrlKey"))) {
+  if (zxv_truth(u_get(event, "altKey")) || zxv_truth(u_get(event, "ctrlKey"))) {
     return zxv_boolean(0);
+  }
+  if (!(up || down || home || end)) {
+    return zxv_boolean(u_length(key) == 1 && !u_is(key, " ") &&
+                       menu_typeahead(items, current, key));
   }
   if (home || end) {
     current = home ? -1 : count;
@@ -215,7 +293,7 @@ MATERIAL_CONTROL(mat_menu_list) {
 
 MATERIAL_CONTROL(mat_menu) {
   zx_value id = zxv_call0(u_get(hooks, "id"));
-  zx_value node = mat_popover(props);
+  zx_value node = popover(props, 1);
   if (u_is_null(node)) {
     return node;
   }
@@ -230,7 +308,13 @@ MATERIAL_CONTROL(mat_menu) {
  * settles sibling measurements after patching and invalidates them on scroll. */
 zx_value mat_popper(zx_value props) {
   if (!zxv_truth(u_get(props, "open"))) {
-    return zxv_null();
+    if (!zxv_truth(u_get(props, "keepMounted"))) {
+      return zxv_null();
+    }
+    zx_value hidden = part(props, "div", "mui-popper");
+    u_attr(hidden, "role", m_optional(props, "role", zxv_string("tooltip")));
+    u_attr(hidden, "style", zxv_string("display:none"));
+    return hidden;
   }
   zx_value anchor = u_eval(u_get(props, "anchorEl"));
   if (u_is_null(anchor) || u_is_undefined(anchor)) {

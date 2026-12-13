@@ -8,7 +8,8 @@ static void icon_visibility(zx_value node, int open) {
 
 zx_value mat_speed_dial_icon(zx_value props) {
   zx_value node = part(props, "span", "mui-dial-icon");
-  zx_value normal = m_optional(props, "icon", zxv_string("+"));
+  zx_value normal =
+      m_optional(props, "icon", path_icon("M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"));
   zx_value alternate = u_get(props, "openIcon");
   zx_value children = u_children(u_node("span", "mui-dial-closed-icon", normal));
   if (!u_is_undefined(alternate)) {

@@ -97,6 +97,14 @@ zx_value mat_snackbar_content(zx_value props) {
   return node;
 }
 
+static zx_value snackbar_key(zx_value props, zx_value args) {
+  zx_value event = u_at(args, 0);
+  if (u_is(u_get(event, "key"), "Escape")) {
+    zxv_call2(u_get(props, "onClose"), event, zxv_string("escapeKeyDown"));
+  }
+  return zxv_boolean(0);
+}
+
 zx_value mat_snackbar(zx_value props) {
   if (!zxv_truth(u_get(props, "open"))) {
     return zxv_null();
@@ -112,6 +120,9 @@ zx_value mat_snackbar(zx_value props) {
     u_set(content, "action", u_get(props, "action"));
     u_set(content, "message", u_get(props, "message"));
     u_push(u_get(node, "children"), mat_snackbar_content(content));
+  }
+  if (u_is_function(u_get(props, "onClose"))) {
+    u_attr(node, "onDocumentKeyDown", zxv_bind(snackbar_key, props));
   }
   return node;
 }

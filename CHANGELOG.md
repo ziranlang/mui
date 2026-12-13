@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Follow Material UI keyboard behavior in tabs (arrow, Home and End focus with
+  manual activation), menus (typeahead and Tab dismissal), autocomplete
+  (highlight, Escape and Enter) and toggle buttons. Report close reasons from
+  popovers, menus and snackbars, keep closed modals, drawers and poppers
+  mounted on request, clear ratings, describe children with tooltips, add
+  first and last pagination buttons and ellipsis items, mark step buttons as
+  tabs with error and custom icons, and give disabled buttons a tab index of
+  -1.
+
 - Match Material UI in more components: table roles, sticky headers and custom
   row groups, first and last table page buttons, collapsed breadcrumbs, avatar
   image fallbacks, alert close buttons, deletable chips, disabled button

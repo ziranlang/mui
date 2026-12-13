@@ -46,6 +46,16 @@ interface AlertProps extends CommonProps {
   onClose?: (event: any) => void;
 }
 
+interface ListItemProps extends CommonProps {
+  alignItems?: "center" | "flex-start";
+  disableGutters?: boolean;
+}
+
+interface DividerProps extends CommonProps {
+  orientation?: "horizontal" | "vertical";
+  flexItem?: boolean;
+}
+
 interface AvatarProps extends CommonProps {
   src?: string;
   alt?: string;
@@ -117,11 +127,11 @@ export const Alert = mui_alert as (props: AlertProps) => Element;
 export const Avatar = mui_avatar as (props: AvatarProps) => Element;
 export const Chip = mui_chip as (props: ChipProps) => Element;
 export const List = mui_list as (props: CommonProps) => Element;
-export const ListItem = mui_list_item as (props: CommonProps) => Element;
+export const ListItem = mui_list_item as (props: ListItemProps) => Element;
 export const Box = mui_box as (props: CommonProps) => Element;
 export const Button = mui_button as (props: ButtonProps) => Element;
 export const Card = mui_card as (props: SurfaceProps) => Element;
-export const Divider = mui_divider as (props: CommonProps) => Element;
+export const Divider = mui_divider as (props: DividerProps) => Element;
 export const Paper = mui_paper as (props: SurfaceProps) => Element;
 export const Stack = mui_stack as (props: StackProps) => Element;
 export const TextField = mui_text_field as (props: TextFieldProps) => Element;
@@ -324,6 +334,8 @@ interface PaginationProps extends MaterialProps {
   defaultPage?: number;
   count?: number;
   onChange?: (event: any, page: number) => void;
+  showFirstButton?: boolean;
+  showLastButton?: boolean;
 }
 
 interface TabScrollButtonProps extends MaterialProps {
@@ -337,7 +349,8 @@ interface RatingProps extends MaterialProps {
   max?: number;
   readOnly?: boolean;
   name?: string;
-  onChange?: (event: any, rating: number) => void;
+  emptyLabelText?: string;
+  onChange?: (event: any, rating: number | null) => void;
 }
 
 interface SelectProps extends MaterialProps {
@@ -385,6 +398,7 @@ interface FadeProps extends MaterialProps {
 interface TooltipProps extends MaterialProps {
   title: unknown;
   open?: boolean;
+  describeChild?: boolean;
 }
 
 interface PopoverProps extends MaterialProps {
@@ -505,6 +519,8 @@ interface SvgIconProps extends MaterialProps {
 interface ImageListProps extends MaterialProps {
   cols?: number;
   gap?: number;
+  rowHeight?: number | "auto";
+  variant?: "standard" | "quilted" | "masonry" | "woven";
 }
 
 interface ImageListItemProps extends MaterialProps {
@@ -526,6 +542,7 @@ interface TabProps extends MaterialProps {
   value?: unknown;
   selected?: boolean;
   showLabel?: boolean;
+  onChange?: (event: any, value: any) => void;
 }
 
 interface TabsProps extends MaterialProps {
@@ -535,8 +552,10 @@ interface TabsProps extends MaterialProps {
 }
 
 interface PaginationItemProps extends MaterialProps {
-  page: number;
+  page?: number;
   selected?: boolean;
+  type?:
+    "page" | "first" | "last" | "next" | "previous" | "start-ellipsis" | "end-ellipsis";
 }
 
 interface DialogProps extends MaterialProps {
@@ -567,6 +586,7 @@ interface NoSsrProps extends MaterialProps {
 
 interface ClickAwayListenerProps extends MaterialProps {
   onClickAway: (event: any) => void;
+  mouseEvent?: false | "onClick" | "onMouseDown" | "onMouseUp";
 }
 
 interface PortalProps extends MaterialProps {
@@ -586,10 +606,13 @@ interface StepIconProps extends MaterialProps {
   icon: unknown;
   active?: boolean;
   completed?: boolean;
+  error?: boolean;
 }
 
 interface StepLabelProps extends MaterialProps {
   optional?: unknown;
+  icon?: unknown;
+  error?: boolean;
 }
 
 interface StepProps extends MaterialProps {

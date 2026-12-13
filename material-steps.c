@@ -1,6 +1,16 @@
 #include "material.h"
 
-static zx_value step_icon(zx_value number, int completed, int active) {
+/* An error replaces the step number with a warning icon. An element icon is
+ * shown as given. */
+static zx_value step_icon(zx_value number, int completed, int active, int error) {
+  if (error) {
+    zx_value warning = path_icon("M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z");
+    u_attr(warning, "className", zxv_string("mui-svg-icon mui-step-error"));
+    return warning;
+  }
+  if (!zxv_is_number(number) && !zxv_is_string(number)) {
+    return number;
+  }
   zx_value icon = u_node("svg",
                          completed || active ? "mui-svg-icon mui-current-step"
                                              : "mui-svg-icon mui-future-step",
@@ -27,9 +37,12 @@ static zx_value step_icon(zx_value number, int completed, int active) {
 }
 
 zx_value mat_step_icon(zx_value props) {
-  zx_value icon = step_icon(u_get(props, "icon"), zxv_truth(u_get(props, "completed")),
-                            zxv_truth(u_get(props, "active")));
-  m_copy(icon, props, "id");
+  zx_value icon =
+      step_icon(u_get(props, "icon"), zxv_truth(u_get(props, "completed")),
+                zxv_truth(u_get(props, "active")), zxv_truth(u_get(props, "error")));
+  if (u_is_object(icon)) {
+    m_copy(icon, props, "id");
+  }
   return icon;
 }
 
@@ -37,6 +50,15 @@ zx_value mat_step_label(zx_value props) {
   zx_value label = part(props, "span", "mui-step-label");
   add_part(label, "small", "mui-step-note", u_get(props, "optional"));
   u_set(label, "stepLabel", zxv_boolean(1));
+  zx_value icon = u_get(props, "icon");
+  if (!u_is_undefined(icon) && !u_is_null(icon)) {
+    zx_value children =
+        u_children(u_node("span", "mui-step-icon-slot",
+                          step_icon(icon, 0, 0, zxv_truth(u_get(props, "error")))));
+    u_push(children, u_get(label, "children"));
+    u_set(label, "children", children);
+    u_set(label, "stepIcon", zxv_boolean(1));
+  }
   return label;
 }
 
@@ -67,7 +89,7 @@ zx_value mat_step(zx_value props) {
   return step;
 }
 
-static void step_state(zx_value step, int index, int current, int linear) {
+static void step_state(zx_value step, int index, int count, int current, int linear) {
   int active = zxv_truth(m_optional(step, "active", zxv_boolean(index == current)));
   int complete =
       zxv_truth(m_optional(step, "completed", zxv_boolean(linear && index < current)));
@@ -80,15 +102,19 @@ static void step_state(zx_value step, int index, int current, int linear) {
       continue;
     }
     if (zxv_truth(u_get(item, "stepLabel"))) {
-      zx_value children =
-          u_children(step_icon(zxv_number(index + 1), complete, active));
-      u_push(children, u_get(item, "children"));
-      u_set(item, "children", children);
+      if (!zxv_truth(u_get(item, "stepIcon"))) {
+        zx_value children =
+            u_children(step_icon(zxv_number(index + 1), complete, active, 0));
+        u_push(children, u_get(item, "children"));
+        u_set(item, "children", children);
+      }
       if (u_is(u_get(item, "tag"), "button")) {
         u_attr(item, "disabled", zxv_boolean(disabled));
-        if (active) {
-          u_attr(item, "aria-current", zxv_string("step"));
-        }
+        u_attr(item, "role", zxv_string("tab"));
+        u_attr(item, "aria-selected", flag_text(active));
+        u_attr(item, "aria-posinset", zxv_number(index + 1));
+        u_attr(item, "aria-setsize", zxv_number(count));
+        u_set(step, "stepButton", zxv_boolean(1));
       }
     } else if (zxv_truth(u_get(item, "stepContent")) && !active &&
                !zxv_truth(u_get(step, "expanded"))) {
@@ -104,6 +130,10 @@ zx_value mat_stepper(zx_value props) {
   zx_value connector = u_get(props, "connector");
   int active = (int)u_num(props, "activeStep"),
       linear = !zxv_truth(u_get(props, "nonLinear"));
+  int count = 0, tabs = 0;
+  for (size_t i = 0; i < u_length(children); i++) {
+    count += u_is_object(u_at(children, i));
+  }
   for (size_t i = 0; i < u_length(children); i++) {
     zx_value step = u_at(children, i);
     if (!u_is_object(step)) {
@@ -113,8 +143,13 @@ zx_value mat_stepper(zx_value props) {
       u_push(output,
              u_is_undefined(connector) ? mat_step_connector(zxv_object()) : connector);
     }
-    step_state(step, (int)i, active, linear);
+    step_state(step, (int)i, count, active, linear);
+    tabs |= zxv_truth(u_get(step, "stepButton"));
     u_push(output, step);
+  }
+  if (tabs) {
+    u_attr(node, "role", zxv_string("tablist"));
+    u_attr(node, "aria-orientation", zxv_string(vertical ? "vertical" : "horizontal"));
   }
   u_set(node, "children", output);
   return node;

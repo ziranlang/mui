@@ -98,6 +98,7 @@ zx_value mui_text_field(zx_value props) {
   M_FORWARD(attrs, props, "aria-autocomplete");
   M_FORWARD(attrs, props, "aria-expanded");
   M_FORWARD(attrs, props, "aria-controls");
+  M_FORWARD(attrs, props, "aria-activedescendant");
   if (u_is_function(u_get(props, "onChange"))) {
     u_attr(input, "onInput", zxv_bind(change_text, props));
   }
