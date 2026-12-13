@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Let carousels suggest packaged images to prepare for direct jumps to
+  slides outside the current strip with the optional `preloadImages` prop.
+
 - Read the tab list and selection once per render. Resolve keyboard focus
   across enabled tabs in one pass.
 

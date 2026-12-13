@@ -143,6 +143,9 @@ zx_value mui_carousel(zx_value props) {
     u_attr(stage, events[i], u_bind(carousel_event, props, DOWN + i, 0));
   }
   u_attr(stage, "swipeThreshold", u_bind(carousel_event, props, SWIPE, 0));
+  if (!u_is_undefined(u_get(props, "preloadImages"))) {
+    m_copy(stage, props, "preloadImages");
+  }
   u_attr(stage, "id", m_add(u_get(props, "id"), "-stage"));
   zx_value label =
       u_node("span", "mui-carousel-count", u_bind(carousel_event, props, POSITION, 0));

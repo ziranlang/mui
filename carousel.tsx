@@ -1,4 +1,4 @@
-import type { Element } from "ziran";
+import type { Element, Resource } from "ziran";
 import { mui_carousel, mui_carousel_state } from "./carousel.c";
 import "./carousel.css";
 
@@ -18,6 +18,8 @@ export interface CarouselProps {
   onChange: (index: number) => void;
   /** A presentation-only slide. Place interactive actions below the carousel. */
   render: (index: number, active: boolean) => Element;
+  /** Packaged artwork for likely jumps beyond the mounted neighbours, in priority order. */
+  preloadImages?: () => Resource[];
   scope?: () => string;
   reducedMotion?: () => boolean;
 }

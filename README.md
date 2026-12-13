@@ -113,6 +113,12 @@ navigation buttons wrap, and the position is announced through a live region.
 The pager disappears for zero or one slide. With signals, create the state
 once alongside the index signal and read the signal from `index`.
 
+When tabs jump over neighboring slides, pass `preloadImages={() => artwork}`
+with a short, priority-ordered array of imported images. Android can prepare
+these after the first carousel draw, subject to its image budget. The hint
+never mounts slides, runs slide actions or requests network content. Keep
+`render` independent of whether the host has prepared an image.
+
 ## Controlled forms
 
 Import `TextField` from `ziran/mui/text-field`. Its C component renders a semantic
