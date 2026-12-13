@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Allow a deliberate horizontal flick to change carousel groups. Keep gentle
+  swipes, buttons and keys inside the group, including single-slide groups.
+
+- Bind carousel gestures with constant event names so rebuilding the carousel
+  no longer allocates a pointer table and decodes the names on every render.
+
 - Let carousels suggest packaged images to prepare for direct jumps to
   slides outside the current strip with the optional `preloadImages` prop.
 

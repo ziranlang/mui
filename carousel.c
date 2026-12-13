@@ -1,6 +1,19 @@
 #include "mui.h"
 
-enum { SCENE, PREVIOUS, NEXT, KEY, DOWN, MOVE, UP, CANCEL, POSITION, MULTIPLE, SWIPE };
+enum {
+  SCENE,
+  PREVIOUS,
+  NEXT,
+  KEY,
+  DOWN,
+  MOVE,
+  UP,
+  CANCEL,
+  POSITION,
+  MULTIPLE,
+  SWIPE,
+  RELEASE
+};
 
 zx_value mui_carousel_state(void) {
   zx_value state = zxv_object();
@@ -91,8 +104,16 @@ static zx_value carousel_event(zx_value capture, zx_value args) {
   if (op == PREVIOUS || op == NEXT) {
     return advance(props, index, count, op == PREVIOUS ? -1 : 1);
   }
+  int grouped = u_is_function(u_get(props, "onStrongSwipe"));
   if (op == DOWN) {
-    u_set(state, "dragging", zxv_boolean(count > 1 && u_num(event, "button") == 0));
+    u_set(state, "dragging",
+          zxv_boolean((count > 1 || (grouped && count == 1)) &&
+                      u_num(event, "button") == 0));
+    if (grouped) {
+      u_number(state, "started", zxv_now());
+      zx_value box = zxv_bounds(m_add(u_get(props, "id"), "-stage"));
+      u_number(state, "width", zxv_truth(box) ? u_num(box, "width") : 0);
+    }
     u_number(state, "x", u_num(event, "clientX"));
     u_number(state, "y", u_num(event, "clientY"));
     return zxv_boolean(0);
@@ -102,13 +123,29 @@ static zx_value carousel_event(zx_value capture, zx_value args) {
   }
   double dx = u_num(event, "clientX") - u_num(state, "x");
   double dy = u_num(event, "clientY") - u_num(state, "y");
-  if (op != MOVE || (fabs(dy) > 12 && fabs(dy) >= fabs(dx))) {
+  if (op == UP || (fabs(dy) > 12 && fabs(dy) >= fabs(dx))) {
     u_set(state, "dragging", zxv_boolean(0));
   }
-  if (op == UP && index == u_num(state, "current") && count == u_num(state, "count") &&
+  if ((op == RELEASE || op == UP) && index == u_num(state, "current") &&
+      count == u_num(state, "count") &&
       zxv_equal(u_read(props, "scope"), u_get(state, "scope")) && fabs(dx) >= 40 &&
       fabs(dx) > 1.3 * fabs(dy)) {
-    return advance(props, index, count, dx < 0 ? 1 : -1);
+    int direction = dx < 0 ? 1 : -1;
+    // The retained strip reports release before settling. A single slide and
+    // reduced motion have no strip, so they use the ordinary pointer-up time.
+    if (grouped) {
+      double width = u_num(state, "width"),
+             elapsed = zxv_now() - u_num(state, "started");
+      if (width > 0 && elapsed >= 0 && fabs(dx) >= u_max(80, width * .30) &&
+          fabs(dx) >= width * .0016 * elapsed && fabs(dx) > 1.8 * fabs(dy)) {
+        u_set(state, "dragging", zxv_boolean(0));
+        zxv_call1(u_get(props, "onStrongSwipe"), zxv_number(direction));
+        return zxv_boolean(1);
+      }
+    }
+    if (op == UP) {
+      return advance(props, index, count, direction);
+    }
   }
   return zxv_boolean(0);
 }
@@ -129,6 +166,9 @@ static zx_value arrow(zx_value props, int previous) {
   zx_value button = u_node("button", "mui-carousel-arrow", icon);
   u_attr(button, "id", m_add(u_get(props, "id"), previous ? "-previous" : "-next"));
   u_attr(button, "aria-label", u_get(props, previous ? "previousLabel" : "nextLabel"));
+  if (u_is_function(u_get(props, "onStrongSwipe"))) {
+    u_attr(button, "when", u_bind(carousel_event, props, MULTIPLE, 0));
+  }
   u_attr(button, "onClick",
          u_bind(carousel_event, props, previous ? PREVIOUS : NEXT, 0));
   return button;
@@ -137,10 +177,13 @@ static zx_value arrow(zx_value props, int previous) {
 zx_value mui_carousel(zx_value props) {
   zx_value stage =
       u_node("div", "mui-carousel-stage", u_bind(carousel_event, props, SCENE, 0));
-  const char *events[] = {"onPointerDown", "onPointerMove", "onPointerUp",
-                          "onPointerCancel"};
-  for (int i = 0; i < 4; i++) {
-    u_attr(stage, events[i], u_bind(carousel_event, props, DOWN + i, 0));
+  u_attr(stage, "onPointerDown", u_bind(carousel_event, props, DOWN, 0));
+  u_attr(stage, "onPointerMove", u_bind(carousel_event, props, MOVE, 0));
+  u_attr(stage, "onPointerUp", u_bind(carousel_event, props, UP, 0));
+  u_attr(stage, "onPointerCancel", u_bind(carousel_event, props, CANCEL, 0));
+  int grouped = u_is_function(u_get(props, "onStrongSwipe"));
+  if (grouped) {
+    u_attr(stage, "onSwipeRelease", u_bind(carousel_event, props, RELEASE, 0));
   }
   u_attr(stage, "swipeThreshold", u_bind(carousel_event, props, SWIPE, 0));
   if (!u_is_undefined(u_get(props, "preloadImages"))) {
@@ -152,7 +195,9 @@ zx_value mui_carousel(zx_value props) {
   u_attr(label, "aria-live", zxv_string("polite"));
   zx_value buttons[] = {arrow(props, 1), label, arrow(props, 0)};
   zx_value pager = u_node("div", "mui-carousel-pager", u_array(buttons, 3));
-  u_attr(pager, "when", u_bind(carousel_event, props, MULTIPLE, 0));
+  if (!grouped) {
+    u_attr(pager, "when", u_bind(carousel_event, props, MULTIPLE, 0));
+  }
   zx_value parts[] = {stage, pager};
   zx_value node = u_node("div", "mui-carousel", u_array(parts, 2));
   m_copy(node, props, "id");

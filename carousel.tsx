@@ -16,6 +16,8 @@ export interface CarouselProps {
   index: () => number;
   count: () => number;
   onChange: (index: number) => void;
+  /** A deliberate flick selects the previous (-1) or next (1) group instead of a slide. */
+  onStrongSwipe?: (direction: number) => void;
   /** A presentation-only slide. Place interactive actions below the carousel. */
   render: (index: number, active: boolean) => Element;
   /** Packaged artwork for likely jumps beyond the mounted neighbours, in priority order. */
