@@ -39,6 +39,7 @@ static zx_value field(zx_value props, const char *tag, zx_value type, int text) 
                         "aria-label",
                         "aria-describedby",
                         "onClick",
+                        "onKeyDown",
                         "tabIndex"};
   u_copy_attrs(node, props, keys, u_count(keys));
   if (!u_is_undefined(type)) {

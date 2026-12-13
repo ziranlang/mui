@@ -1,4 +1,4 @@
-import type { Element } from "ziran";
+import type { ClickEvent, Element, KeyEvent, PointerEvent } from "ziran";
 import { component, useId, useState } from "../react";
 import {
   material_control,
@@ -30,7 +30,13 @@ interface CommonProps {
   role?: string;
   className?: string;
   children?: unknown;
-  onClick?: () => void;
+  key?: string | number;
+  onClick?: (event: ClickEvent) => void;
+  onKeyDown?: (event: KeyEvent) => boolean | void;
+  onPointerDown?: (event: PointerEvent) => void;
+  onPointerMove?: (event: PointerEvent) => boolean | void;
+  onPointerUp?: (event: PointerEvent) => void;
+  onPointerCancel?: (event: PointerEvent) => void;
 }
 
 type Color = "primary" | "secondary" | "success" | "error" | "info" | "warning";
@@ -55,10 +61,13 @@ interface TextFieldProps {
   disabled?: boolean;
   required?: boolean;
   helperText?: string;
+  onKeyDown?: (event: KeyEvent) => boolean | void;
   onChange?: (event: { target: { value: string; id: string; name?: string } }) => void;
 }
 
 interface ButtonProps extends CommonProps {
+  startIcon?: Element;
+  endIcon?: Element;
   variant?: "text" | "outlined" | "contained";
   type?: "button" | "submit" | "reset";
   color?: Color;
@@ -81,6 +90,7 @@ interface StackProps extends CommonProps {
 type Heading = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 interface TypographyProps extends CommonProps {
+  style?: string;
   component?: Heading | "p" | "span" | "div";
   variant?:
     | Heading
@@ -497,6 +507,7 @@ interface ImageListItemBarProps extends MaterialProps {
 }
 
 interface TabProps extends MaterialProps {
+  title?: string;
   label?: unknown;
   icon?: unknown;
   value?: unknown;
@@ -790,7 +801,9 @@ export const ScopedCssBaseline = mat_scoped_css_baseline as (
   props: MaterialProps
 ) => Element;
 export const ButtonBase = mat_button_base as (props: MaterialProps) => Element;
-export const IconButton = mat_icon_button as (props: MaterialProps) => Element;
+export const IconButton = mat_icon_button as (
+  props: MaterialProps & { title?: string }
+) => Element;
 export const Fab = mat_fab as (props: FabProps) => Element;
 export const ButtonGroup = mat_button_group as (props: ButtonGroupProps) => Element;
 export const Link = mat_link as (props: LinkProps) => Element;

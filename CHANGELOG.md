@@ -5,6 +5,11 @@
 - Bind mapped and nested actions as they render in Material navigation,
   tabs and toggle groups. Keep each original click callback across redraws.
 
+- Support `startIcon` and `endIcon` in Material buttons.
+
+- Forward Material keyboard, pointer, selection and action title attributes to
+  the native controls. Keep keyed actions stable when their order changes.
+
 - Bind carousel gestures with constant event names so rebuilding the carousel
   no longer allocates a pointer table and decodes the names on every render.
 

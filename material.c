@@ -13,7 +13,19 @@ zx_value mui_button(zx_value props) {
   if (zxv_truth(u_get(props, "fullWidth"))) {
     classes = m_add(classes, " mui-full-width");
   }
-  return action(props, classes);
+  zx_value before = u_get(props, "startIcon"), after = u_get(props, "endIcon");
+  if (!zxv_truth(before) && !zxv_truth(after)) {
+    return action(props, classes);
+  }
+  zx_value node = action(props, m_add(classes, " mui-button-icons"));
+  zx_value content = u_get(node, "children");
+  u_set(node, "children", zxv_array());
+  add_part(node, "span", "mui-start-icon", before);
+  for (size_t i = 0; i < u_length(content); i++) {
+    u_push(u_get(node, "children"), u_at(content, i));
+  }
+  add_part(node, "span", "mui-end-icon", after);
+  return node;
 }
 
 static zx_value surface(zx_value props, const char *base) {

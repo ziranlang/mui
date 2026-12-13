@@ -1032,3 +1032,17 @@ body:has(.mui-css-baseline) {
   inset: auto 0 0;
   height: var(--mui-edge-width);
 }
+
+.mui button.mui-button-icons,
+.mui-start-icon,
+.mui-end-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mui-space-1);
+}
+.mui-start-icon svg,
+.mui-end-icon svg {
+  width: 20px;
+  height: 20px;
+}

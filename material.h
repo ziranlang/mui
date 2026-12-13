@@ -17,16 +17,36 @@ static inline zx_value material_node(zx_value props, zx_value tag, zx_value clas
   zx_value node = u_element(tag, zxv_object(),
                             zxv_is_array(content) ? content : u_children(content));
   u_attr(node, "className", classes);
-  const char *keys[] = {"id",
-                        "role",
-                        "aria-label",
-                        "aria-labelledby",
-                        "aria-describedby",
-                        "aria-controls",
-                        "onClick",
-                        "tabIndex",
-                        "style"};
-  u_copy_attrs(node, props, keys, u_count(keys));
+  /* Keep literal attribute names visible to the ZX compiler. Materializing a
+   * C pointer array here used to decode every key on every component render,
+   * and populated the DOM patch with mostly absent attributes. */
+  zx_value attrs = u_get(node, "props");
+#define COPY_ATTR(key)                                                                 \
+  do {                                                                                 \
+    zx_value value = u_get(props, key);                                                \
+    if (!zxv_equal(value, zxv_undefined())) {                                          \
+      u_set(attrs, key, value);                                                        \
+    }                                                                                  \
+  } while (0)
+  COPY_ATTR("id");
+  COPY_ATTR("key");
+  COPY_ATTR("role");
+  COPY_ATTR("aria-label");
+  COPY_ATTR("aria-labelledby");
+  COPY_ATTR("aria-describedby");
+  COPY_ATTR("aria-controls");
+  COPY_ATTR("aria-expanded");
+  COPY_ATTR("aria-pressed");
+  COPY_ATTR("aria-current");
+  COPY_ATTR("onKeyDown");
+  COPY_ATTR("onPointerDown");
+  COPY_ATTR("onPointerMove");
+  COPY_ATTR("onPointerUp");
+  COPY_ATTR("onPointerCancel");
+  COPY_ATTR("onClick");
+  COPY_ATTR("tabIndex");
+  COPY_ATTR("style");
+#undef COPY_ATTR
   return node;
 }
 
@@ -54,6 +74,7 @@ static inline zx_value action(zx_value props, zx_value classes) {
   int disabled = zxv_truth(u_get(props, "disabled"));
   zx_value node =
       material_node(props, zxv_string(u_is_undefined(href) ? "button" : "a"), classes);
+  m_copy(node, props, "title");
   if (u_is(u_get(node, "tag"), "button")) {
     u_attr(node, "type", m_optional(props, "type", zxv_string("button")));
     u_attr(node, "disabled", zxv_boolean(disabled));
