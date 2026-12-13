@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Resolve plain text field validation and descriptions once per render. Keep
+  live validation callbacks and password visibility controls interactive.
+
 - Share one Material element builder across component families and skip absent
   field attributes when rendering forms.
 

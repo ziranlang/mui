@@ -12,6 +12,12 @@ enum {
   FIELD_REVEAL_CLICK
 };
 
+static zx_value field_class(zx_value props, int invalid) {
+  zx_value classes = zxv_string(invalid ? "mui-field mui-field-error" : "mui-field");
+  return zxv_truth(u_get(props, "fullWidth")) ? m_add(classes, " mui-full-width")
+                                              : classes;
+}
+
 static zx_value field_binding(zx_value capture, zx_value arguments) {
   (void)arguments;
   zx_value context = u_at(capture, 0);
@@ -24,11 +30,8 @@ static zx_value field_binding(zx_value capture, zx_value arguments) {
   int invalid = has_message || zxv_equal(error, zxv_boolean(1));
   int revealed = zxv_truth(u_get(context, "revealed"));
   switch (op) {
-  case FIELD_CLASS: {
-    zx_value classes = zxv_string(invalid ? "mui-field mui-field-error" : "mui-field");
-    return zxv_truth(u_get(props, "fullWidth")) ? m_add(classes, " mui-full-width")
-                                                : classes;
-  }
+  case FIELD_CLASS:
+    return field_class(props, invalid);
   case FIELD_TYPE:
     return revealed ? zxv_string("text")
                     : m_optional(props, "type", zxv_string("text"));
@@ -72,9 +75,6 @@ static zx_value change_text(zx_value props, zx_value arguments) {
 }
 
 zx_value mui_text_field(zx_value props) {
-  zx_value state = zxv_object();
-  u_set(state, "props", props);
-  u_set(state, "revealed", zxv_boolean(0));
   int reveal =
       zxv_truth(u_get(props, "reveal")) && u_is(u_get(props, "type"), "password");
   zx_value id = u_get(props, "id");
@@ -101,11 +101,38 @@ zx_value mui_text_field(zx_value props) {
   if (u_is_function(u_get(props, "onChange"))) {
     u_attr(input, "onInput", zxv_bind(change_text, props));
   }
-  u_attr(input, "type", u_bind(field_binding, state, FIELD_TYPE, 0));
-  u_attr(input, "aria-invalid", u_bind(field_binding, state, FIELD_INVALID, 0));
-  u_attr(input, "aria-describedby", u_bind(field_binding, state, FIELD_DESCRIPTION, 0));
-  zx_value controls = zxv_array();
-  u_push(controls, input);
+  /* Material supplies a fresh snapshot on each render. Only function-valued
+   * validation props and password reveal need bindings between renders. */
+  zx_value error = u_get(props, "error"), helper = u_get(props, "helperText");
+  int dynamic = u_is_function(error) || u_is_function(helper);
+  zx_value state = (reveal || dynamic)
+                       ? zxv_record("props", props, "revealed", zxv_boolean(0))
+                       : zxv_undefined();
+  u_set(attrs, "type",
+        reveal ? u_bind(field_binding, state, FIELD_TYPE, 0)
+               : m_optional(props, "type", zxv_string("text")));
+  zx_value classes, message;
+  zx_value message_id = u_suffix(id, "-message");
+  if (dynamic) {
+    classes = u_bind(field_binding, state, FIELD_CLASS, 0);
+    u_set(attrs, "aria-invalid", u_bind(field_binding, state, FIELD_INVALID, 0));
+    u_set(attrs, "aria-describedby",
+          u_bind(field_binding, state, FIELD_DESCRIPTION, 0));
+    message = u_node("small", "mui-field-message",
+                     u_bind(field_binding, state, FIELD_MESSAGE, 0));
+    u_attr(message, "when", u_bind(field_binding, state, FIELD_MESSAGE_VISIBLE, 0));
+  } else {
+    int has_error = zxv_is_string(error) && u_length(error) > 0;
+    int invalid = has_error || zxv_equal(error, zxv_boolean(1));
+    classes = field_class(props, invalid);
+    u_set(attrs, "aria-invalid", zxv_string(invalid ? "true" : "false"));
+    message = zxv_undefined();
+    if (has_error || (zxv_is_string(helper) && u_length(helper))) {
+      u_set(attrs, "aria-describedby", message_id);
+      message = u_node("small", "mui-field-message", has_error ? error : helper);
+    }
+  }
+  zx_value controls = zxv_list(input);
   if (reveal) {
     zx_value button = u_node("button", "mui-field-toggle",
                              u_bind(field_binding, state, FIELD_REVEAL_TEXT, 0));
@@ -118,15 +145,10 @@ zx_value mui_text_field(zx_value props) {
     m_copy(button, props, "disabled");
     u_push(controls, button);
   }
-  zx_value message = u_node("small", "mui-field-message",
-                            u_bind(field_binding, state, FIELD_MESSAGE, 0));
-  u_attr(message, "id", u_suffix(id, "-message"));
-  u_attr(message, "when", u_bind(field_binding, state, FIELD_MESSAGE_VISIBLE, 0));
-  zx_value children = zxv_array();
-  u_push(children, label);
-  u_push(children, u_node("div", "mui-field-control", controls));
-  u_push(children, message);
-  zx_value node = u_node("div", "", children);
-  u_attr(node, "className", u_bind(field_binding, state, FIELD_CLASS, 0));
-  return node;
+  zx_value children = zxv_list(label, u_node("div", "mui-field-control", controls));
+  if (!u_is_undefined(message)) {
+    u_attr(message, "id", message_id);
+    u_push(children, message);
+  }
+  return u_element(zxv_string("div"), zxv_record("className", classes), children);
 }
