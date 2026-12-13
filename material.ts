@@ -1,7 +1,5 @@
 import type { ClickEvent, Element, KeyEvent, PointerEvent } from "ziran";
-import { component, useId, useState } from "../react";
 import {
-  material_control,
   mui_alert,
   mui_avatar,
   mui_chip,
@@ -710,48 +708,24 @@ interface TablePaginationActionsProps extends MaterialProps {
   onPageChange: (event: any, page: number) => void;
 }
 
-export const Autocomplete = material_control(
-  mat_autocomplete,
-  useState,
-  useId,
-  component
-) as (props: AutocompleteProps) => Element;
+export const Autocomplete = mat_autocomplete as (props: AutocompleteProps) => Element;
 export const AccordionSummary = mat_accordion_summary as (
   props: AccordionSummaryProps
 ) => Element;
-export const Accordion = material_control(
-  mat_accordion,
-  useState,
-  useId,
-  component
-) as (props: AccordionProps) => Element;
-export const Pagination = material_control(
-  mat_pagination,
-  useState,
-  useId,
-  component
-) as (props: PaginationProps) => Element;
+export const Accordion = mat_accordion as (props: AccordionProps) => Element;
+export const Pagination = mat_pagination as (props: PaginationProps) => Element;
 export const TabScrollButton = mat_tab_scroll_button as (
   props: TabScrollButtonProps
 ) => Element;
-export const Rating = material_control(mat_rating, useState, useId, component) as (
-  props: RatingProps
-) => Element;
-export const Select = material_control(mat_select, useState, useId, component) as (
-  props: SelectProps
-) => Element;
+export const Rating = mat_rating as (props: RatingProps) => Element;
+export const Select = mat_select as (props: SelectProps) => Element;
 export const SpeedDialIcon = mat_speed_dial_icon as (
   props: SpeedDialIconProps
 ) => Element;
 export const SpeedDialAction = mat_speed_dial_action as (
   props: SpeedDialActionProps
 ) => Element;
-export const SpeedDial = material_control(
-  mat_speed_dial,
-  useState,
-  useId,
-  component
-) as (props: SpeedDialProps) => Element;
+export const SpeedDial = mat_speed_dial as (props: SpeedDialProps) => Element;
 export const CircularProgress = mat_circular_progress as (
   props: CircularProgressProps
 ) => Element;
@@ -765,12 +739,8 @@ export const Slide = mat_slide as (props: FadeProps) => Element;
 export const Tooltip = mat_tooltip as (props: TooltipProps) => Element;
 export const Popover = mat_popover as (props: PopoverProps) => Element;
 export const MenuItem = mat_menu_item as (props: MenuItemProps) => Element;
-export const MenuList = material_control(mat_menu_list, useState, useId, component) as (
-  props: MenuListProps
-) => Element;
-export const Menu = material_control(mat_menu, useState, useId, component) as (
-  props: PopoverProps
-) => Element;
+export const MenuList = mat_menu_list as (props: MenuListProps) => Element;
+export const Menu = mat_menu as (props: PopoverProps) => Element;
 export const Popper = mat_popper as (props: PopperProps) => Element;
 export const Input = mat_input as (props: FieldProps) => Element;
 export const InputBase = mat_input_base as (props: FieldProps) => Element;
@@ -839,19 +809,14 @@ export const Modal = mat_modal as (props: DialogProps) => Element;
 export const Drawer = mat_drawer as (props: DialogProps) => Element;
 export const Backdrop = mat_backdrop as (props: BackdropProps) => Element;
 export const Collapse = mat_collapse as (props: CollapseProps) => Element;
-export const NoSsr = material_control(mat_no_ssr, useState, useId, component) as (
-  props: NoSsrProps
-) => Element;
+export const NoSsr = mat_no_ssr as (props: NoSsrProps) => Element;
 export const ClickAwayListener = mat_click_away_listener as (
   props: ClickAwayListenerProps
 ) => Element;
 export const Portal = mat_portal as (props: PortalProps) => Element;
-export const SwipeableDrawer = material_control(
-  mat_swipeable_drawer,
-  useState,
-  useId,
-  component
-) as (props: SwipeableDrawerProps) => Element;
+export const SwipeableDrawer = mat_swipeable_drawer as (
+  props: SwipeableDrawerProps
+) => Element;
 export const StepIcon = mat_step_icon as (props: StepIconProps) => Element;
 export const StepLabel = mat_step_label as (props: StepLabelProps) => Element;
 export const StepButton = mat_step_button as (props: MaterialProps) => Element;

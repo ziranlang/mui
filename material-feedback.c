@@ -209,11 +209,11 @@ static zx_value menu_list(zx_value props, zx_value prefix) {
   return node;
 }
 
-zx_value mat_menu_list(zx_value props, zx_value hooks) {
+MATERIAL_CONTROL(mat_menu_list) {
   return menu_list(props, zxv_call0(u_get(hooks, "id")));
 }
 
-zx_value mat_menu(zx_value props, zx_value hooks) {
+MATERIAL_CONTROL(mat_menu) {
   zx_value id = zxv_call0(u_get(hooks, "id"));
   zx_value node = mat_popover(props);
   if (u_is_null(node)) {

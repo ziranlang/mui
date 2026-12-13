@@ -29,7 +29,7 @@ zx_value mat_accordion_summary(zx_value props) {
   return node;
 }
 
-zx_value mat_accordion(zx_value props, zx_value hooks) {
+MATERIAL_CONTROL(mat_accordion) {
   zx_value children = u_get(props, "children"), summary = u_at(children, 0);
   if (!u_is_object(summary)) {
     mui_error("Accordion requires a summary as its first child");
@@ -86,7 +86,7 @@ static void page_button(zx_value list, zx_value state, zx_value props, int page,
   u_push(u_get(list, "children"), u_node("li", "", button));
 }
 
-zx_value mat_pagination(zx_value props, zx_value hooks) {
+MATERIAL_CONTROL(mat_pagination) {
   int count = (int)u_value_number(m_optional(props, "count", zxv_number(1)));
   zx_value state = local_value(hooks, u_get(props, "page"),
                                m_optional(props, "defaultPage", zxv_number(1)));
@@ -155,7 +155,7 @@ static zx_value star_label(int count) {
   return u_pixels("", count, count == 1 ? " Star" : " Stars");
 }
 
-zx_value mat_rating(zx_value props, zx_value hooks) {
+MATERIAL_CONTROL(mat_rating) {
   zx_value state = local_value(hooks, u_get(props, "value"),
                                m_optional(props, "defaultValue", zxv_number(0)));
   int value = u_at_number(state, 0),
@@ -235,7 +235,7 @@ static zx_value select_key(zx_value ctx, zx_value args) {
   return zxv_boolean(1);
 }
 
-zx_value mat_select(zx_value props, zx_value hooks) {
+MATERIAL_CONTROL(mat_select) {
   zx_value state = local_value(hooks, u_get(props, "value"),
                                m_optional(props, "defaultValue", zxv_string("")));
   zx_value open = local_value(hooks, zxv_undefined(), zxv_boolean(0));

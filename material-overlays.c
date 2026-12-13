@@ -85,7 +85,7 @@ static zx_value mount_children(zx_value state, zx_value args) {
   return zxv_boolean(1);
 }
 
-zx_value mat_no_ssr(zx_value props, zx_value hooks) {
+MATERIAL_CONTROL(mat_no_ssr) {
   zx_value ready = local_value(hooks, zxv_undefined(), zxv_boolean(0));
   if (!zxv_truth(u_get(props, "defer")) || zxv_truth(u_at(ready, 0))) {
     return u_get(props, "children");
@@ -157,7 +157,7 @@ static zx_value swipe_end(zx_value model, zx_value args) {
   return zxv_boolean(1);
 }
 
-zx_value mat_swipeable_drawer(zx_value props, zx_value hooks) {
+MATERIAL_CONTROL(mat_swipeable_drawer) {
   zx_value drag = zxv_call1(u_get(hooks, "state"), zxv_object());
   zx_value anchor = m_optional(props, "anchor", zxv_string("left"));
   zx_value root = mat_drawer(props), surface;

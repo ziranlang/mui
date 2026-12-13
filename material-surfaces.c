@@ -198,12 +198,17 @@ zx_value mat_list_item_button(zx_value props) {
 }
 
 zx_value mat_list_item_text(zx_value props) {
-  zx_value node = part(props, "div", "mui-grow mui-item-text");
-  zx_value primary = m_optional(props, "primary", u_get(node, "children"));
-  u_set(node, "children", zxv_array());
-  add_part(node, "span", "mui-body1", primary);
-  add_part(node, "p", "mui-body2", u_get(props, "secondary"));
-  return node;
+  zx_value primary = u_get(props, "primary");
+  if (u_is_null(primary) || u_is_undefined(primary)) {
+    primary = material_children(props);
+  }
+  zx_value title = u_node("span", "mui-body1", primary);
+  zx_value secondary = u_get(props, "secondary");
+  zx_value children = u_is_null(secondary) || u_is_undefined(secondary)
+                          ? zxv_list(title)
+                          : zxv_list(title, u_node("p", "mui-body2", secondary));
+  return material_content(props, zxv_string("div"),
+                          zxv_string("mui-grow mui-item-text"), children);
 }
 
 static zx_value dimension(zx_value size) {

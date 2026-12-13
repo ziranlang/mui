@@ -16,8 +16,8 @@ export function mat_popover(props: unknown): unknown;
 
 export function mat_menu_item(props: unknown): unknown;
 
-export function mat_menu_list(props: unknown, hooks: unknown): unknown;
+export function mat_menu_list(props: unknown): unknown;
 
-export function mat_menu(props: unknown, hooks: unknown): unknown;
+export function mat_menu(props: unknown): unknown;
 
 export function mat_popper(props: unknown): unknown;

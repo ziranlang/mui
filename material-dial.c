@@ -59,7 +59,7 @@ static zx_value dial_event(zx_value capture, zx_value args) {
   return zxv_boolean(1);
 }
 
-zx_value mat_speed_dial(zx_value props, zx_value hooks) {
+MATERIAL_CONTROL(mat_speed_dial) {
   zx_value state = local_value(hooks, u_get(props, "open"), zxv_boolean(0));
   zx_value id = zxv_call0(u_get(hooks, "id"));
   int open = zxv_truth(u_at(state, 0));

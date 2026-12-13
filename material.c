@@ -1,37 +1,45 @@
 #include "material.h"
 
+/* TSX supplies a record of the caller's own properties. Inspect those keys
+ * before loading values so a small component need not read every possible
+ * event handler and ARIA attribute. Never pass component-only props to DOM. */
+static int material_attribute(zx_value key) {
+  return u_is(key, "id") || u_is(key, "key") || u_is(key, "role") ||
+         u_is(key, "style") || u_is(key, "tabIndex") || u_is(key, "onClick") ||
+         u_is(key, "onKeyDown") || u_is(key, "onPointerDown") ||
+         u_is(key, "onPointerMove") || u_is(key, "onPointerUp") ||
+         u_is(key, "onPointerCancel") || u_is(key, "aria-label") ||
+         u_is(key, "aria-labelledby") || u_is(key, "aria-describedby") ||
+         u_is(key, "aria-controls") || u_is(key, "aria-expanded") ||
+         u_is(key, "aria-pressed") || u_is(key, "aria-current");
+}
+
 /* The public component names share a single conversion from TSX props to
  * semantic ZX nodes. Leave event handlers and lazy children intact. */
 zx_value material_node(zx_value props, zx_value tag, zx_value classes) {
+  return material_content(props, tag, classes, material_children(props));
+}
+
+zx_value material_content(zx_value props, zx_value tag, zx_value classes,
+                          zx_value children) {
   tag = m_optional(props, "component", tag);
   zx_value extra = u_get(props, "className");
   if (zxv_truth(extra)) {
     classes = zxv_truth(classes) ? m_join(m_add(classes, " "), extra) : extra;
   }
-  zx_value content = u_get(props, "children");
-  zx_value node = u_element(tag, zxv_object(),
-                            zxv_is_array(content) ? content : u_children(content));
-  u_attr(node, "className", classes);
-  zx_value attrs = u_get(node, "props");
-  M_FORWARD(attrs, props, "id");
-  M_FORWARD(attrs, props, "key");
-  M_FORWARD(attrs, props, "role");
-  M_FORWARD(attrs, props, "aria-label");
-  M_FORWARD(attrs, props, "aria-labelledby");
-  M_FORWARD(attrs, props, "aria-describedby");
-  M_FORWARD(attrs, props, "aria-controls");
-  M_FORWARD(attrs, props, "aria-expanded");
-  M_FORWARD(attrs, props, "aria-pressed");
-  M_FORWARD(attrs, props, "aria-current");
-  M_FORWARD(attrs, props, "onKeyDown");
-  M_FORWARD(attrs, props, "onPointerDown");
-  M_FORWARD(attrs, props, "onPointerMove");
-  M_FORWARD(attrs, props, "onPointerUp");
-  M_FORWARD(attrs, props, "onPointerCancel");
-  M_FORWARD(attrs, props, "onClick");
-  M_FORWARD(attrs, props, "tabIndex");
-  M_FORWARD(attrs, props, "style");
-  return node;
+  zx_value attrs = zxv_record("className", classes);
+  zx_value keys = zxv_keys(props);
+  size_t count = (size_t)zxv_length(keys);
+  for (size_t i = 0; i < count; i++) {
+    zx_value key = u_at(keys, i);
+    if (material_attribute(key)) {
+      zx_value value = zxv_get(props, key);
+      if (!u_is_undefined(value)) {
+        zxv_set(attrs, key, value);
+      }
+    }
+  }
+  return u_element(tag, attrs, children);
 }
 
 zx_value mui_button(zx_value props) {
@@ -108,8 +116,7 @@ zx_value mui_typography(zx_value props) {
   } else if (u_length(variant) == 2 && u_code(variant, 0) == 'h') {
     tag = variant;
   }
-  return material_node(props, m_optional(props, "component", tag),
-                       token_class(variant));
+  return material_node(props, tag, token_class(variant));
 }
 
 zx_value mui_divider(zx_value props) {
@@ -118,13 +125,14 @@ zx_value mui_divider(zx_value props) {
 
 zx_value mui_chip(zx_value props) {
   zx_value color = m_optional(props, "color", zxv_string("primary"));
-  zx_value classes = m_join(zxv_string("mui-chip mui-"), color);
+  zx_value classes = u_is(color, "primary")
+                         ? zxv_string("mui-chip mui-primary")
+                         : m_join(zxv_string("mui-chip mui-"), color);
   if (u_is(u_get(props, "size"), "small")) {
-    classes = m_add(classes, " mui-small");
+    classes = zxv_concat(classes, zxv_string(" mui-small"));
   }
-  zx_value node = material_node(props, zxv_string("div"), classes);
-  u_set(node, "children", u_children(u_get(props, "label")));
-  return node;
+  return material_content(props, zxv_string("div"), classes,
+                          u_children(u_get(props, "label")));
 }
 
 zx_value mui_alert(zx_value props) {
@@ -149,19 +157,4 @@ zx_value mui_list(zx_value props) {
 
 zx_value mui_list_item(zx_value props) {
   return material_node(props, zxv_string("li"), zxv_string("mui-list-item"));
-}
-
-/* A stateful control owns a component frame. Keep its hooks out of the
- * caller's hook sequence, including when controls are conditional or keyed. */
-static zx_value render_control(zx_value hooks, zx_value args) {
-  return zxv_call2(u_get(hooks, "render"), u_at(args, 0), hooks);
-}
-
-zx_value material_control(zx_value render, zx_value state, zx_value id,
-                          zx_value component) {
-  zx_value hooks = zxv_object();
-  u_set(hooks, "render", render);
-  u_set(hooks, "state", state);
-  u_set(hooks, "id", id);
-  return zxv_call1(component, zxv_bind(render_control, hooks));
 }

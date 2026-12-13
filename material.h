@@ -6,14 +6,21 @@
 zx_value mui_declarations(zx_value style);
 
 zx_value material_node(zx_value props, zx_value tag, zx_value classes);
+zx_value material_content(zx_value props, zx_value tag, zx_value classes,
+                          zx_value children);
+
+static inline zx_value material_children(zx_value props) {
+  zx_value content = u_get(props, "children");
+  return zxv_is_array(content) ? content : u_children(content);
+}
 
 static inline zx_value token_class(zx_value value) {
   return m_join(zxv_string("mui-"), value);
 }
 
-static inline zx_value part(zx_value props, const char *tag, const char *classes) {
-  return material_node(props, zxv_string(tag), zxv_string(classes));
-}
+/* Keep literal tag and class names visible to the ZX compiler. */
+#define part(props, tag, classes)                                                      \
+  material_node((props), zxv_string(tag), zxv_string(classes))
 
 static inline void add_part(zx_value parent, const char *tag, const char *classes,
                             zx_value child) {
@@ -47,6 +54,25 @@ static inline zx_value action(zx_value props, zx_value classes) {
   }
   return node;
 }
+
+/* Each used control needs one stable component identity, shared by its
+ * instances. Deferring the binding keeps unused controls out of the image. */
+#define MATERIAL_CONTROL(name)                                                         \
+  static zx_value name##_component;                                                    \
+  static zx_value name##_render(zx_value props, zx_value hooks);                       \
+  static zx_value name##_draw(zx_value hooks, zx_value args) {                         \
+    return name##_render(u_at(args, 0), hooks);                                        \
+  }                                                                                    \
+  zx_value name(zx_value props) {                                                      \
+    if (!zxv_truth(name##_component)) {                                                \
+      zx_value hooks = zxv_record("state", zxv_import("../react", "useState"), "id",   \
+                                  zxv_import("../react", "useId"));                    \
+      name##_component = zxv_call1(zxv_import("../react", "component"),                \
+                                   zxv_bind(name##_draw, hooks));                      \
+    }                                                                                  \
+    return zxv_call1(name##_component, props);                                         \
+  }                                                                                    \
+  static zx_value name##_render(zx_value props, zx_value hooks)
 
 /* A controlled value is owned by the caller. In uncontrolled mode the
  * same pair carries the local value and its persistent state dispatcher. */

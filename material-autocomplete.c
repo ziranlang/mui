@@ -48,7 +48,7 @@ static zx_value accept_option(zx_value model, zx_value args) {
   return zxv_undefined();
 }
 
-zx_value mat_autocomplete(zx_value props, zx_value hooks) {
+MATERIAL_CONTROL(mat_autocomplete) {
   zx_value options = u_get(props, "options"), labeler = u_get(props, "getOptionLabel");
   zx_value id = m_optional(props, "id", zxv_call0(u_get(hooks, "id")));
   zx_value input = local_value(hooks, u_get(props, "inputValue"), zxv_string(""));
