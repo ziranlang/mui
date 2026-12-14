@@ -30,6 +30,9 @@ static zx_value from_system(zx_value system, zx_value options) {
   zx_value c = u_get(system, "colors"), m = u_get(system, "metrics"),
            style = zxv_string("");
   int contrast = zxv_truth(u_get(system, "highContrast"));
+  // Browser system colors often collapse the entire palette to black, white
+  // and ButtonFace. Keep the Material surface hierarchy in normal contrast.
+  int platform_colors = contrast || !u_is(u_get(system, "source"), "browser");
   int gtk = u_is(u_get(system, "source"), "gtk");
   zx_value text = u_get(c, "text"), surface = u_get(c, "surface");
   zx_value container =
@@ -48,13 +51,15 @@ static zx_value from_system(zx_value system, zx_value options) {
       amount = u_max(0, amount - 0.05);
     }
   }
-  const char *background_keys[] = {"window", "surface", "surfaceContainer",
-                                   "surfaceRaised"};
-  const char *background_tokens[] = {"background", "surface", "surface-container",
-                                     "surface-raised"};
-  for (size_t i = 0; i < 4; i++) {
-    m_token(&style, background_tokens[i],
-            i == 2 ? container : u_get(c, background_keys[i]));
+  if (platform_colors) {
+    const char *background_keys[] = {"window", "surface", "surfaceContainer",
+                                     "surfaceRaised"};
+    const char *background_tokens[] = {"background", "surface", "surface-container",
+                                       "surface-raised"};
+    for (size_t i = 0; i < 4; i++) {
+      m_token(&style, background_tokens[i],
+              i == 2 ? container : u_get(c, background_keys[i]));
+    }
   }
   m_pixels_token(&style, "platform-button-height", u_num(m, "buttonHeight"));
   m_pixels_token(&style, "platform-field-height", u_num(m, "fieldHeight"));
@@ -66,26 +71,29 @@ static zx_value from_system(zx_value system, zx_value options) {
     padding = m_add(m_join(padding, u_get(m, padding_keys[i * 2 + 1])), "px");
     m_token(&style, padding_tokens[i], padding);
   }
-  m_token(&style, "text", u_get(c, "text"));
-  m_token(&style, "text-secondary",
-          contrast ? u_get(c, "text")
-                   : mui_mix_color(u_get(c, "text"), u_get(c, "window"), 0.25));
-  m_token(&style, "text-disabled", u_get(c, "disabledText"));
-  const char *semantic_keys[] = {"field",  "fieldText", "surfaceText",  "border",
-                                 "border", "selection", "selectionText"};
-  const char *semantic_tokens[] = {"field",   "field-text", "surface-text", "divider",
-                                   "outline", "selected",   "on-selected"};
-  for (size_t i = 0; i < 7; i++) {
-    m_token(&style, semantic_tokens[i],
-            i == 3   ? divider
-            : i == 4 ? outline
-                     : u_get(c, semantic_keys[i]));
+  if (platform_colors) {
+    m_token(&style, "text", u_get(c, "text"));
+    m_token(&style, "text-secondary",
+            contrast ? u_get(c, "text")
+                     : mui_mix_color(u_get(c, "text"), u_get(c, "window"), 0.25));
+    m_token(&style, "text-disabled", u_get(c, "disabledText"));
+    const char *semantic_keys[] = {"field",  "fieldText", "surfaceText",  "border",
+                                   "border", "selection", "selectionText"};
+    const char *semantic_tokens[] = {"field",   "field-text", "surface-text", "divider",
+                                     "outline", "selected",   "on-selected"};
+    for (size_t i = 0; i < 7; i++) {
+      m_token(&style, semantic_tokens[i],
+              i == 3   ? divider
+              : i == 4 ? outline
+                       : u_get(c, semantic_keys[i]));
+    }
+    m_token(&style, "hover",
+            mui_mix_color(u_get(c, "text"), u_get(c, "surface"), 0.92));
+    m_token(&style, "pressed",
+            mui_mix_color(u_get(c, "text"), u_get(c, "surface"), 0.84));
+    m_token(&style, "disabled", u_get(c, "surface"));
+    m_token(&style, "on-disabled", u_get(c, "disabledText"));
   }
-  m_token(&style, "hover", mui_mix_color(u_get(c, "text"), u_get(c, "surface"), 0.92));
-  m_token(&style, "pressed",
-          mui_mix_color(u_get(c, "text"), u_get(c, "surface"), 0.84));
-  m_token(&style, "disabled", u_get(c, "surface"));
-  m_token(&style, "on-disabled", u_get(c, "disabledText"));
   m_token(&style, "font-family", font_family(u_get(system, "fontFamily")));
   m_pixels_token(&style, "font-size", u_num(system, "fontSize"));
   m_token(&style, "font-weight", zxv_to_string(u_get(system, "fontWeight")));
@@ -107,7 +115,8 @@ static zx_value from_system(zx_value system, zx_value options) {
     m_named_token(&style, name, m_pixels((sizes[i] * font_size) / 14));
   }
   zx_value palette = u_get(options, "palette");
-  if (!zxv_truth(palette) || u_is_undefined(u_get(palette, "primary"))) {
+  if (platform_colors &&
+      (!zxv_truth(palette) || u_is_undefined(u_get(palette, "primary")))) {
     zx_value accent = u_get(c, "accent"), text = u_get(c, "accentText");
     zx_value on_accent =
         mui_contrast_ratio(accent, text) >= 4.5 ? text : mui_contrast_text(accent);

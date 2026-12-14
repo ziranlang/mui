@@ -593,8 +593,10 @@ Applications use `systemTheme` from `system.ts` and bind its class, style and
 frame callback to their root Material scope. The shared [system theme module](../theme/README.md)
 provides live platform colors, fonts, contrast and motion preferences. Color
 pairs, field backgrounds, selection foregrounds and scaled type tokens reach
-all Material controls. Leave `mode` absent to follow the OS; `createTheme` remains
-a pure explicit theme constructor. Habits, Entity and Lumi use this adapter.
+all Material controls. Browsers use the Material light or dark surface palette
+with the browser's font, control sizes and motion preference. High contrast and
+forced colors use the system color pairs. Leave `mode` absent to follow the OS.
+`createTheme` remains a pure explicit theme constructor. Habits, Entity and Lumi use this adapter.
 
 ## Language picker
 

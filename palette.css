@@ -136,3 +136,51 @@
   --mui-success-hover: #83c987;
   --mui-success-pressed: #a2d8a5;
 }
+
+/* Browser controls supply metrics and a preferred color scheme. Use distinct
+   surfaces for app chrome, content, and selection. Explicit theme colors and
+   the system's high-contrast pairs are inline and take priority. */
+.mui-platform-browser.mui-light {
+  --mui-background: #f4f7fa;
+  --mui-surface: #f9fbfd;
+  --mui-surface-raised: #ffffff;
+  --mui-surface-container: #eaf0f6;
+  --mui-text: #182b3b;
+  --mui-text-secondary: #516678;
+  --mui-text-disabled: #687e8e;
+  --mui-divider: #d4e0e8;
+  --mui-outline: #78909f;
+  --mui-hover: #e1edf3;
+  --mui-pressed: #ccdee8;
+  --mui-selected: #c8efe6;
+  --mui-primary-main: #08765f;
+  --mui-primary-light: #23a789;
+  --mui-primary-dark: #005744;
+  --mui-primary-contrast: #ffffff;
+  --mui-primary-container: #cff3e7;
+  --mui-primary-on-container: #064b40;
+  --mui-primary-hover: #086653;
+  --mui-primary-pressed: #075141;
+}
+.mui-platform-browser.mui-dark {
+  --mui-background: #101b26;
+  --mui-surface: #182736;
+  --mui-surface-raised: #213545;
+  --mui-surface-container: #192c3b;
+  --mui-text: #e5f0f7;
+  --mui-text-secondary: #adc3d4;
+  --mui-text-disabled: #8ca5b7;
+  --mui-divider: #365061;
+  --mui-outline: #7693a5;
+  --mui-hover: #2a4356;
+  --mui-pressed: #33576a;
+  --mui-selected: #16564d;
+  --mui-primary-main: #69e1be;
+  --mui-primary-light: #9af1d5;
+  --mui-primary-dark: #48be9d;
+  --mui-primary-contrast: #07342c;
+  --mui-primary-container: #154d45;
+  --mui-primary-on-container: #b0f4de;
+  --mui-primary-hover: #88eacb;
+  --mui-primary-pressed: #a0f1d8;
+}
