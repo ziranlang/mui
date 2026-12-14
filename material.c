@@ -4,23 +4,18 @@
  * before loading values so a small component need not read every possible
  * event handler. ARIA and data attributes pass through as in Material UI.
  * Never pass component-only props to DOM. */
-static int prefixed(zx_value key, const char *prefix) {
-  size_t length = strlen(prefix);
-  if (u_length(key) <= length) {
-    return 0;
-  }
-  for (size_t i = 0; i < length; i++) {
-    if (u_code(key, i) != (unsigned char)prefix[i]) {
-      return 0;
-    }
-  }
-  return 1;
-}
-
 static int material_attribute(zx_value key) {
-  return prefixed(key, "aria-") || prefixed(key, "data-") || u_is(key, "id") ||
-         u_is(key, "key") || u_is(key, "role") || u_is(key, "style") ||
-         u_is(key, "tabIndex") || u_is(key, "onClick") || u_is(key, "onKeyDown") ||
+  if (u_length(key) <= 5) {
+    return u_is(key, "id") || u_is(key, "key") || u_is(key, "role") ||
+           u_is(key, "style");
+  }
+  /* Both prefixes require a nonempty suffix. Keep each literal in ZX so
+   * forwarding a prop never needs a C string scan or byte conversion. */
+  if (u_is(u_at(key, 4), "-")) {
+    return zxv_truth(zxv_method1(key, "startsWith", zxv_string("aria-"))) ||
+           zxv_truth(zxv_method1(key, "startsWith", zxv_string("data-")));
+  }
+  return u_is(key, "tabIndex") || u_is(key, "onClick") || u_is(key, "onKeyDown") ||
          u_is(key, "onPointerDown") || u_is(key, "onPointerMove") ||
          u_is(key, "onPointerUp") || u_is(key, "onPointerCancel");
 }

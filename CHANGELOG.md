@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Forward DOM props and nonempty ARIA and data attributes without scanning C
+  strings for every prop during rendering.
+
 - Declare BSD-3-Clause in the package manifest and include the license in the package.
 
 - Follow Material UI keyboard behavior in tabs (arrow, Home and End focus with
