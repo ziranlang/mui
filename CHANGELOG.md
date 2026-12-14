@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Match Material UI capitalization for button and tab labels, including
+  Chromium accessibility names and dialog and snackbar actions.
+
 - Forward DOM props and nonempty ARIA and data attributes without scanning C
   strings for every prop during rendering.
 
