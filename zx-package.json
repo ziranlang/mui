@@ -1,6 +1,7 @@
 {
   "format": 1,
   "name": "ziran/mui",
+  "license": "BSD-3-Clause",
   "description": "Material-style buttons, menus, dialogs and themes.",
   "entries": {
     "accordion": {
@@ -86,6 +87,7 @@
     "ziran/ui": "eccaa0763599e775d473a6cc96423f9f023967f8"
   },
   "assets": [
+    "LICENSE",
     "accordion.css",
     "carousel.css",
     "controls.css",

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Declare BSD-3-Clause in the package manifest and include the license in the package.
+
 - Follow Material UI keyboard behavior in tabs (arrow, Home and End focus with
   manual activation), menus (typeahead and Tab dismissal), autocomplete
   (highlight, Escape and Enter) and toggle buttons. Report close reasons from
