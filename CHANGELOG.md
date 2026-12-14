@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Size form fields including their padding and borders so full-width inputs fit when focused.
+
 - Pass text limits, numeric constraints and spell checking options to the underlying
   Material input. Declare ButtonBase titles and styles for TypeScript callers.
 

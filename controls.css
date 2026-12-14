@@ -161,6 +161,8 @@
 :where(.mui) input,
 :where(.mui) textarea,
 :where(.mui) select {
+  box-sizing: border-box;
+  min-width: 0;
   min-height: var(--mui-control-height);
   padding: var(--mui-field-padding);
   margin: 0;
