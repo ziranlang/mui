@@ -33,6 +33,15 @@ static zx_value field(zx_value props, const char *tag, zx_value type, int text) 
   M_FORWARD(attrs, props, "value");
   M_FORWARD(attrs, props, "defaultValue");
   M_FORWARD(attrs, props, "autoComplete");
+  M_FORWARD(attrs, props, "maxLength");
+  zx_value input = u_get(props, "inputProps");
+  if (u_is_object(input)) {
+    M_FORWARD(attrs, input, "maxLength");
+    M_FORWARD(attrs, input, "min");
+    M_FORWARD(attrs, input, "max");
+    M_FORWARD(attrs, input, "step");
+    M_FORWARD(attrs, input, "spellCheck");
+  }
   M_FORWARD(attrs, props, "placeholder");
   M_FORWARD(attrs, props, "required");
   M_FORWARD(attrs, props, "readOnly");

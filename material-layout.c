@@ -58,7 +58,9 @@ zx_value mat_scoped_css_baseline(zx_value props) {
 }
 
 zx_value mat_button_base(zx_value props) {
-  return action(props, zxv_string("mui-base-button"));
+  zx_value node = action(props, zxv_string("mui-base-button"));
+  M_FORWARD(u_get(node, "props"), props, "name");
+  return node;
 }
 
 zx_value mat_icon_button(zx_value props) {

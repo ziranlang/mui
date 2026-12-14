@@ -286,6 +286,13 @@ interface MaterialProps extends CommonProps {
 }
 
 interface FieldProps extends MaterialProps {
+  inputProps?: {
+    maxLength?: number;
+    min?: number;
+    max?: number;
+    step?: number;
+    spellCheck?: boolean;
+  };
   name?: string;
   value?: string | number;
   defaultValue?: string | number;
@@ -460,6 +467,7 @@ interface InputAdornmentProps extends MaterialProps {
 }
 
 interface TextareaAutosizeProps extends MaterialProps {
+  maxLength?: number;
   minRows?: number;
   maxRows?: number;
   style?: string | Record<string, string | number>;
@@ -817,7 +825,13 @@ export const Grid = mat_grid as (props: GridProps) => Element;
 export const ScopedCssBaseline = mat_scoped_css_baseline as (
   props: MaterialProps
 ) => Element;
-export const ButtonBase = mat_button_base as (props: MaterialProps) => Element;
+export const ButtonBase = mat_button_base as (
+  props: MaterialProps & {
+    name?: string;
+    title?: string;
+    style?: string | Record<string, string | number>;
+  }
+) => Element;
 export const IconButton = mat_icon_button as (
   props: MaterialProps & { title?: string }
 ) => Element;

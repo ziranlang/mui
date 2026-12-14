@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Pass text limits, numeric constraints and spell checking options to the underlying
+  Material input. Declare ButtonBase titles and styles for TypeScript callers.
+
 - Match Material UI capitalization for button and tab labels, including
   Chromium accessibility names and dialog and snackbar actions.
 
