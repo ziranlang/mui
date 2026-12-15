@@ -57,6 +57,21 @@
   --mui-space-11: 88px;
   --mui-space-12: 96px;
 }
+/* Let the browser keep native scrolling, target size and forced colors. */
+:where(.mui) {
+  scrollbar-color: var(--mui-outline) transparent;
+}
+:where(.mui),
+:where(.mui) * {
+  scrollbar-width: thin;
+}
+@media (forced-colors: active) {
+  :where(.mui),
+  :where(.mui) * {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+}
 .mui-compact {
   --mui-control-height: 32px;
   --mui-control-padding: 4px 12px;
