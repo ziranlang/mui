@@ -92,7 +92,10 @@ static zx_value carousel_event(zx_value capture, zx_value args) {
     return advance(props, index, count, op == PREVIOUS ? -1 : 1);
   }
   if (op == DOWN) {
-    u_set(state, "dragging", zxv_boolean(count > 1 && u_num(event, "button") == 0));
+    int mouse = u_is(u_get(event, "pointerType"), "mouse");
+    int enabled = !mouse || !zxv_truth(u_get(props, "disableMouseDrag"));
+    u_set(state, "dragging",
+          zxv_boolean(enabled && count > 1 && u_num(event, "button") == 0));
     u_number(state, "x", u_num(event, "clientX"));
     u_number(state, "y", u_num(event, "clientY"));
     return zxv_boolean(0);

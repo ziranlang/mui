@@ -22,6 +22,7 @@ export interface CarouselProps {
   preloadImages?: () => Resource[];
   scope?: () => string;
   reducedMotion?: () => boolean;
+  disableMouseDrag?: boolean;
 }
 
 export const carouselState = mui_carousel_state as () => CarouselState;
