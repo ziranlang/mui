@@ -86,6 +86,7 @@ interface TextFieldProps {
 }
 
 interface ButtonProps extends CommonProps {
+  title?: string;
   startIcon?: Element;
   endIcon?: Element;
   variant?: "text" | "outlined" | "contained";
