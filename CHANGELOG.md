@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align shared UI dependency revisions with the persistent floating surface API.
+
 - Forward LinearProgress frame callbacks onto its existing host. Keep the
   indeterminate clock running before the caller callback and preserve its refresh.
 
