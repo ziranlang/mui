@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Share scalar progress calculations between the numeric API and live controls,
+  avoiding temporary progress objects for each style and accessibility binding.
+
 - Size form fields including their padding and borders so full-width inputs fit when focused.
 
 - Pass text limits, numeric constraints and spell checking options to the underlying

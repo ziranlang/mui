@@ -66,6 +66,19 @@ double mui_contrast_ratio(zx_value a, zx_value b);
 zx_value mui_contrast_text(zx_value color);
 zx_value mui_theme(zx_value options);
 zx_value mui_menu(zx_value props, zx_value render_popover);
+
+/* A negative percentage marks an invalid range. UI bindings use this scalar
+ * kernel without constructing temporary guest objects for every attribute. */
+static inline double mui_progress_percent(double value, double min, double max) {
+  if (!u_is_finite(value) || !u_is_finite(min) || !u_is_finite(max) || min >= max) {
+    return -1;
+  }
+  double clamped = u_max(min, u_min(max, value)), span = max - min;
+  double fraction = u_is_finite(span) ? (clamped - min) / span
+                                      : (clamped / 2 - min / 2) / (max / 2 - min / 2);
+  return fraction * 100;
+}
+
 zx_value mui_progress(double value, double min, double max);
 zx_value mui_buffered(double value, double buffer, double min, double max);
 zx_value mui_arc(double percent, double thickness, double rotation);

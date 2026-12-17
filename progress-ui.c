@@ -16,30 +16,23 @@ enum {
   LINEAR_AFTER
 };
 
-static zx_value progress_data(zx_value props, int circular) {
-  if (!zxv_truth(u_get(props, "value"))) {
-    return zxv_undefined();
-  }
-  double current = u_num(props, "value");
-  double min = u_value_number(m_default(u_get(props, "min"), zxv_number(0)));
-  double max = u_value_number(m_default(u_get(props, "max"), zxv_number(100)));
-  if (circular) {
-    return mui_progress(current, min, max);
-  }
-  double buffer = zxv_truth(u_get(props, "buffer")) ? u_num(props, "buffer") : current;
-  return mui_buffered(current, buffer, min, max);
-}
-
 static double metric(zx_value props, const char *key, double otherwise) {
   return u_value_number(u_eval(m_optional(props, key, zxv_number(otherwise))));
 }
 
 static zx_value progress_path(zx_value model) {
-  zx_value props = u_get(model, "props"), data = progress_data(props, 1);
+  zx_value props = u_get(model, "props");
+  int determinate = zxv_truth(u_get(props, "value"));
+  double percent = -1;
+  if (determinate) {
+    double current = u_num(props, "value");
+    double min = u_value_number(m_default(u_get(props, "min"), zxv_number(0)));
+    double max = u_value_number(m_default(u_get(props, "max"), zxv_number(100)));
+    percent = mui_progress_percent(current, min, max);
+  }
   double thickness = metric(props, "thickness", 3.6);
-  if (zxv_truth(u_get(props, "value"))) {
-    return u_is_undefined(data) ? zxv_undefined()
-                                : mui_arc(u_num(data, "percent"), thickness, 0);
+  if (determinate) {
+    return percent >= 0 ? mui_arc(percent, thickness, 0) : zxv_undefined();
   }
   zx_value clock = u_get(model, "clock");
   zx_value frame = mui_circular_frame(u_num(clock, "elapsed"));
@@ -63,34 +56,44 @@ static zx_value progress_binding(zx_value capture, zx_value arguments) {
   if (op == PROGRESS_PATH) {
     return progress_path(context);
   }
-  zx_value data = progress_data(props, circular);
+  double current = 0, min = 0, max = 100, percent = -1, buffer = -1;
+  int valid = 0;
+  if (determinate) {
+    current = u_num(props, "value");
+    min = u_value_number(m_default(u_get(props, "min"), zxv_number(0)));
+    max = u_value_number(m_default(u_get(props, "max"), zxv_number(100)));
+    double buffered = !circular && zxv_truth(u_get(props, "buffer"))
+                          ? u_num(props, "buffer")
+                          : current;
+    percent = mui_progress_percent(current, min, max);
+    buffer = circular ? percent : mui_progress_percent(buffered, min, max);
+    valid = percent >= 0 && buffer >= 0 &&
+            u_max(min, u_min(max, buffered)) >= u_max(min, u_min(max, current));
+    current = u_max(min, u_min(max, current));
+  }
   if (op == PROGRESS_VISIBLE) {
     if (circular) {
       double size = metric(props, "size", 40);
       return zxv_boolean(size == floor(size) && size > 0 && size <= 32767 &&
                          !u_is_undefined(progress_path(context)));
     }
-    return zxv_boolean(determinate ? !u_is_undefined(data)
-                                   : !zxv_truth(u_get(props, "buffer")));
+    return zxv_boolean(determinate ? valid : !zxv_truth(u_get(props, "buffer")));
   }
-  zx_value progress = circular || u_is_undefined(data) ? data : u_get(data, "progress");
   if (op == PROGRESS_TEXT) {
     zx_value text = u_get(props, "valueText");
-    return zxv_truth(text) ? u_eval(text)
-           : determinate && !u_is_undefined(progress)
-               ? zxv_to_string(u_get(progress, "value"))
-               : zxv_undefined();
+    return zxv_truth(text)        ? u_eval(text)
+           : determinate && valid ? zxv_to_string(zxv_number(current))
+                                  : zxv_undefined();
   }
   if (op >= PROGRESS_MIN && op <= PROGRESS_VALUE) {
-    const char *keys[] = {"min", "max", "value"};
-    return determinate && !u_is_undefined(progress)
-               ? u_get(progress, keys[op - PROGRESS_MIN])
-               : zxv_undefined();
+    if (!determinate || !valid) {
+      return zxv_undefined();
+    }
+    double value = op == PROGRESS_MIN ? min : op == PROGRESS_MAX ? max : current;
+    return zxv_number(value);
   }
   double grow = 0;
-  if (determinate && !u_is_undefined(data)) {
-    double percent = u_num(progress, "percent"),
-           buffer = u_num(u_get(data, "buffer"), "percent");
+  if (determinate && valid) {
     grow = op == LINEAR_BAR      ? percent
            : op == LINEAR_BUFFER ? buffer - percent
                                  : 100 - buffer;

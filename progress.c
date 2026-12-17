@@ -1,17 +1,15 @@
 #include "mui.h"
 
 zx_value mui_progress(double value, double min, double max) {
-  if (!u_is_finite(value) || !u_is_finite(min) || !u_is_finite(max) || min >= max) {
+  double percent = mui_progress_percent(value, min, max);
+  if (percent < 0) {
     return zxv_undefined();
   }
-  double clamped = u_max(min, u_min(max, value)), span = max - min;
-  double fraction = u_is_finite(span) ? (clamped - min) / span
-                                      : (clamped / 2 - min / 2) / (max / 2 - min / 2);
   zx_value result = zxv_object();
-  u_number(result, "value", clamped);
+  u_number(result, "value", u_max(min, u_min(max, value)));
   u_number(result, "min", min);
   u_number(result, "max", max);
-  u_number(result, "percent", fraction * 100);
+  u_number(result, "percent", percent);
   return result;
 }
 
