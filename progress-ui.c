@@ -117,14 +117,30 @@ static zx_value progress_model(zx_value props, int circular, zx_value animation_
   return model;
 }
 
+static zx_value progress_frame(zx_value capture, zx_value arguments) {
+  zx_value model = u_at(capture, 0);
+  zx_value clock = u_get(model, "clock");
+  zx_value changed = zxv_call(u_get(clock, "frame"), arguments);
+  zx_value result = zxv_call(u_get(u_get(model, "props"), "onFrame"), arguments);
+  /* The built-in clock requests an ordinary refresh. A caller cannot suppress
+   * that animation; an idle clock leaves the caller's result intact. */
+  return zxv_equal(changed, zxv_boolean(0)) ? result : changed;
+}
+
 static void progress_attributes(zx_value node, zx_value model) {
   zx_value props = u_get(model, "props");
   m_copy(node, props, "id");
   u_attr(node, "role", zxv_string("progressbar"));
   u_attr(node, "aria-label", u_get(props, "label"));
   zx_value clock = u_get(model, "clock");
-  u_attr(node, "onFrame",
-         u_is_undefined(clock) ? zxv_undefined() : u_get(clock, "frame"));
+  zx_value frame = u_is_undefined(clock) ? zxv_undefined() : u_get(clock, "frame");
+  if (!zxv_truth(u_get(model, "circular"))) {
+    zx_value caller = u_get(props, "onFrame");
+    if (!u_is_undefined(caller)) {
+      frame = u_is_undefined(frame) ? caller : u_bind(progress_frame, model, 0, 0);
+    }
+  }
+  u_attr(node, "onFrame", frame);
   const char *keys[] = {"when", "aria-valuemin", "aria-valuemax", "aria-valuenow",
                         "aria-valuetext"};
   for (int i = 0; i < 5; i++) {

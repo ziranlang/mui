@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Forward LinearProgress frame callbacks onto its existing host. Keep the
+  indeterminate clock running before the caller callback and preserve its refresh.
+
 - Include selection styling in the Material facade and retain 20px selection
   glyphs inside 44px control rows.
 

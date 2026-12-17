@@ -17,6 +17,8 @@ interface LinearProgressProps {
   reverse?: boolean;
   valueText?: () => string;
   className?: string;
+  /** Runs on the existing host, after the built-in indeterminate clock. */
+  onFrame?: (time: number) => boolean | void | { bindings: true };
 }
 
 export const LinearProgress: (props: LinearProgressProps) => Element = (props) =>
