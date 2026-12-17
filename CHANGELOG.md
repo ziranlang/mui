@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Include selection styling in the Material facade and retain 20px selection
+  glyphs inside 44px control rows.
+
 - Share scalar progress calculations between the numeric API and live controls,
   avoiding temporary progress objects for each style and accessibility binding.
 

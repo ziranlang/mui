@@ -479,6 +479,11 @@
 .mui-choice input {
   accent-color: var(--mui-primary-main);
 }
+.mui-choice {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
 .mui .mui-choice-switch input {
   appearance: none;
   cursor: pointer;
