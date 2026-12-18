@@ -95,9 +95,9 @@ static inline zx_value action(zx_value props, zx_value classes) {
   }                                                                                    \
   zx_value name(zx_value props) {                                                      \
     if (!zxv_truth(name##_component)) {                                                \
-      zx_value hooks = zxv_record("state", zxv_import("../react", "useState"), "id",   \
-                                  zxv_import("../react", "useId"));                    \
-      name##_component = zxv_call1(zxv_import("../react", "component"),                \
+      zx_value hooks = zxv_record("state", zxv_import("ziran/react", "useState"), "id",   \
+                                  zxv_import("ziran/react", "useId"));                    \
+      name##_component = zxv_call1(zxv_import("ziran/react", "component"),                \
                                    zxv_bind(name##_draw, hooks));                      \
     }                                                                                  \
     return zxv_call1(name##_component, props);                                         \
