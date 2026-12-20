@@ -80,7 +80,7 @@
   "dependencies": {
     "ziran/color": "77977752164767c3e52b0f095401023320abdd58",
     "ziran/i18n": "897bee9b9e2d92d88b8a0a5ef804f7a05db50bf5",
-    "ziran/icons": "d5c6476d54767d97170fd6a904b41cb802e4c50b",
+    "ziran/icons": "e636be02a6e6497d330f91b2754e2abdc57592e4",
     "ziran/react": "71a79916d8605dfb403b724986d4df786eb0d164",
     "ziran/text": "d07db29b134316318f6d9aa3f6715bc9a2b42dae",
     "ziran/theme": "30732d10b1cc6abb7ddc532ed97c6a29cdb478a8",
