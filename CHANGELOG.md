@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Resolve open Popper anchors during layout so initial placement and anchor changes use the mounted element’s bounds.
+
 - Pin React and Material controls to the same UI dependency graph.
 
 - Align shared UI dependency revisions with the persistent floating surface API.

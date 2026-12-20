@@ -306,19 +306,11 @@ MATERIAL_CONTROL(mat_menu) {
 
 /* Anchor geometry is read through the shared ZX layout interface. The host
  * settles sibling measurements after patching and invalidates them on scroll. */
-zx_value mat_popper(zx_value props) {
-  if (!zxv_truth(u_get(props, "open"))) {
-    if (!zxv_truth(u_get(props, "keepMounted"))) {
-      return zxv_null();
-    }
-    zx_value hidden = part(props, "div", "mui-popper");
-    u_attr(hidden, "role", m_optional(props, "role", zxv_string("tooltip")));
-    u_attr(hidden, "style", zxv_string("display:none"));
-    return hidden;
-  }
-  zx_value anchor = u_eval(u_get(props, "anchorEl"));
+static zx_value popper_visible(zx_value context, zx_value args) {
+  (void)args;
+  zx_value anchor = u_read(context, "anchorEl");
   if (u_is_null(anchor) || u_is_undefined(anchor)) {
-    return zxv_null();
+    return zxv_boolean(0);
   }
   zx_value id = zxv_is_string(anchor) ? anchor : u_get(anchor, "id");
   if (!zxv_is_string(id) || !u_length(id)) {
@@ -326,10 +318,14 @@ zx_value mat_popper(zx_value props) {
     return zxv_undefined();
   }
   zx_value box = zxv_bounds(id);
-  if (!u_is_object(box)) {
-    return zxv_null();
-  }
-  zx_value placement = m_optional(props, "placement", zxv_string("bottom"));
+  u_set(context, "box", box);
+  return zxv_boolean(u_is_object(box));
+}
+
+static zx_value popper_style(zx_value context, zx_value args) {
+  (void)args;
+  zx_value box = u_get(context, "box");
+  zx_value placement = u_get(context, "placement");
   int top = u_is(placement, "top") || u_is(placement, "top-start") ||
             u_is(placement, "top-end");
   int bottom = u_is(placement, "bottom") || u_is(placement, "bottom-start") ||
@@ -357,10 +353,29 @@ zx_value mat_popper(zx_value props) {
   style = u_number_suffix(style, y, "px;transform:translate(");
   style = u_number_suffix(style, tx, "%,");
   style = u_number_suffix(style, ty, "%)");
+  return style;
+}
+
+zx_value mat_popper(zx_value props) {
+  if (!zxv_truth(u_get(props, "open"))) {
+    if (!zxv_truth(u_get(props, "keepMounted"))) {
+      return zxv_null();
+    }
+    zx_value hidden = part(props, "div", "mui-popper");
+    u_attr(hidden, "role", m_optional(props, "role", zxv_string("tooltip")));
+    u_attr(hidden, "style", zxv_string("display:none"));
+    return hidden;
+  }
+  zx_value placement = m_optional(props, "placement", zxv_string("bottom"));
+  /* A render can precede the anchor mount. Resolve it in the UI walk so
+   * the bounds read participates in layout invalidation. */
+  zx_value context =
+      zxv_record("anchorEl", u_get(props, "anchorEl"), "placement", placement);
   zx_value tip = part(props, "div", "mui-popper");
   u_attr(tip, "role", m_optional(props, "role", zxv_string("tooltip")));
   u_attr(tip, "data-popper-placement", placement);
-  u_attr(tip, "style", style);
+  u_attr(tip, "when", zxv_bind(popper_visible, context));
+  u_attr(tip, "style", zxv_bind(popper_style, context));
   if (zxv_truth(u_get(props, "disablePortal"))) {
     return tip;
   }
