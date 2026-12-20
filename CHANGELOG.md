@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pin React and Material controls to the same UI dependency graph.
+
 - Align shared UI dependency revisions with the persistent floating surface API.
 
 - Forward LinearProgress frame callbacks onto its existing host. Keep the
