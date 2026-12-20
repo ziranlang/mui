@@ -82,9 +82,9 @@
     "ziran/i18n": "4da0b39e4f75746bdc8908cbcb9ae10e74f1da17",
     "ziran/icons": "e1c48bd4f7adfec5056ca23581046e57bc323f4f",
     "ziran/react": "71a79916d8605dfb403b724986d4df786eb0d164",
-    "ziran/text": "8ed1ff796124cff35e9a72dad2581802b06ed025",
+    "ziran/text": "d07db29b134316318f6d9aa3f6715bc9a2b42dae",
     "ziran/theme": "30732d10b1cc6abb7ddc532ed97c6a29cdb478a8",
-    "ziran/ui": "0b1fe3b61cc2a255cba74a0db389571ea34bd537"
+    "ziran/ui": "037daf17e1795d43dad7f4afc436cb73e5dc18f3"
   },
   "assets": [
     "LICENSE",
