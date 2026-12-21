@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pin `icons e25af259`, `react 8f01423e`, `theme 38b50a5f`, `ui 2d5513a9`.
+
 - Resolve open Popper anchors during layout so initial placement and anchor changes use the mounted element’s bounds.
 
 - Pin React and Material controls to the same UI dependency graph.
