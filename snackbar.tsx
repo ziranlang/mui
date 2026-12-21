@@ -1,6 +1,7 @@
 import { mui_snackbar } from "./snackbar.c";
 
 import "../ui/popover";
+import "./snackbar.css";
 
 import type { Element } from "ziran";
 

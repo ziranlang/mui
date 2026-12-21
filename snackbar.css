@@ -1,0 +1,51 @@
+.mui-snackbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 4px 4px 16px;
+  box-sizing: border-box;
+  border-radius: var(--mui-radius);
+  background: var(--mui-text);
+  color: var(--mui-surface);
+  box-shadow: var(--mui-elevation-6);
+}
+.mui-snackbar .mui-snackbar-message {
+  flex-grow: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 0;
+  font-size: var(--mui-body2-size);
+  overflow-wrap: anywhere;
+}
+/* Three classes keep these controls ahead of an app's own button rules. */
+.mui-snackbar.ziran-popover .mui-snackbar-action,
+.mui-snackbar.ziran-popover .mui-snackbar-close {
+  appearance: none;
+  flex-shrink: 0;
+  width: auto;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--mui-radius);
+  background: transparent;
+  color: var(--mui-surface);
+  font-weight: 500;
+}
+.mui-snackbar.ziran-popover .mui-snackbar-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 40px;
+  padding: 0;
+}
+.mui-platform-android .mui-snackbar.ziran-popover .mui-snackbar-action,
+.mui-platform-android .mui-snackbar.ziran-popover .mui-snackbar-close {
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+}

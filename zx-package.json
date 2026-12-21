@@ -103,6 +103,7 @@
     "surfaces.css",
     "typography.css",
     "settings.css",
+    "snackbar.css",
     "forms.css"
   ]
 }
