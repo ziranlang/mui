@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pin `icons 0da7d4c2`, `react d7d4f17d`, `theme 0eaa15d9`, `ui b7a9c34d`.
+
 - Pin `icons e25af259`, `react 8f01423e`, `theme 38b50a5f`, `ui 2d5513a9`.
 
 - Resolve open Popper anchors during layout so initial placement and anchor changes use the mounted element’s bounds.
