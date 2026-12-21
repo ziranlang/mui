@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Show `Snackbar` as a toast at the top right with an always visible × button.
+  Open toasts stack without covering each other, stay above dialogs and leave
+  taps, Escape and Back to the page. Add `closeLabel` and `onAction`, and let a
+  toast without `onClose` follow a condition until it is dismissed.
+
 - Pin `icons 0da7d4c2`, `react d7d4f17d`, `theme 0eaa15d9`, `ui b7a9c34d`.
 
 - Pin `icons e25af259`, `react 8f01423e`, `theme 38b50a5f`, `ui 2d5513a9`.

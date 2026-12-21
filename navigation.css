@@ -95,7 +95,7 @@
   align-items: center;
   gap: 8px;
   min-height: 48px;
-  padding: 6px 8px 6px 16px;
+  padding: 4px 4px 4px 16px;
   box-sizing: border-box;
   border-radius: var(--mui-radius);
   background: var(--mui-text);
@@ -118,6 +118,22 @@
   background: transparent;
   color: var(--mui-surface);
   font-weight: 500;
+}
+:where(.mui) button.mui-snackbar-close {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--mui-surface);
 }
 .mui-badge {
   min-width: 20px;

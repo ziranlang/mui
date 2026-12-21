@@ -280,7 +280,7 @@ validation, accessibility names and data belong to the app or component.
 | Navigation surfaces | `mui-toolbar`, `mui-appbar` |
 | Tabs | Separately imported `Tabs` and `TabPanel` from `mui/tabs`; controlled selection, horizontal/vertical navigation, automatic/manual activation, disabled and focus states |
 | Menus | Separately imported `Menu` from `mui/menu`; controlled opening and selection, real top layer, anchored placement, dismissal, checked items shown by their selected highlight and keyboard navigation |
-| Snackbar | Separately imported `Snackbar` from `mui/snackbar`; app-controlled message, automatic hiding, optional dismiss action and polite status announcements |
+| Snackbar | Separately imported `Snackbar` from `mui/snackbar`; top-right toast with stacking, a × button, automatic hiding, an optional action and polite status announcements |
 | Breadcrumbs | `mui-breadcrumbs` |
 | Dialog sections | `mui-dialog-title`, `mui-dialog-content`, `mui-dialog-actions` |
 | Card sections | `mui-card-content`, `mui-card-actions` |
@@ -530,18 +530,28 @@ The native HTML intrinsics `progress` and `meter` remain unimplemented; their
 browser accent styles do not imply native widget support. HTML picker/validation
 coverage is tracked separately from this theme.
 
-`Snackbar` shows a short status message in a surface at the bottom of the
-viewport. The app owns `open` and `message`; the component calls `onClose` when
-`autoHideDuration` (default 4000 ms, `0` keeps it open) has passed since the
-message appeared, when its optional `action` button is pressed, on an outside
-press and on Escape or Back. A new message restarts the timer. The surface has
-`role="status"` with polite announcements and does not take focus.
+`Snackbar` is the shared toast for every status, outcome or error message.
+Never put those in page content. It opens at the top right, inside the safe
+area, and always has a × button. Several open toasts stack in the order they
+opened. Mount it once near the application root: it stays above dialogs, leaves
+taps, Escape and Back to the page, and does not take focus.
+
+It closes on × and after `autoHideDuration` (default 4000 ms, `0` waits for the
+×). A new message restarts the timer. With `onClose`, the app owns `open` and
+clears it there. Without it, the toast can follow a condition directly: once
+dismissed it stays closed until `open` turns false or the message changes. Give
+each toast its own `id`, which keeps its timer across renders. The optional
+`action` button runs `onAction` and then closes the toast. Pass a translated
+`closeLabel` for the ×. The surface has `role="status"` with polite
+announcements.
 
 ```tsx
 import { Snackbar } from "../../modules/mui/snackbar";
 
 <Snackbar id="saved" open={()=>notice.value!==""} message={()=>notice.value}
-  action={()=>"Close"} onClose={()=>{notice.value="";}}/>;
+  closeLabel={()=>"Close"} onClose={()=>{notice.value="";}}/>;
+<Snackbar id="offline" open={()=>sync.value==="failed"} autoHideDuration={0}
+  message={()=>"Sync failed"} action={()=>"Retry"} onAction={retry}/>;
 ```
 
 Keyboard focus rings are drawn outside controls by `--mui-focus-offset`.
