@@ -78,9 +78,10 @@ zx_value mui_contrast_text(zx_value color) {
   if (!u_length(mui_normalize_color(color))) {
     return zxv_string("");
   }
-  zx_value black = zxv_string("#000000"), white = zxv_string("#ffffff");
-  return mui_contrast_ratio(color, black) >= mui_contrast_ratio(color, white) ? black
-                                                                              : white;
+  /* Material UI's getContrastText with its contrastThreshold of 3. */
+  zx_value white = zxv_string("#ffffff");
+  return mui_contrast_ratio(color, white) >= 3 ? white
+                                               : zxv_string("rgba(0, 0, 0, 0.87)");
 }
 
 zx_value mui_palette(zx_value value, int dark) {

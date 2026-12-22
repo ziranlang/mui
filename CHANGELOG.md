@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Text on a color is white from a contrast of 3, as in Material UI; it was black on the teal accent.
 - `systemTheme().due()` tells when `frame()` must run again, so an idle window can sleep.
 - Import the theme CSS with `createTheme` and `spacing` from `ziran/mui/styles`.
 - Accent-colored text and icons are readable in every desktop theme.

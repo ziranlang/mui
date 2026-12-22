@@ -16,14 +16,16 @@ icons or a UI host. Components import only the resources they use.
 ```tsx
 import "ziran/mui/styles";
 
-export default <main className="mui">
-  <section className="mui-card">
-    <h1 className="mui-h6">Profile</h1>
-    <label htmlFor="name">Name</label>
-    <input id="name"/>
-    <button className="mui-filled">Save</button>
-  </section>
-</main>;
+export default (
+  <main className="mui">
+    <section className="mui-card">
+      <h1 className="mui-h6">Profile</h1>
+      <label htmlFor="name">Name</label>
+      <input id="name" />
+      <button className="mui-filled">Save</button>
+    </section>
+  </main>
+);
 ```
 
 All default element styles are scoped under `.mui`. `:where()` keeps their
@@ -48,8 +50,12 @@ export default (
   <main className="mui">
     <Card variant="outlined">
       <Stack spacing={2}>
-        <Typography component="h1" variant="h5">Profile</Typography>
-        <Button variant="contained" onClick={() => print("Saved")}>Save</Button>
+        <Typography component="h1" variant="h5">
+          Profile
+        </Typography>
+        <Button variant="contained" onClick={() => print("Saved")}>
+          Save
+        </Button>
       </Stack>
     </Card>
   </main>
@@ -88,18 +94,20 @@ carousel needs one stable state object for gesture tracking and transitions.
 ```tsx
 const [index, select] = useState(0);
 const state = useMemo(carouselState, []);
-return <Carousel
-  id="routes"
-  state={state}
-  index={() => index}
-  count={() => routes.length}
-  onChange={select}
-  label={() => "Routes"}
-  previousLabel={() => "Previous route"}
-  nextLabel={() => "Next route"}
-  reducedMotion={() => reduceMotion}
-  render={(i) => <RouteArtwork route={routes[i]} />}
-/>;
+return (
+  <Carousel
+    id="routes"
+    state={state}
+    index={() => index}
+    count={() => routes.length}
+    onChange={select}
+    label={() => "Routes"}
+    previousLabel={() => "Previous route"}
+    nextLabel={() => "Next route"}
+    reducedMotion={() => reduceMotion}
+    render={(i) => <RouteArtwork route={routes[i]} />}
+  />
+);
 ```
 
 Use a pure slide view. Native hosts slide the current view and its two
@@ -131,7 +139,9 @@ value, errors, disabled and read-only state use reactive bindings.
   label={() => "Password"}
   type="password"
   value={() => password.value}
-  onInput={(value) => { password.value = value; }}
+  onInput={(value) => {
+    password.value = value;
+  }}
   error={() => error.value}
   autoComplete="current-password"
   reveal
@@ -156,23 +166,23 @@ Import, Export and optional PIN screens with this same tree on all three hosts.
 
 ## Theme system
 
-| Area | API |
-| --- | --- |
-| Color schemes | `mui` defaults to light; `mui mui-light` / `mui mui-dark` select a scheme; scopes can be nested |
-| Semantic palettes | `primary`, `secondary`, `error`, `warning`, `info`, `success` |
-| Palette tokens | `--mui-{palette}-{main,light,dark,contrast,container,on-container,hover,pressed}` |
-| Surface tokens | `--mui-background`, `--mui-surface`, `--mui-surface-container`, `--mui-surface-raised` |
+| Area                  | API                                                                                                                                                                                    |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Color schemes         | `mui` defaults to light; `mui mui-light` / `mui mui-dark` select a scheme; scopes can be nested                                                                                        |
+| Semantic palettes     | `primary`, `secondary`, `error`, `warning`, `info`, `success`                                                                                                                          |
+| Palette tokens        | `--mui-{palette}-{main,light,dark,contrast,container,on-container,hover,pressed}`                                                                                                      |
+| Surface tokens        | `--mui-background`, `--mui-surface`, `--mui-surface-container`, `--mui-surface-raised`                                                                                                 |
 | Text and state tokens | `--mui-text`, `--mui-text-secondary`, `--mui-text-disabled`, `--mui-divider`, `--mui-outline`, `--mui-hover`, `--mui-selected`, `--mui-pressed`, `--mui-disabled`, `--mui-on-disabled` |
-| Typography | `mui-h1` … `mui-h6`, `mui-subtitle1`, `mui-subtitle2`, `mui-body1`, `mui-body2`, `mui-button`, `mui-caption`, `mui-overline` |
-| Text utilities | `mui-text-primary`, `mui-text-secondary`, `mui-text-disabled`, `mui-align-left`, `mui-align-center`, `mui-align-right` |
-| Spacing | `--mui-space-0` … `--mui-space-12`, in 8px increments |
-| Shape utilities | `mui-square`, `mui-rounded`, `mui-pill` |
-| Shapes | `--mui-radius`, `--mui-radius-button`, `--mui-radius-card`, `--mui-radius-dialog`, `--mui-radius-pill` |
-| Density | Default, `mui-compact`, `mui-comfortable`; affects controls, fields and list items |
-| Density tokens | `--mui-control-height`, `--mui-control-padding`, `--mui-field-padding`, `--mui-item-padding` |
-| Focus | `--mui-focus-width`, `--mui-focus-offset`, `--mui-focus-inset`; visible keyboard focus uses the semantic tone |
-| Elevation | `mui-elevation-0` … `mui-elevation-24`, backed by `--mui-elevation-0` … `--mui-elevation-24` |
-| Scrim | `--mui-scrim` dims the content behind an open modal dialog in light and dark schemes |
+| Typography            | `mui-h1` … `mui-h6`, `mui-subtitle1`, `mui-subtitle2`, `mui-body1`, `mui-body2`, `mui-button`, `mui-caption`, `mui-overline`                                                           |
+| Text utilities        | `mui-text-primary`, `mui-text-secondary`, `mui-text-disabled`, `mui-align-left`, `mui-align-center`, `mui-align-right`                                                                 |
+| Spacing               | `--mui-space-0` … `--mui-space-12`, in 8px increments                                                                                                                                  |
+| Shape utilities       | `mui-square`, `mui-rounded`, `mui-pill`                                                                                                                                                |
+| Shapes                | `--mui-radius`, `--mui-radius-button`, `--mui-radius-card`, `--mui-radius-dialog`, `--mui-radius-pill`                                                                                 |
+| Density               | Default, `mui-compact`, `mui-comfortable`; affects controls, fields and list items                                                                                                     |
+| Density tokens        | `--mui-control-height`, `--mui-control-padding`, `--mui-field-padding`, `--mui-item-padding`                                                                                           |
+| Focus                 | `--mui-focus-width`, `--mui-focus-offset`, `--mui-focus-inset`; visible keyboard focus uses the semantic tone                                                                          |
+| Elevation             | `mui-elevation-0` … `mui-elevation-24`, backed by `--mui-elevation-0` … `--mui-elevation-24`                                                                                           |
+| Scrim                 | `--mui-scrim` dims the content behind an open modal dialog in light and dark schemes                                                                                                   |
 
 Buttons use the independent `--mui-radius-button` token (24px by default);
 icon buttons use `--mui-radius-pill`. Fields, cards and dialogs retain their own
@@ -214,25 +224,27 @@ import { createTheme, spacing } from "ziran/mui/styles";
 
 const theme = createTheme({
   mode: "dark",
-  palette: {primary: "#006c4c", secondary: "#ffab40"},
+  palette: { primary: "#006c4c", secondary: "#ffab40" },
   spacing: 6,
   radius: 6,
   buttonRadius: 24,
   density: "compact",
-  typography: {h4: {size: 32, weight: 500, lineHeight: 1.25}}
+  typography: { h4: { size: 32, weight: 500, lineHeight: 1.25 } }
 })!;
 
 // Check for undefined first when options come from user data.
-export default <main className={theme.className} style={theme.style}>
-  <h1 className="mui-h4">Profile</h1>
-  <section style={`padding:${spacing(theme, 1, 2)};`}>Content</section>
-</main>;
+export default (
+  <main className={theme.className} style={theme.style}>
+    <h1 className="mui-h4">Profile</h1>
+    <section style={`padding:${spacing(theme, 1, 2)};`}>Content</section>
+  </main>
+);
 ```
 
 The six palette entries accept `#rgb` or `#rrggbb`. Each generates its complete
-light/dark, contrast, container, hover and pressed tokens. Contrast text chooses
-black or white using sRGB luminance; hover and pressed colors preserve readable
-contrast. `colors.ts` exports `normalizeColor`, `mixColor`, `luminance`,
+light/dark, contrast, container, hover and pressed tokens. Contrast text follows
+Material UI: white at a contrast of at least 3, otherwise `rgba(0, 0, 0, 0.87)`.
+Hover and pressed colors move away from the contrast text. `colors.ts` exports `normalizeColor`, `mixColor`, `luminance`,
 `contrastRatio`, `contrastText` and `createPalette` without importing CSS.
 Invalid colors return an empty string or `undefined` for a palette; invalid
 luminance/contrast calculations return `NaN`.
@@ -266,35 +278,35 @@ themes set it to a readable color, so a scope that replaces their
 These are styles for semantic elements and the existing UI modules. Behavior,
 validation, accessibility names and data belong to the app or component.
 
-| Element | Variants and states |
-| --- | --- |
-| `button` | Default, `mui-filled`, `mui-outlined`, `mui-text`, `mui-tonal`, `mui-icon-button`; `mui-small` / `mui-large`; hover, pressed, disabled and keyboard focus |
-| `input`, `textarea`, `select` | Outlined default, `mui-field-filled`, `mui-field-error`; hover, focused, disabled and keyboard focus |
-| Checkbox | Separately imported `Checkbox` from `mui/checkbox`; real input, checked/indeterminate/disabled/focus states and an associated label |
-| Radio group | Separately imported `RadioGroup` from `mui/radio-group`; real named inputs, controlled selection, disabled choices, arrow navigation and one Tab stop |
-| Switch | Separately imported `Switch` from `mui/switch`; controlled state, disabled and keyboard activation |
-| Slider | Separately imported `Slider` from `mui/slider`; actual range input, live changes, final commits, decimal steps, disabled and keyboard states |
-| Linear progress | Separately imported `LinearProgress` from `mui/linear-progress`; determinate, buffered, indeterminate and reverse/query motion, custom ranges and semantic tones |
-| Circular progress | Separately imported `CircularProgress` from `mui/circular-progress`; determinate and indeterminate motion, custom ranges, size/thickness, optional track and semantic tones |
-| Accordion | Separately imported `Accordion` from `mui/accordion`; controlled expansion, disabled state, pointer and keyboard activation |
-| Supporting field text | `mui-helper`, `mui-helper-error` |
-| Form layout | `mui-form-control`, `mui-form-label`; focused labels via `:focus-within`, `aria-invalid` and read-only field styling |
-| Paper and cards | `mui-paper`, `mui-card`, `mui-card-outlined`, any elevation |
-| Dialog surface | `mui-dialog` on an existing dialog component |
-| Dividers | `mui-divider` |
-| Navigation surfaces | `mui-toolbar`, `mui-appbar` |
-| Tabs | Separately imported `Tabs` and `TabPanel` from `mui/tabs`; controlled selection, horizontal/vertical navigation, automatic/manual activation, disabled and focus states |
-| Menus | Separately imported `Menu` from `mui/menu`; controlled opening and selection, real top layer, anchored placement, dismissal, checked items shown by their selected highlight and keyboard navigation |
-| Snackbar | Separately imported `Snackbar` from `mui/snackbar`; top-right toast with stacking, a × button, automatic hiding, an optional action and polite status announcements |
-| Breadcrumbs | `mui-breadcrumbs` |
-| Dialog sections | `mui-dialog-title`, `mui-dialog-content`, `mui-dialog-actions` |
-| Card sections | `mui-card-content`, `mui-card-actions` |
-| Status surfaces | `mui-snackbar`, `mui-badge`, `mui-accordion` |
-| Lists | `mui-list`, `mui-list-item`, `mui-selected` |
-| Chips | `mui-chip` |
-| Alerts | `mui-alert`, `mui-alert-filled`, `mui-alert-outlined` |
-| Images and popups | `mui-avatar`, `mui-tooltip` |
-| Table layout | `mui-table-row`, `mui-table-cell`, `mui-table-head` |
+| Element                       | Variants and states                                                                                                                                                                                  |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `button`                      | Default, `mui-filled`, `mui-outlined`, `mui-text`, `mui-tonal`, `mui-icon-button`; `mui-small` / `mui-large`; hover, pressed, disabled and keyboard focus                                            |
+| `input`, `textarea`, `select` | Outlined default, `mui-field-filled`, `mui-field-error`; hover, focused, disabled and keyboard focus                                                                                                 |
+| Checkbox                      | Separately imported `Checkbox` from `mui/checkbox`; real input, checked/indeterminate/disabled/focus states and an associated label                                                                  |
+| Radio group                   | Separately imported `RadioGroup` from `mui/radio-group`; real named inputs, controlled selection, disabled choices, arrow navigation and one Tab stop                                                |
+| Switch                        | Separately imported `Switch` from `mui/switch`; controlled state, disabled and keyboard activation                                                                                                   |
+| Slider                        | Separately imported `Slider` from `mui/slider`; actual range input, live changes, final commits, decimal steps, disabled and keyboard states                                                         |
+| Linear progress               | Separately imported `LinearProgress` from `mui/linear-progress`; determinate, buffered, indeterminate and reverse/query motion, custom ranges and semantic tones                                     |
+| Circular progress             | Separately imported `CircularProgress` from `mui/circular-progress`; determinate and indeterminate motion, custom ranges, size/thickness, optional track and semantic tones                          |
+| Accordion                     | Separately imported `Accordion` from `mui/accordion`; controlled expansion, disabled state, pointer and keyboard activation                                                                          |
+| Supporting field text         | `mui-helper`, `mui-helper-error`                                                                                                                                                                     |
+| Form layout                   | `mui-form-control`, `mui-form-label`; focused labels via `:focus-within`, `aria-invalid` and read-only field styling                                                                                 |
+| Paper and cards               | `mui-paper`, `mui-card`, `mui-card-outlined`, any elevation                                                                                                                                          |
+| Dialog surface                | `mui-dialog` on an existing dialog component                                                                                                                                                         |
+| Dividers                      | `mui-divider`                                                                                                                                                                                        |
+| Navigation surfaces           | `mui-toolbar`, `mui-appbar`                                                                                                                                                                          |
+| Tabs                          | Separately imported `Tabs` and `TabPanel` from `mui/tabs`; controlled selection, horizontal/vertical navigation, automatic/manual activation, disabled and focus states                              |
+| Menus                         | Separately imported `Menu` from `mui/menu`; controlled opening and selection, real top layer, anchored placement, dismissal, checked items shown by their selected highlight and keyboard navigation |
+| Snackbar                      | Separately imported `Snackbar` from `mui/snackbar`; top-right toast with stacking, a × button, automatic hiding, an optional action and polite status announcements                                  |
+| Breadcrumbs                   | `mui-breadcrumbs`                                                                                                                                                                                    |
+| Dialog sections               | `mui-dialog-title`, `mui-dialog-content`, `mui-dialog-actions`                                                                                                                                       |
+| Card sections                 | `mui-card-content`, `mui-card-actions`                                                                                                                                                               |
+| Status surfaces               | `mui-snackbar`, `mui-badge`, `mui-accordion`                                                                                                                                                         |
+| Lists                         | `mui-list`, `mui-list-item`, `mui-selected`                                                                                                                                                          |
+| Chips                         | `mui-chip`                                                                                                                                                                                           |
+| Alerts                        | `mui-alert`, `mui-alert-filled`, `mui-alert-outlined`                                                                                                                                                |
+| Images and popups             | `mui-avatar`, `mui-tooltip`                                                                                                                                                                          |
+| Table layout                  | `mui-table-row`, `mui-table-cell`, `mui-table-head`                                                                                                                                                  |
 
 Add `mui-primary`, `mui-secondary`, `mui-error`, `mui-warning`, `mui-info` or
 `mui-success` to a control, chip or alert to choose its semantic tone. Disabled
@@ -323,10 +335,16 @@ HTML progress meanings of that selector remain unimplemented.
 ```tsx
 import { Checkbox } from "ziran/mui/checkbox";
 
-<Checkbox id="all" label={()=>"All tasks"}
-  checked={()=>first.value && second.value}
-  indeterminate={()=>first.value!==second.value}
-  onChange={value=>{first.value=value;second.value=value;}}/>;
+<Checkbox
+  id="all"
+  label={() => "All tasks"}
+  checked={() => first.value && second.value}
+  indeterminate={() => first.value !== second.value}
+  onChange={(value) => {
+    first.value = value;
+    second.value = value;
+  }}
+/>;
 ```
 
 `RadioGroup` takes items with stable unique `{id,label,disabled?}` values, a
@@ -341,9 +359,19 @@ remain separate, incomplete HTML features.
 ```tsx
 import { RadioGroup } from "ziran/mui/radio-group";
 
-<RadioGroup id="frequency" label={()=>"Frequency"} row value={()=>frequency.value}
-  items={()=>[{id:"daily",label:"Daily"},{id:"weekly",label:"Weekly"}]}
-  onChange={value=>{frequency.value=value;}}/>;
+<RadioGroup
+  id="frequency"
+  label={() => "Frequency"}
+  row
+  value={() => frequency.value}
+  items={() => [
+    { id: "daily", label: "Daily" },
+    { id: "weekly", label: "Weekly" }
+  ]}
+  onChange={(value) => {
+    frequency.value = value;
+  }}
+/>;
 ```
 
 Both modules accept `className` for semantic tones, disabled bindings and
@@ -365,8 +393,17 @@ and increment/decrement remain available for larger finite double values.
 import { Slider } from "ziran/mui/slider";
 
 const volume = signal("37.5");
-<Slider id="volume" label={()=>"Volume"} value={()=>volume.value}
-  min={0} max={100} step={0.5} onChange={value=>{volume.value=value;}}/>;
+<Slider
+  id="volume"
+  label={() => "Volume"}
+  value={() => volume.value}
+  min={0}
+  max={100}
+  step={0.5}
+  onChange={(value) => {
+    volume.value = value;
+  }}
+/>;
 ```
 
 Callbacks receive the input's numeric **string**, like other HTML input values.
@@ -386,8 +423,14 @@ import { signal } from "ziran";
 import { Switch } from "ziran/mui/switch";
 
 const enabled = signal(false);
-<Switch id="sync" label={()=>"Automatic sync"}
-  checked={()=>enabled.value} onChange={value=>{enabled.value=value;}}/>;
+<Switch
+  id="sync"
+  label={() => "Automatic sync"}
+  checked={() => enabled.value}
+  onChange={(value) => {
+    enabled.value = value;
+  }}
+/>;
 ```
 
 `LinearProgress` takes a stable ID and an accessible label. A binding for its
@@ -401,8 +444,14 @@ Finite bounds remain valid even when their difference exceeds the numeric range.
 ```tsx
 import { LinearProgress } from "ziran/mui/linear-progress";
 
-<LinearProgress id="upload" label={()=>"Upload"} value={()=>uploaded.value}
-  min={0} max={totalBytes} className="mui-success"/>;
+<LinearProgress
+  id="upload"
+  label={() => "Upload"}
+  value={() => uploaded.value}
+  min={0}
+  max={totalBytes}
+  className="mui-success"
+/>;
 ```
 
 An optional `buffer` binding displays available data behind completed progress.
@@ -415,9 +464,16 @@ range values describe completed progress. Include buffering details in
 normalization as a headless helper.
 
 ```tsx
-<LinearProgress id="playback" label={()=>"Playback"} max={duration}
-  value={()=>played.value} buffer={()=>downloaded.value}
-  valueText={()=>`${played.value} seconds played, ${downloaded.value} seconds buffered`}/>;
+<LinearProgress
+  id="playback"
+  label={() => "Playback"}
+  max={duration}
+  value={() => played.value}
+  buffer={() => downloaded.value}
+  valueText={() =>
+    `${played.value} seconds played, ${downloaded.value} seconds buffered`
+  }
+/>
 ```
 
 Both progress components accept an optional `valueText` binding for meaningful
@@ -438,9 +494,17 @@ Both dimensions also accept bindings, for example `size={()=>diameter.value}`.
 ```tsx
 import { CircularProgress } from "ziran/mui/circular-progress";
 
-<CircularProgress id="export" label={()=>"Export"} value={()=>exported.value}
-  max={fileCount} size={48} thickness={4} track
-  valueText={()=>`${exported.value} of ${fileCount} files`} className="mui-success"/>;
+<CircularProgress
+  id="export"
+  label={() => "Export"}
+  value={() => exported.value}
+  max={fileCount}
+  size={48}
+  thickness={4}
+  track
+  valueText={() => `${exported.value} of ${fileCount} files`}
+  className="mui-success"
+/>;
 ```
 
 Omit `value` for indeterminate progress. Linear progress sweeps a segment across
@@ -449,9 +513,9 @@ and smoothly grows/shrinks its arc. Indeterminate indicators expose no numeric
 range or fabricated percentage. A buffer requires a determinate value.
 
 ```tsx
-<LinearProgress id="loading" label={()=>"Loading"}/>;
-<LinearProgress id="query" label={()=>"Checking"} reverse/>;
-<CircularProgress id="busy" label={()=>"Saving"}/>;
+<LinearProgress id="loading" label={() => "Loading"} />;
+<LinearProgress id="query" label={() => "Checking"} reverse />;
+<CircularProgress id="busy" label={() => "Saving"} />;
 ```
 
 Motion uses the shared UI host's frame scheduling on all three
@@ -474,8 +538,14 @@ signal to keep only one section open. IDs must be unique across the page.
 ```tsx
 import { Accordion } from "ziran/mui/accordion";
 
-<Accordion id="details" label={()=>"Details"} expanded={()=>details.value}
-  onChange={value=>{details.value=value;}}>
+<Accordion
+  id="details"
+  label={() => "Details"}
+  expanded={() => details.value}
+  onChange={(value) => {
+    details.value = value;
+  }}
+>
   <p>More information</p>
 </Accordion>;
 ```
@@ -492,10 +562,19 @@ list and its items.
 ```tsx
 import { Tabs, TabPanel } from "ziran/mui/tabs";
 
-<Tabs id="settings" label={()=>"Settings"}
-  items={()=>[{id:"profile",label:"Profile"},{id:"account",label:"Account"}]}
-  value={()=>section.value} onChange={value=>{section.value=value;}}/>;
-<TabPanel tabs="settings" value="profile" selected={()=>section.value}>
+<Tabs
+  id="settings"
+  label={() => "Settings"}
+  items={() => [
+    { id: "profile", label: "Profile" },
+    { id: "account", label: "Account" }
+  ]}
+  value={() => section.value}
+  onChange={(value) => {
+    section.value = value;
+  }}
+/>;
+<TabPanel tabs="settings" value="profile" selected={() => section.value}>
   <p>Profile settings</p>
 </TabPanel>;
 ```
@@ -512,10 +591,21 @@ call `onSelect` and request closing. Supply stable unique item IDs.
 ```tsx
 import { Menu } from "ziran/mui/menu";
 
-<Menu id="actions" label={()=>"Actions"} open={()=>menuOpen.value}
-  onOpenChange={value=>{menuOpen.value=value;}}
-  items={()=>[{id:"edit",label:"Edit"},{id:"archive",label:"Archive"}]}
-  onSelect={id=>{performAction(id);}}/>;
+<Menu
+  id="actions"
+  label={() => "Actions"}
+  open={() => menuOpen.value}
+  onOpenChange={(value) => {
+    menuOpen.value = value;
+  }}
+  items={() => [
+    { id: "edit", label: "Edit" },
+    { id: "archive", label: "Archive" }
+  ]}
+  onSelect={(id) => {
+    performAction(id);
+  }}
+/>;
 ```
 
 `placement` accepts `bottom-start` (default), `bottom-end`, `top-start` or
@@ -553,10 +643,23 @@ announcements.
 ```tsx
 import { Snackbar } from "ziran/mui/snackbar";
 
-<Snackbar id="saved" open={()=>notice.value!==""} message={()=>notice.value}
-  closeLabel={()=>"Close"} onClose={()=>{notice.value="";}}/>;
-<Snackbar id="offline" open={()=>sync.value==="failed"} autoHideDuration={0}
-  message={()=>"Sync failed"} action={()=>"Retry"} onAction={retry}/>;
+<Snackbar
+  id="saved"
+  open={() => notice.value !== ""}
+  message={() => notice.value}
+  closeLabel={() => "Close"}
+  onClose={() => {
+    notice.value = "";
+  }}
+/>;
+<Snackbar
+  id="offline"
+  open={() => sync.value === "failed"}
+  autoHideDuration={0}
+  message={() => "Sync failed"}
+  action={() => "Retry"}
+  onAction={retry}
+/>;
 ```
 
 Keyboard focus rings are drawn outside controls by `--mui-focus-offset`.
@@ -634,9 +737,18 @@ Import `ziran/mui/settings.css` or the main MUI stylesheet entry. Use semantic
 links for navigation and `button type="button"` for actions:
 
 ```tsx
-<button type="button" className="mui-setting-row" disabled={busy.value} onClick={openSettings}>
-  <span className="mui-setting-content">Device PIN<small className="mui-setting-detail">Off</small></span>
-  <span className="mui-setting-chevron" aria-hidden="true">›</span>
+<button
+  type="button"
+  className="mui-setting-row"
+  disabled={busy.value}
+  onClick={openSettings}
+>
+  <span className="mui-setting-content">
+    Device PIN<small className="mui-setting-detail">Off</small>
+  </span>
+  <span className="mui-setting-chevron" aria-hidden="true">
+    ›
+  </span>
 </button>
 ```
 
