@@ -232,7 +232,8 @@ zx_value mui_snackbar(zx_value props) {
   snackbar_duration(props);
   zx_value context = zxv_record("props", props, "top", zxv_number(0));
   zx_value children = zxv_array();
-  u_push(children, u_node("p", "mui-snackbar-message",
+  /* A div, since apps style their paragraphs and those rules reach toasts. */
+  u_push(children, u_node("div", "mui-snackbar-message",
                           u_bind(snackbar_binding, context, SNACKBAR_MESSAGE, 0)));
   zx_value action = u_node("button", "mui-snackbar-action",
                            u_bind(snackbar_binding, context, SNACKBAR_ACTION, 0));

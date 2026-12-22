@@ -11,7 +11,8 @@
   taps, Escape and Back to the page. Add `closeLabel` and `onAction`, and let a
   toast without `onClose` follow a condition until it is dismissed. The component
   loads its own `snackbar.css`, which keeps both buttons readable on hover. Both
-  buttons are 48px high on every platform.
+  buttons are 48px high on every platform. An app's paragraph rules no longer
+  restyle the message.
 
 - Pin `icons 0da7d4c2`, `react d7d4f17d`, `theme 0eaa15d9`, `ui b7a9c34d`.
 
