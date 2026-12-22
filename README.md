@@ -229,6 +229,9 @@ export default <main className={theme.className} style={theme.style}>
 </main>;
 ```
 
+Buttons, tabs and links that look like buttons show capitals, as in Material UI.
+`typography: {button: {textTransform: "none"}}` keeps labels as written.
+
 The six palette entries accept `#rgb` or `#rrggbb`. Each generates its complete
 light/dark, contrast, container, hover and pressed tokens. Contrast text follows
 Material UI: white at a contrast of at least 3, otherwise `rgba(0, 0, 0, 0.87)`.

@@ -89,10 +89,11 @@
   border-radius: var(--mui-radius-button);
   cursor: pointer;
 }
-/* Material action labels use uppercase without changing the source text. */
+/* Material action labels use uppercase without changing the source text;
+   `typography.button.textTransform` in the theme changes that. */
 :where(.mui)
   :is(button, a):is(.mui-text, .mui-outlined, .mui-filled, .mui-tab, .mui-nav-tab) {
-  text-transform: uppercase;
+  text-transform: var(--mui-button-transform, uppercase);
 }
 :where(.mui) button:enabled:hover {
   background: var(--mui-hover);

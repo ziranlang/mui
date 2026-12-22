@@ -26,6 +26,10 @@ export interface TypographyOptions {
   letterSpacing?: number;
 }
 
+export interface ButtonTypographyOptions extends TypographyOptions {
+  textTransform?: "none" | "uppercase" | "lowercase" | "capitalize";
+}
+
 export interface PaletteOptions {
   primary?: string;
   secondary?: string;
@@ -46,7 +50,7 @@ export interface TypographyVariants {
   subtitle2?: TypographyOptions;
   body1?: TypographyOptions;
   body2?: TypographyOptions;
-  button?: TypographyOptions;
+  button?: ButtonTypographyOptions;
   caption?: TypographyOptions;
   overline?: TypographyOptions;
 }

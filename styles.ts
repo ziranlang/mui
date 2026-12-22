@@ -3,6 +3,7 @@ import "./index";
 
 export { createTheme, spacing } from "./theme";
 export type {
+  ButtonTypographyOptions,
   PaletteName,
   PaletteOptions,
   Theme,

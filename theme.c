@@ -82,6 +82,14 @@ zx_value mui_theme(zx_value options) {
         m_named_token(&style, name, zxv_to_string(n));
       }
     }
+    zx_value transform = u_get(type, "textTransform");
+    if (i == 10 && !u_is_undefined(transform)) {
+      if (!u_is(transform, "none") && !u_is(transform, "uppercase") &&
+          !u_is(transform, "lowercase") && !u_is(transform, "capitalize")) {
+        return zxv_undefined();
+      }
+      m_named_token(&style, zxv_string("button-transform"), transform);
+    }
   }
   zx_value result = zxv_object();
   const char *density = u_is(u_get(options, "density"), "compact") ? " mui-compact"
