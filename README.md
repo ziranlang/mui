@@ -14,7 +14,7 @@ Headless programs can use the color and theme helpers without importing styles,
 icons or a UI host. Components import only the resources they use.
 
 ```tsx
-import "../../modules/mui";
+import "ziran/mui/styles";
 
 export default <main className="mui">
   <section className="mui-card">
@@ -205,12 +205,12 @@ JSX styling shortcuts enter this same cascade, with the explicit `style` string
 last, independently of JSX attribute order. CSS layers and other cascade origins
 are not implemented by the native engine.
 
-`createTheme` generates the same tokens as plain data. Import it separately from
-the styles, so headless code does not acquire a UI dependency:
+`createTheme` generates the same tokens as plain data. Like `@mui/material/styles`,
+`ziran/mui/styles` exports it; that entry also includes the CSS. Headless code
+imports `ziran/mui/theme` instead, which has no UI dependency:
 
 ```tsx
-import "../../modules/mui";
-import { createTheme, spacing } from "../../modules/mui/theme";
+import { createTheme, spacing } from "ziran/mui/styles";
 
 const theme = createTheme({
   mode: "dark",
@@ -321,7 +321,7 @@ Native checkbox selectors support `:indeterminate`; the radio-group and native
 HTML progress meanings of that selector remain unimplemented.
 
 ```tsx
-import { Checkbox } from "../../modules/mui/checkbox";
+import { Checkbox } from "ziran/mui/checkbox";
 
 <Checkbox id="all" label={()=>"All tasks"}
   checked={()=>first.value && second.value}
@@ -339,7 +339,7 @@ whole group. The group ID supplies its form name unless `name` is specified.
 remain separate, incomplete HTML features.
 
 ```tsx
-import { RadioGroup } from "../../modules/mui/radio-group";
+import { RadioGroup } from "ziran/mui/radio-group";
 
 <RadioGroup id="frequency" label={()=>"Frequency"} row value={()=>frequency.value}
   items={()=>[{id:"daily",label:"Daily"},{id:"weekly",label:"Weekly"}]}
@@ -362,7 +362,7 @@ Android's numeric RangeInfo is limited to its float range; accessible value text
 and increment/decrement remain available for larger finite double values.
 
 ```tsx
-import { Slider } from "../../modules/mui/slider";
+import { Slider } from "ziran/mui/slider";
 
 const volume = signal("37.5");
 <Slider id="volume" label={()=>"Volume"} value={()=>volume.value}
@@ -383,7 +383,7 @@ multi-thumb sliders, marks and floating value labels remain unimplemented.
 
 ```tsx
 import { signal } from "ziran";
-import { Switch } from "../../modules/mui/switch";
+import { Switch } from "ziran/mui/switch";
 
 const enabled = signal(false);
 <Switch id="sync" label={()=>"Automatic sync"}
@@ -399,7 +399,7 @@ in the shared flex layout and accessible value text.
 Finite bounds remain valid even when their difference exceeds the numeric range.
 
 ```tsx
-import { LinearProgress } from "../../modules/mui/linear-progress";
+import { LinearProgress } from "ziran/mui/linear-progress";
 
 <LinearProgress id="upload" label={()=>"Upload"} value={()=>uploaded.value}
   min={0} max={totalBytes} className="mui-success"/>;
@@ -436,7 +436,7 @@ Both dimensions also accept bindings, for example `size={()=>diameter.value}`.
 `circularProgressPath` is a pure helper in `mui/progress`.
 
 ```tsx
-import { CircularProgress } from "../../modules/mui/circular-progress";
+import { CircularProgress } from "ziran/mui/circular-progress";
 
 <CircularProgress id="export" label={()=>"Export"} value={()=>exported.value}
   max={fileCount} size={48} thickness={4} track
@@ -472,7 +472,7 @@ layout, focus navigation and the accessibility tree. The app can use a shared
 signal to keep only one section open. IDs must be unique across the page.
 
 ```tsx
-import { Accordion } from "../../modules/mui/accordion";
+import { Accordion } from "ziran/mui/accordion";
 
 <Accordion id="details" label={()=>"Details"} expanded={()=>details.value}
   onChange={value=>{details.value=value;}}>
@@ -490,7 +490,7 @@ focus and accessibility. Use stable, unique IDs without whitespace for both the
 list and its items.
 
 ```tsx
-import { Tabs, TabPanel } from "../../modules/mui/tabs";
+import { Tabs, TabPanel } from "ziran/mui/tabs";
 
 <Tabs id="settings" label={()=>"Settings"}
   items={()=>[{id:"profile",label:"Profile"},{id:"account",label:"Account"}]}
@@ -510,7 +510,7 @@ it and still reach the pressed control. Action, checkbox and radio selections
 call `onSelect` and request closing. Supply stable unique item IDs.
 
 ```tsx
-import { Menu } from "../../modules/mui/menu";
+import { Menu } from "ziran/mui/menu";
 
 <Menu id="actions" label={()=>"Actions"} open={()=>menuOpen.value}
   onOpenChange={value=>{menuOpen.value=value;}}
@@ -551,7 +551,7 @@ each toast its own `id`, which keeps its timer across renders. The optional
 announcements.
 
 ```tsx
-import { Snackbar } from "../../modules/mui/snackbar";
+import { Snackbar } from "ziran/mui/snackbar";
 
 <Snackbar id="saved" open={()=>notice.value!==""} message={()=>notice.value}
   closeLabel={()=>"Close"} onClose={()=>{notice.value="";}}/>;

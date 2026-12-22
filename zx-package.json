@@ -56,6 +56,10 @@
       "source": "snackbar.tsx",
       "kind": "library"
     },
+    "styles": {
+      "source": "styles.ts",
+      "kind": "library"
+    },
     "switch": {
       "source": "switch.tsx",
       "kind": "library"
