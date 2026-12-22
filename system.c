@@ -1,4 +1,5 @@
 #include "mui.h"
+#include <math.h>
 
 static zx_value font_family(zx_value value) {
   if (!zxv_is_string(value)) {
@@ -158,7 +159,7 @@ static zx_value result_theme(zx_value result, zx_value options) {
              : zxv_undefined();
 }
 
-enum { SYSTEM_FRAME, SYSTEM_READY, SYSTEM_CLASS, SYSTEM_STYLE };
+enum { SYSTEM_FRAME, SYSTEM_READY, SYSTEM_CLASS, SYSTEM_STYLE, SYSTEM_DUE };
 
 static zx_value system_binding(zx_value capture, zx_value arguments) {
   zx_value context = u_at(capture, 0);
@@ -172,7 +173,17 @@ static zx_value system_binding(zx_value capture, zx_value arguments) {
                ? zxv_string(op == SYSTEM_CLASS ? "mui" : "visibility:hidden")
                : u_get(theme, op == SYSTEM_CLASS ? "className" : "style");
   }
-  double time = u_at_number(arguments, 0), last = u_num(context, "last");
+  double last = u_num(context, "last");
+  if (op == SYSTEM_DUE) {
+    if (last < 0 || u_num(context, "seen") != last) {
+      return zxv_number(last < 0 ? 0
+                                 : last + 250); /* That frame came too soon to look. */
+    }
+    return zxv_number(zxv_truth(zxv_call0(u_get(context, "wakes"))) ? INFINITY
+                                                                    : last + 1000);
+  }
+  double time = u_at_number(arguments, 0);
+  u_number(context, "seen", time);
   if (last >= 0 && time - last < 250 && time >= last) {
     return zxv_boolean(0);
   }
@@ -197,7 +208,7 @@ zx_value mui_from_system_theme(zx_value system, zx_value options) {
   return from_system(system, m_default(options, zxv_object()));
 }
 
-zx_value mui_system_theme(zx_value options, zx_value read) {
+zx_value mui_system_theme(zx_value options, zx_value read, zx_value wakes) {
   if (!u_is_function(read)) {
     mui_error("mui.systemTheme requires options and a theme provider");
   }
@@ -209,6 +220,7 @@ zx_value mui_system_theme(zx_value options, zx_value read) {
   u_set(theme, "value", result_theme(initial, options));
   u_set(context, "options", options);
   u_set(context, "read", read);
+  u_set(context, "wakes", wakes);
   u_set(context, "result", result);
   u_set(context, "theme", theme);
   u_set(context, "previous", zxv_json_stringify(initial));
@@ -216,8 +228,8 @@ zx_value mui_system_theme(zx_value options, zx_value read) {
   report_error(initial);
   u_set(output, "result", result);
   u_set(output, "theme", theme);
-  const char *keys[] = {"frame", "ready", "className", "style"};
-  for (int i = 0; i < 4; i++) {
+  const char *keys[] = {"frame", "ready", "className", "style", "due"};
+  for (int i = 0; i < 5; i++) {
     u_set(output, keys[i], u_bind(system_binding, context, SYSTEM_FRAME + i, 0));
   }
   return output;

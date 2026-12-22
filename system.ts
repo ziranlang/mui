@@ -2,7 +2,7 @@ import { mui_from_system_theme, mui_system_theme } from "./system.c";
 import "./colors.c";
 import "./theme.c";
 
-import { readSystemTheme } from "../theme/system";
+import { readSystemTheme, systemThemeWakes } from "../theme/system";
 
 import type { SystemTheme, SystemThemeResult } from "../theme/types";
 
@@ -17,6 +17,8 @@ export interface SystemThemeController {
   result: { value: SystemThemeResult };
   theme: { value: Theme | undefined };
   frame: (time: number) => boolean;
+  /** The time by which frame() must run again. A changed theme can wake the window. */
+  due: () => number;
   ready: () => boolean;
   className: () => string;
   style: () => string;
@@ -24,9 +26,10 @@ export interface SystemThemeController {
 
 const create = mui_system_theme as (
   options: ThemeOptions,
-  read: () => SystemThemeResult
+  read: () => SystemThemeResult,
+  wakes: () => boolean
 ) => SystemThemeController;
 
 export function systemTheme(options: ThemeOptions = {}): SystemThemeController {
-  return create(options, readSystemTheme);
+  return create(options, readSystemTheme, systemThemeWakes);
 }
