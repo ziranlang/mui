@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Every button variant has the same border and size; a focused field keeps its size. Paddings are 1px smaller to make room for the border.
 - A carousel with new content shows its visible slide first; the hidden neighbors follow one frame later.
 - Filled buttons keep their color on Linux: error is red instead of the accent. Dark themes use the same text colors as Material UI.
 - Text on a color is white from a contrast of 3, as in Material UI; it was black on the teal accent.

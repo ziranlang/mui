@@ -27,8 +27,8 @@
   --mui-radius-pill: 24px;
   --mui-radius-button: 24px;
   --mui-control-height: 40px;
-  --mui-control-padding: 8px 16px;
-  --mui-field-padding: 10px 12px;
+  --mui-control-padding: 7px 15px;
+  --mui-field-padding: 9px 11px;
   --mui-item-padding: 12px 16px;
   --mui-focus-width: 2px;
   --mui-focus-offset: 2px;
@@ -74,14 +74,14 @@
 }
 .mui-compact {
   --mui-control-height: 32px;
-  --mui-control-padding: 4px 12px;
-  --mui-field-padding: 6px 10px;
+  --mui-control-padding: 3px 11px;
+  --mui-field-padding: 5px 9px;
   --mui-item-padding: 8px 12px;
 }
 .mui-comfortable {
   --mui-control-height: 48px;
-  --mui-control-padding: 12px 20px;
-  --mui-field-padding: 14px 16px;
+  --mui-control-padding: 11px 19px;
+  --mui-field-padding: 13px 15px;
   --mui-item-padding: 16px 20px;
 }
 :where(.mui),

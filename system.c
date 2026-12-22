@@ -68,8 +68,12 @@ static zx_value from_system(zx_value system, zx_value options) {
                                 "fieldPaddingX"};
   const char *padding_tokens[] = {"platform-button-padding", "platform-field-padding"};
   for (size_t i = 0; i < 2; i++) {
-    zx_value padding = m_add(zxv_to_string(u_get(m, padding_keys[i * 2])), "px ");
-    padding = m_add(m_join(padding, u_get(m, padding_keys[i * 2 + 1])), "px");
+    /* The theme's own padding reaches to the edge, over the 1px border. */
+    double vertical = u_num(m, padding_keys[i * 2]) - 1,
+           horizontal = u_num(m, padding_keys[i * 2 + 1]) - 1;
+    zx_value padding =
+        m_add(zxv_to_string(zxv_number(vertical > 0 ? vertical : 0)), "px ");
+    padding = m_add(m_join(padding, zxv_number(horizontal > 0 ? horizontal : 0)), "px");
     m_token(&style, padding_tokens[i], padding);
   }
   if (platform_colors) {

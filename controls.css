@@ -72,6 +72,7 @@
   --mui-on-tone-container: currentColor;
 }
 
+/* Every variant has the same border, so that all have the same size. */
 :where(.mui) button {
   min-width: 64px;
   min-height: var(--mui-control-height);
@@ -103,10 +104,11 @@
 :where(.mui) button.mui-filled {
   background: var(--mui-tone);
   color: var(--mui-on-tone);
-  border: 0px solid var(--mui-tone);
+  border-color: transparent;
   box-shadow: var(--mui-elevation-2);
 }
 :where(.mui) button.mui-filled:enabled:hover {
+  border-color: transparent;
   background: var(--mui-tone-hover);
   box-shadow: var(--mui-elevation-4);
 }
@@ -128,9 +130,10 @@
 :where(.mui) button.mui-text {
   background: transparent;
   color: var(--mui-tone-ink);
-  border: 0px solid var(--mui-tone);
+  border-color: transparent;
 }
 :where(.mui) button.mui-text:enabled:hover {
+  border-color: transparent;
   background: var(--mui-tone-container);
 }
 :where(.mui) button.mui-text:enabled:active {
@@ -139,9 +142,10 @@
 :where(.mui) button.mui-tonal {
   background: var(--mui-tone-container);
   color: var(--mui-on-tone-container);
-  border: 0px solid var(--mui-tone);
+  border-color: transparent;
 }
 :where(.mui) button.mui-tonal:enabled:hover {
+  border-color: transparent;
   background: var(--mui-selected);
 }
 :where(.mui) button.mui-tonal:enabled:active {
@@ -158,12 +162,12 @@
 }
 :where(.mui) button.mui-small {
   min-height: 32px;
-  padding: 4px 10px;
+  padding: 3px 9px;
   font-size: var(--mui-font-13);
 }
 :where(.mui) button.mui-large {
   min-height: 48px;
-  padding: 12px 22px;
+  padding: 11px 21px;
   font-size: var(--mui-font-15);
 }
 :where(.mui) input,
@@ -198,7 +202,7 @@
 :where(.mui) input:focus,
 :where(.mui) textarea:focus,
 :where(.mui) select:focus {
-  border: 2px solid var(--mui-tone);
+  border-color: var(--mui-tone);
 }
 :where(.mui) .mui-field-filled {
   background: var(--mui-surface-container);
