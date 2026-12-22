@@ -1,1 +1,0 @@
-export declare const CircularProgress: (arg0: { "className"?: string; "valueText"?: () => string; "track"?: boolean; "thickness"?: number | (() => number); "size"?: number | (() => number); "max"?: number; "min"?: number; "value"?: () => number; "label": () => string; "id": string; }) => import("ziran").Element;

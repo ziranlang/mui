@@ -1,1 +1,0 @@
-export declare const Slider: (arg0: { "valueText"?: () => string; "className"?: string; "name"?: string; "step"?: number | "any"; "max"?: number; "min"?: number; "disabled"?: () => boolean; "onCommit"?: (arg0: string) => void; "onChange": (arg0: string) => void; "value": () => string | number; "label": () => string; "id": string; }) => import("ziran").Element;

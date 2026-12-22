@@ -1,2 +1,0 @@
-export declare const RadioGroup: (arg0: { "className"?: string; "name"?: string; "row"?: boolean; "required"?: boolean; "disabled"?: () => boolean; "onChange": (arg0: string) => void; "value": () => string; "items": () => Array<{ "disabled"?: boolean; "label": string; "id": string; }>; "label": () => string; "id": string; }) => import("ziran").Element;
-export type RadioOption = { "disabled"?: boolean; "label": string; "id": string; };

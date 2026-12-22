@@ -1,1 +1,0 @@
-export declare const Snackbar: (arg0: { "action"?: () => string; "autoHideDuration"?: number; "onClose": () => void; "message": () => string; "open": () => boolean; "id": string; }) => import("ziran").Element;

@@ -1,1 +1,0 @@
-export declare const LinearProgress: (arg0: { "onFrame"?: (arg0: number) => boolean | void | { "bindings": true; }; "className"?: string; "valueText"?: () => string; "reverse"?: boolean; "buffer"?: () => number; "max"?: number; "min"?: number; "value"?: () => number; "label": () => string; "id": string; }) => import("ziran").Element;
