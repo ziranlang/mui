@@ -1,0 +1,1 @@
+export declare const Checkbox: (arg0: { "className"?: string; "value"?: string; "name"?: string; "onChange"?: (arg0: boolean) => void; "required"?: boolean; "disabled"?: () => boolean; "indeterminate"?: () => boolean; "defaultChecked"?: boolean; "checked"?: () => boolean; "label": () => string; "id": string; }) => import("ziran").Element;

@@ -1,0 +1,1 @@
+export declare const Accordion: (arg0: { "children"?: unknown; "disabled"?: () => boolean; "onChange": (arg0: boolean) => void; "expanded": () => boolean; "label": () => string; "id": string; }) => import("ziran").Element;

@@ -24,9 +24,9 @@
   appearance: none;
   flex-shrink: 0;
   width: auto;
-  height: 48px;
-  min-width: 48px;
-  min-height: 48px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   margin: 0;
   padding: 0 8px;
   border: none;
@@ -40,7 +40,7 @@
   align-items: center;
   justify-content: center;
   align-self: flex-start;
-  width: 48px;
+  width: 40px;
   padding: 0;
 }
 .mui-snackbar.ziran-popover .mui-snackbar-action:hover,
@@ -48,4 +48,10 @@
 .mui-snackbar.ziran-popover .mui-snackbar-action:active,
 .mui-snackbar.ziran-popover .mui-snackbar-close:active {
   background: rgba(128, 128, 128, 0.35);
+}
+.mui-platform-android .mui-snackbar.ziran-popover .mui-snackbar-action,
+.mui-platform-android .mui-snackbar.ziran-popover .mui-snackbar-close {
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
 }
