@@ -64,7 +64,7 @@
   border: none;
   border-radius: var(--mui-radius);
   background: transparent;
-  color: var(--mui-primary-main);
+  color: var(--mui-primary-ink, var(--mui-primary-main));
   box-shadow: none;
 }
 .mui-field button.mui-field-toggle:enabled:hover {

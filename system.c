@@ -124,6 +124,8 @@ static zx_value from_system(zx_value system, zx_value options) {
     m_token(&style, "primary-light", mui_mix_color(accent, text, 0.15));
     m_token(&style, "primary-dark", mui_mix_color(accent, text, 0.08));
     m_token(&style, "primary-contrast", on_accent);
+    zx_value ink = u_get(c, "accentInk");
+    m_token(&style, "primary-ink", u_is_undefined(ink) ? accent : ink);
     m_token(&style, "primary-hover", mui_mix_color(accent, text, 0.08));
     m_token(&style, "primary-pressed", mui_mix_color(accent, text, 0.16));
     m_token(&style, "primary-container", u_get(c, "selection"));

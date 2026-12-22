@@ -24,7 +24,7 @@
   background: var(--mui-tone-container);
 }
 :where(.mui) button.mui-tab:enabled:hover {
-  color: var(--mui-tone);
+  color: var(--mui-tone-ink);
   background: var(--mui-hover);
 }
 :where(.mui) button.mui-tab:disabled {
@@ -51,7 +51,7 @@
 }
 :where(.mui) button.mui-menu-item[aria-selected="true"] {
   background: var(--mui-selected);
-  color: var(--mui-tone);
+  color: var(--mui-on-selected);
 }
 :where(.mui) button.mui-menu-item:enabled:hover {
   background: var(--mui-hover);
@@ -110,7 +110,7 @@
 }
 :where(.mui) button.mui-menu-item[aria-checked="true"] {
   background: var(--mui-selected);
-  color: var(--mui-tone);
+  color: var(--mui-on-selected);
 }
 :where(.mui) button.mui-menu-item[aria-disabled="true"] {
   color: var(--mui-text-disabled);

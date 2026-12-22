@@ -103,11 +103,11 @@
   font-size: var(--mui-font-size);
 }
 :where(.mui) a {
-  color: var(--mui-primary-main);
+  color: var(--mui-primary-ink, var(--mui-primary-main));
   cursor: pointer;
 }
 :where(.mui) a:hover {
-  color: var(--mui-primary-dark);
+  color: var(--mui-primary-ink, var(--mui-primary-dark));
 }
 
 :where(.mui) ::selection {

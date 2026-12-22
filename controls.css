@@ -1,6 +1,7 @@
 /* Semantic tone classes also theme buttons, chips and alerts. */
 :where(.mui) {
   --mui-tone: var(--mui-primary-main);
+  --mui-tone-ink: var(--mui-primary-ink, var(--mui-primary-main));
   --mui-on-tone: var(--mui-primary-contrast);
   --mui-tone-hover: var(--mui-primary-hover);
   --mui-tone-pressed: var(--mui-primary-pressed);
@@ -9,6 +10,7 @@
 }
 .mui-primary {
   --mui-tone: var(--mui-primary-main);
+  --mui-tone-ink: var(--mui-primary-ink, var(--mui-primary-main));
   --mui-on-tone: var(--mui-primary-contrast);
   --mui-tone-hover: var(--mui-primary-hover);
   --mui-tone-pressed: var(--mui-primary-pressed);
@@ -17,6 +19,7 @@
 }
 .mui-secondary {
   --mui-tone: var(--mui-secondary-main);
+  --mui-tone-ink: var(--mui-secondary-main);
   --mui-on-tone: var(--mui-secondary-contrast);
   --mui-tone-hover: var(--mui-secondary-hover);
   --mui-tone-pressed: var(--mui-secondary-pressed);
@@ -25,6 +28,7 @@
 }
 .mui-error {
   --mui-tone: var(--mui-error-main);
+  --mui-tone-ink: var(--mui-error-main);
   --mui-on-tone: var(--mui-error-contrast);
   --mui-tone-hover: var(--mui-error-hover);
   --mui-tone-pressed: var(--mui-error-pressed);
@@ -33,6 +37,7 @@
 }
 .mui-warning {
   --mui-tone: var(--mui-warning-main);
+  --mui-tone-ink: var(--mui-warning-main);
   --mui-on-tone: var(--mui-warning-contrast);
   --mui-tone-hover: var(--mui-warning-hover);
   --mui-tone-pressed: var(--mui-warning-pressed);
@@ -41,6 +46,7 @@
 }
 .mui-info {
   --mui-tone: var(--mui-info-main);
+  --mui-tone-ink: var(--mui-info-main);
   --mui-on-tone: var(--mui-info-contrast);
   --mui-tone-hover: var(--mui-info-hover);
   --mui-tone-pressed: var(--mui-info-pressed);
@@ -49,6 +55,7 @@
 }
 .mui-success {
   --mui-tone: var(--mui-success-main);
+  --mui-tone-ink: var(--mui-success-main);
   --mui-on-tone: var(--mui-success-contrast);
   --mui-tone-hover: var(--mui-success-hover);
   --mui-tone-pressed: var(--mui-success-pressed);
@@ -57,6 +64,7 @@
 }
 .mui-inherit {
   --mui-tone: currentColor;
+  --mui-tone-ink: currentColor;
   --mui-on-tone: var(--mui-surface);
   --mui-tone-hover: currentColor;
   --mui-tone-pressed: currentColor;
@@ -75,7 +83,7 @@
   line-height: var(--mui-button-line-height);
   letter-spacing: var(--mui-button-letter-spacing);
   background: var(--mui-surface-container);
-  color: var(--mui-tone);
+  color: var(--mui-tone-ink);
   border: 1px solid var(--mui-divider);
   border-radius: var(--mui-radius-button);
   cursor: pointer;
@@ -108,8 +116,8 @@
 }
 :where(.mui) button.mui-outlined {
   background: transparent;
-  color: var(--mui-tone);
-  border: 1px solid var(--mui-tone);
+  color: var(--mui-tone-ink);
+  border: 1px solid var(--mui-tone-ink);
 }
 :where(.mui) button.mui-outlined:enabled:hover {
   background: var(--mui-tone-container);
@@ -119,7 +127,7 @@
 }
 :where(.mui) button.mui-text {
   background: transparent;
-  color: var(--mui-tone);
+  color: var(--mui-tone-ink);
   border: 0px solid var(--mui-tone);
 }
 :where(.mui) button.mui-text:enabled:hover {
@@ -201,6 +209,7 @@
 :where(.mui) .mui-field-error,
 :where(.mui) [aria-invalid="true"] {
   --mui-tone: var(--mui-error-main);
+  --mui-tone-ink: var(--mui-error-main);
 }
 :where(.mui) input[aria-invalid="true"],
 :where(.mui) textarea[aria-invalid="true"],

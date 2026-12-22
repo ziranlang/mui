@@ -21,7 +21,7 @@
 }
 .mui-setting-row:enabled:hover,
 a.mui-setting-row:hover {
-  color: var(--mui-primary-main);
+  color: var(--mui-primary-ink, var(--mui-primary-main));
   background: var(--mui-hover);
 }
 .mui-setting-row:disabled,

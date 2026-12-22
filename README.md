@@ -256,6 +256,11 @@ negative factors and returns CSS shorthand; an invalid factor returns `""`.
 }
 ```
 
+`--mui-primary-main` fills controls. Text and icons in the primary color use
+`--mui-primary-ink` when it is set and `--mui-primary-main` otherwise. System
+themes set it to a readable color, so a scope that replaces their
+`--mui-primary-main` should set both.
+
 ## Component styling
 
 These are styles for semantic elements and the existing UI modules. Behavior,

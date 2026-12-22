@@ -36,7 +36,7 @@
   border: none;
   border-color: var(--mui-tone-container);
   background: transparent;
-  color: var(--mui-tone);
+  color: var(--mui-tone-ink);
   accent-color: var(--mui-tone);
   cursor: pointer;
 }
@@ -64,7 +64,7 @@
   gap: 4px;
 }
 .mui-form-control:focus-within label {
-  color: var(--mui-tone);
+  color: var(--mui-tone-ink);
 }
 .mui-form-control.mui-field-error label {
   color: var(--mui-error-main);

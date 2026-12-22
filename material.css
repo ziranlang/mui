@@ -116,7 +116,7 @@
   flex-direction: column;
 }
 .mui-link {
-  color: var(--mui-primary-main);
+  color: var(--mui-primary-ink, var(--mui-primary-main));
 }
 .mui-link.mui-underline-never,
 .mui-link.mui-underline-hover {
@@ -707,7 +707,7 @@
   font-size: 12px;
 }
 .mui-current-step {
-  color: var(--mui-primary-main);
+  color: var(--mui-primary-ink, var(--mui-primary-main));
 }
 .mui-step-content {
   margin-left: 12px;
@@ -757,7 +757,7 @@
 }
 .mui-progress-line,
 .mui-progress-ring {
-  color: var(--mui-primary-main);
+  color: var(--mui-primary-ink, var(--mui-primary-main));
   display: inline-block;
 }
 .mui-ring-static {

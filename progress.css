@@ -23,5 +23,5 @@
   background: var(--mui-tone-container);
 }
 .mui-circular-progress {
-  color: var(--mui-tone);
+  color: var(--mui-tone-ink);
 }
