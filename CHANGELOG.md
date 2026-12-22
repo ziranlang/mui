@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Paint the selection background behind pressed buttons on Linux. The desktop
+  theme's button face covered it, so a pressed icon button lost its icon in light
+  themes.
+
 - Show `Snackbar` as a toast at the top right with an always visible × button.
   Open toasts stack without covering each other, stay above dialogs and leave
   taps, Escape and Back to the page. Add `closeLabel` and `onAction`, and let a

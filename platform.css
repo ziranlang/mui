@@ -48,13 +48,18 @@
 .mui-platform-gtk button.mui-nav-tab,
 .mui-platform-gtk button.mui-menu-item,
 .mui-platform-gtk button.mui-switch,
+.mui-platform-gtk button:enabled[aria-pressed="true"],
 .mui-platform-gtk input[type="range"] {
   appearance: none;
+}
+:where(.mui-platform-gtk) button:where([aria-pressed="true"]) {
+  border-radius: var(--mui-radius-card);
 }
 .mui-platform-gtk button.mui-tab:focus-visible,
 .mui-platform-gtk button.mui-nav-tab:focus-visible,
 .mui-platform-gtk button.mui-menu-item:focus-visible,
 .mui-platform-gtk button.mui-switch:focus-visible,
+.mui-platform-gtk button:enabled[aria-pressed="true"]:focus-visible,
 .mui-platform-gtk input[type="range"]:focus-visible {
   outline: var(--mui-focus-width) solid var(--mui-tone);
 }
