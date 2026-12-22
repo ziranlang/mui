@@ -16,6 +16,8 @@ enum {
 
 static const double snackbar_max_width = 400;
 static const double snackbar_gap = 8;
+/* The height of a phone top bar with its 44 px buttons. */
+static const double snackbar_top_bar = 72;
 /* A toast that misses its own deadline by this much was not on screen. */
 static const double snackbar_absent = 1000;
 
@@ -97,9 +99,17 @@ static double snackbar_width(void) {
   return u_max(1, u_min(snackbar_max_width, width));
 }
 
+/* Narrow windows keep their top bar, with its back and session buttons, free:
+ * the first toast starts below it. Wider windows have room beside the bar. */
+static double snackbar_start(void) {
+  return u_num(zxv_viewport(), "width") < 600
+             ? snackbar_top_bar + snackbar_margin()
+             : snackbar_margin();
+}
+
 static double snackbar_top(zx_value id) {
   zx_value records = snackbar_records();
-  double top = snackbar_margin();
+  double top = snackbar_start();
   for (size_t i = 0; i < u_length(records); i++) {
     zx_value record = u_at(records, i);
     if (zxv_equal(u_get(record, "id"), id)) {
