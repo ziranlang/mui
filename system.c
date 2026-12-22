@@ -178,6 +178,9 @@ static zx_value system_binding(zx_value capture, zx_value arguments) {
   }
   u_number(context, "last", time);
   zx_value next = zxv_call0(u_get(context, "read"));
+  if (zxv_equal(next, u_get(u_get(context, "result"), "value"))) {
+    return zxv_boolean(0);
+  }
   zx_value serialized = zxv_json_stringify(next);
   if (zxv_equal(serialized, u_get(context, "previous"))) {
     return zxv_boolean(0);
