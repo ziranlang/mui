@@ -20,6 +20,6 @@ check(contrastText("teal"), "", "invalid color");
 for (const mode of [false, true]) {
   const palette = createPalette("#008678", mode)!;
   check(palette.contrast, "#ffffff", "palette contrast");
-  check(palette.onContainer, mode ? "#ffffff" : dark, "text on the container");
+  check(palette.onContainer, mode ? "#ffffff" : "#1d1f1f", "text on the container");
 }
 console.log("PASS Material UI contrast text");

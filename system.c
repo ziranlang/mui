@@ -120,7 +120,7 @@ static zx_value from_system(zx_value system, zx_value options) {
       (!zxv_truth(palette) || u_is_undefined(u_get(palette, "primary")))) {
     zx_value accent = u_get(c, "accent"), text = u_get(c, "accentText");
     zx_value on_accent =
-        mui_contrast_ratio(accent, text) >= 3 ? text : mui_contrast_text(accent);
+        mui_contrast_ratio(accent, text) >= 3 ? text : mui_text_on(accent);
     m_token(&style, "primary-main", accent);
     m_token(&style, "primary-light", mui_mix_color(accent, text, 0.15));
     m_token(&style, "primary-dark", mui_mix_color(accent, text, 0.08));
@@ -135,6 +135,9 @@ static zx_value from_system(zx_value system, zx_value options) {
   zx_value result = zxv_object();
   zx_value class_name = m_join(m_add(u_get(base, "className"), " mui-platform-"),
                                u_get(system, "source"));
+  if (zxv_truth(palette) && !u_is_undefined(u_get(palette, "primary"))) {
+    class_name = m_add(class_name, " mui-own-primary");
+  }
   if (contrast) {
     class_name = m_add(class_name, " mui-high-contrast");
   }

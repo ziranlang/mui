@@ -84,12 +84,20 @@ zx_value mui_contrast_text(zx_value color) {
                                                : zxv_string("rgba(0, 0, 0, 0.87)");
 }
 
+/* The contrast text as it looks on its color. Native text has no transparency. */
+zx_value mui_text_on(zx_value color) {
+  zx_value text = mui_contrast_text(color);
+  return u_is(text, "rgba(0, 0, 0, 0.87)")
+             ? mui_mix_color(color, zxv_string("#000000"), 0.87)
+             : text;
+}
+
 zx_value mui_palette(zx_value value, int dark) {
   zx_value main = mui_normalize_color(value);
   if (!u_length(main)) {
     return zxv_undefined();
   }
-  zx_value contrast = mui_contrast_text(main);
+  zx_value contrast = mui_text_on(main);
   zx_value away = zxv_string(u_is(contrast, "#ffffff") ? "#000000" : "#ffffff");
   zx_value container =
       mui_mix_color(main, zxv_string(dark ? "#121212" : "#ffffff"), dark ? 0.75 : 0.88);
@@ -99,7 +107,7 @@ zx_value mui_palette(zx_value value, int dark) {
   u_set(result, "dark", mui_mix_color(main, zxv_string("#000000"), 0.3));
   u_set(result, "contrast", contrast);
   u_set(result, "container", container);
-  u_set(result, "onContainer", mui_contrast_text(container));
+  u_set(result, "onContainer", mui_text_on(container));
   u_set(result, "hover", mui_mix_color(main, away, 0.12));
   u_set(result, "pressed", mui_mix_color(main, away, 0.24));
   return result;

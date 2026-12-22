@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Filled buttons keep their color on Linux: error is red instead of the accent. Dark themes use the same text colors as Material UI.
 - Text on a color is white from a contrast of 3, as in Material UI; it was black on the teal accent.
 - `systemTheme().due()` tells when `frame()` must run again, so an idle window can sleep.
 - Import the theme CSS with `createTheme` and `spacing` from `ziran/mui/styles`.

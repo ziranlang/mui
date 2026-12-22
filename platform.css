@@ -40,6 +40,24 @@
   appearance: -ziran-primary-button;
   color: var(--mui-primary-contrast);
 }
+/* The theme only draws the accent color. Material draws every other one. */
+.mui-platform-gtk.mui-own-primary button.mui-filled,
+.mui-platform-gtk button.mui-filled[style*="--mui-tone:"],
+.mui-platform-gtk
+  button.mui-filled:is(
+    .mui-secondary,
+    .mui-error,
+    .mui-warning,
+    .mui-info,
+    .mui-success
+  ) {
+  appearance: none;
+  border-radius: 5px;
+  color: var(--mui-on-tone);
+}
+.mui-platform-gtk button.mui-filled:disabled {
+  color: var(--mui-text-disabled);
+}
 .mui-platform-gtk button.mui-text,
 .mui-platform-gtk button.mui-icon-button {
   appearance: -ziran-flat-button;

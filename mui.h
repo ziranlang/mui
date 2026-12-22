@@ -63,6 +63,7 @@ static inline void m_pixels_token(zx_value *style, const char *name, double valu
 zx_value mui_palette(zx_value value, int dark);
 zx_value mui_mix_color(zx_value a, zx_value b, double amount);
 double mui_contrast_ratio(zx_value a, zx_value b);
+zx_value mui_text_on(zx_value color);
 zx_value mui_contrast_text(zx_value color);
 zx_value mui_theme(zx_value options);
 zx_value mui_menu(zx_value props, zx_value render_popover);

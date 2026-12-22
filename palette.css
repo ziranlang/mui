@@ -46,7 +46,7 @@
   --mui-warning-main: #ed6c02;
   --mui-warning-light: #ff9800;
   --mui-warning-dark: #e65100;
-  --mui-warning-contrast: #1f1600;
+  --mui-warning-contrast: #ffffff;
   --mui-warning-container: #fff3e0;
   --mui-warning-on-container: #663c00;
   --mui-warning-hover: #df6602;
@@ -90,7 +90,7 @@
   --mui-primary-main: #90caf9;
   --mui-primary-light: #c6e5ff;
   --mui-primary-dark: #42a5f5;
-  --mui-primary-contrast: #082d4a;
+  --mui-primary-contrast: #131a20;
   --mui-primary-container: #19374e;
   --mui-primary-on-container: #c6e5ff;
   --mui-primary-hover: #a2d3fa;
@@ -98,7 +98,7 @@
   --mui-secondary-main: #ce93d8;
   --mui-secondary-light: #e1bee7;
   --mui-secondary-dark: #ab47bc;
-  --mui-secondary-contrast: #35133b;
+  --mui-secondary-contrast: #1b131c;
   --mui-secondary-container: #3c2442;
   --mui-secondary-on-container: #edc9f3;
   --mui-secondary-hover: #d7a5df;
@@ -106,7 +106,7 @@
   --mui-error-main: #f44336;
   --mui-error-light: #e57373;
   --mui-error-dark: #d32f2f;
-  --mui-error-contrast: #2b0a08;
+  --mui-error-contrast: #ffffff;
   --mui-error-container: #461e1c;
   --mui-error-on-container: #ffb4ab;
   --mui-error-hover: #f6655b;
@@ -114,7 +114,7 @@
   --mui-warning-main: #ffa726;
   --mui-warning-light: #ffb74d;
   --mui-warning-dark: #f57c00;
-  --mui-warning-contrast: #2d1b00;
+  --mui-warning-contrast: #211605;
   --mui-warning-container: #44321d;
   --mui-warning-on-container: #ffddb0;
   --mui-warning-hover: #ffb64d;
@@ -122,7 +122,7 @@
   --mui-info-main: #29b6f6;
   --mui-info-light: #4fc3f7;
   --mui-info-dark: #0288d1;
-  --mui-info-contrast: #002b3d;
+  --mui-info-contrast: #051820;
   --mui-info-container: #193642;
   --mui-info-on-container: #b6eaff;
   --mui-info-hover: #50c3f8;
@@ -130,7 +130,7 @@
   --mui-success-main: #66bb6a;
   --mui-success-light: #81c784;
   --mui-success-dark: #388e3c;
-  --mui-success-contrast: #0c2c0f;
+  --mui-success-contrast: #0d180e;
   --mui-success-container: #203b24;
   --mui-success-on-container: #bdebc1;
   --mui-success-hover: #83c987;
