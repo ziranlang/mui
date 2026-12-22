@@ -29,8 +29,10 @@
 .mui-platform-gtk select:focus-visible {
   outline: none;
 }
+/* The desktop writes its labels as they are; only Material uses capitals. */
 .mui-platform-gtk button {
   min-width: 0;
+  text-transform: none;
   color: var(--mui-surface-text);
 }
 .mui-platform-gtk button:disabled {
