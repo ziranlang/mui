@@ -1,6 +1,19 @@
 #include "mui.h"
 
-enum { SCENE, PREVIOUS, NEXT, KEY, DOWN, MOVE, UP, CANCEL, POSITION, MULTIPLE, SWIPE };
+enum {
+  SCENE,
+  PREVIOUS,
+  NEXT,
+  KEY,
+  DOWN,
+  MOVE,
+  UP,
+  CANCEL,
+  POSITION,
+  MULTIPLE,
+  SWIPE,
+  JOIN
+};
 
 zx_value mui_carousel_state(void) {
   zx_value state = zxv_object();
@@ -13,6 +26,9 @@ static void reconcile(zx_value props, int index, int count) {
   int current = (int)u_num(state, "current");
   int changed =
       !zxv_equal(scope, u_get(state, "scope")) || count != u_num(state, "count");
+  if (changed) {
+    u_set(state, "alone", zxv_boolean(1));
+  }
   if (changed || current != index) {
     u_set(state, "dragging", zxv_boolean(0));
     u_set(state, "scope", scope);
@@ -25,6 +41,8 @@ static int can_slide(zx_value props, int count) {
   return count > 1 && !zxv_truth(u_read(props, "reducedMotion"));
 }
 
+static zx_value carousel_event(zx_value capture, zx_value args);
+
 static zx_value scene(zx_value props, int index, int count) {
   zx_value slides = zxv_array();
   reconcile(props, index, count);
@@ -36,13 +54,22 @@ static zx_value scene(zx_value props, int index, int count) {
     u_push(slides, zxv_call2(render, zxv_number(index), zxv_boolean(1)));
     return slides;
   }
+  // Other content appears with its visible slide first. The hidden neighbors join one
+  // frame later, so they never delay the answer to a tap.
+  int alone = zxv_truth(u_get(u_get(props, "state"), "alone"));
   // Keep all three slides in the same measured, clipped paint range.
   for (int side = -1; side <= 1; side++) {
     int next = (index + side + count) % count;
-    zx_value layer = u_node("div", "mui-carousel-slide",
-                            zxv_call2(render, zxv_number(next), zxv_boolean(!side)));
+    int hold = side && alone;
+    zx_value layer =
+        u_node("div", "mui-carousel-slide",
+               hold ? zxv_undefined()
+                    : zxv_call2(render, zxv_number(next), zxv_boolean(!side)));
     if (side) {
       u_attr(layer, "aria-hidden", zxv_boolean(1));
+    }
+    if (hold && side < 0) {
+      u_attr(layer, "onFrame", u_bind(carousel_event, props, JOIN, 0));
     }
     u_push(slides, layer);
   }
@@ -65,6 +92,11 @@ static zx_value carousel_event(zx_value capture, zx_value args) {
   if (op == CANCEL) {
     u_set(state, "dragging", zxv_boolean(0));
     return zxv_boolean(0);
+  }
+  if (op == JOIN) {
+    int waiting = zxv_truth(u_get(state, "alone"));
+    u_set(state, "alone", zxv_boolean(0));
+    return zxv_boolean(waiting);
   }
   int index = (int)u_num(props, "index"), count = (int)u_num(props, "count");
   if (op == SCENE) {
