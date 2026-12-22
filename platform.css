@@ -30,9 +30,13 @@
   outline: none;
 }
 /* The desktop writes its labels as they are; only Material uses capitals. */
+.mui-platform-gtk button,
+:where(.mui-platform-gtk)
+  a:is(.mui-text, .mui-outlined, .mui-filled, .mui-tab, .mui-nav-tab) {
+  text-transform: none;
+}
 .mui-platform-gtk button {
   min-width: 0;
-  text-transform: none;
   color: var(--mui-surface-text);
 }
 .mui-platform-gtk button:disabled {
