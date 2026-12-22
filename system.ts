@@ -17,8 +17,9 @@ export interface SystemThemeController {
   result: { value: SystemThemeResult };
   theme: { value: Theme | undefined };
   frame: (time: number) => boolean;
-  /** The time by which frame() must run again. A changed theme can wake the window. */
-  due: () => number;
+  /** The time by which frame() must run again. A changed theme can wake the window.
+   *  Without it, call frame() for every picture. */
+  due?: () => number;
   ready: () => boolean;
   className: () => string;
   style: () => string;
