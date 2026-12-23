@@ -22,6 +22,7 @@ static zx_value modal(zx_value props, const char *classes, const char *role) {
   u_attr(node, "open", u_get(props, "open"));
   u_attr(node, "role", m_optional(props, "role", zxv_string(role)));
   u_attr(node, "aria-modal", zxv_string("true"));
+  u_attr(node, "closedby", zxv_string("any"));
   if (u_is_function(u_get(props, "onClose"))) {
     u_attr(node, "onCancel", zxv_bind(cancel, props));
   }
