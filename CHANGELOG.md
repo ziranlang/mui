@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- An empty progress bar no longer looks full in the look of a Linux desktop.
 - `createTheme` takes `typography.button.textTransform`; `"none"` keeps button labels as written.
 - Buttons and links in the look of a Linux desktop keep the case of their label; Material pages show capitals.
 - Every button variant has the same border and size; a focused field keeps its size. Paddings are 1px smaller to make room for the border.

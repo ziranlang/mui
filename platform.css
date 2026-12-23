@@ -39,6 +39,11 @@
   min-width: 0;
   color: var(--mui-surface-text);
 }
+/* The accent itself is the container color here, which made an empty bar look full. */
+.mui-platform-gtk .mui-linear-progress,
+.mui-platform-gtk .mui-linear-progress-buffer {
+  background: color-mix(in srgb, var(--mui-surface-text) 15%, transparent);
+}
 .mui-platform-gtk button:disabled {
   color: var(--mui-text-disabled);
 }
