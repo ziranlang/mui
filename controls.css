@@ -370,6 +370,10 @@
 .mui-platform-gtk button:enabled[aria-pressed="true"] {
   appearance: none;
 }
+/* Its background is the container, so the label is no longer the one on the accent. */
+.mui-platform-gtk button.mui-filled:enabled[aria-pressed="true"] {
+  color: var(--mui-on-tone-container);
+}
 :where(.mui-platform-gtk) button:where([aria-pressed="true"]) {
   border-radius: var(--mui-radius-card);
 }
