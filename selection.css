@@ -126,3 +126,19 @@
   color: var(--mui-text-disabled);
   cursor: default;
 }
+
+/* A Linux desktop: the theme's fields and buttons don't suit these. */
+.mui-platform-gtk button.mui-switch,
+.mui-platform-gtk input[type="range"] {
+  appearance: none;
+}
+.mui-platform-gtk button.mui-switch {
+  min-width: 40px;
+}
+.mui-platform-gtk button.mui-switch:focus-visible,
+.mui-platform-gtk input[type="range"]:focus-visible {
+  outline: var(--mui-focus-width) solid var(--mui-tone);
+}
+.mui-platform-android .mui-form-label {
+  min-height: 48px;
+}

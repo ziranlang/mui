@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `platform.css` is gone: each style file holds its own platform rules, and their order doesn't matter. Remove the import.
 - An empty progress bar no longer looks full in the look of a Linux desktop.
 - `createTheme` takes `typography.button.textTransform`; `"none"` keeps button labels as written.
 - Buttons and links in the look of a Linux desktop keep the case of their label; Material pages show capitals.

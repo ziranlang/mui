@@ -84,6 +84,26 @@
   --mui-field-padding: 13px 15px;
   --mui-item-padding: 16px 20px;
 }
+/* A theme made of a platform's own look also takes its shapes. */
+.mui-platform-gtk {
+  --mui-radius-card: 6px;
+  --mui-radius-dialog: 8px;
+  --mui-item-padding: 6px 10px;
+}
+.mui-platform-android {
+  --mui-radius-card: 16px;
+  --mui-radius-dialog: 28px;
+  --mui-radius-button: 24px;
+}
+.mui-platform-browser {
+  --mui-radius: 8px;
+  --mui-radius-button: 8px;
+  --mui-radius-card: 12px;
+  --mui-radius-dialog: 16px;
+}
+.mui-platform-browser :focus-visible {
+  scroll-margin: 12px;
+}
 :where(.mui),
 :where(.mui) :where([class^="mui-"], [class*=" mui-"]) {
   box-sizing: border-box;

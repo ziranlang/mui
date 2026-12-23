@@ -585,6 +585,9 @@ states; `selection.css` owns checkbox/radio/switch/form styles;
 `navigation.css` owns navigation and component sections; `surfaces.css` owns
 elevation and component surfaces; `layout.css` owns responsive layout.
 `progress.css` and `accordion.css` style the corresponding components.
+Each file also holds what its controls look like on GTK, Android and in browsers,
+under `.mui-platform-gtk`, `.mui-platform-android` and `.mui-platform-browser`. The
+order in which an app loads the files changes none of that.
 `index.ts` embeds those resources once. `theme.ts`, `colors.ts` and `progress.ts`
 are headless helpers; `switch.tsx`, `slider.tsx`, `tabs.tsx`, `menu.tsx`,
 `linear-progress.tsx`, `circular-progress.tsx`, `accordion.tsx` and

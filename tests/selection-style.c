@@ -45,7 +45,6 @@ int main(int argc, char **argv) {
     check("mui mui-dark", types[i], CSS_ENABLED, 0x83919d, 0x90caf9);
     check("mui mui-dark", types[i], CSS_ENABLED | CSS_CHECKED, 0x90caf9, 0x90caf9);
   }
-  css_add_file("platform.css");
   css_add_text(".mui-platform-gtk{--mui-platform-field-height:34px;"
                "--mui-platform-field-padding:6px 10px}");
   check("mui mui-platform-gtk", "checkbox", CSS_ENABLED, 0x8796a5, 0x1976d2);

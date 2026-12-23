@@ -17,7 +17,7 @@
   border-radius: 0;
   border: none;
   background: transparent;
-  color: var(--mui-text-secondary);
+  color: var(--mui-label, var(--mui-text-secondary));
 }
 :where(.mui) button.mui-tab[aria-selected="true"] {
   color: var(--mui-on-tone-container);
@@ -46,7 +46,7 @@
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--mui-text);
+  color: var(--mui-label, var(--mui-text));
   text-align: left;
 }
 :where(.mui) button.mui-menu-item[aria-selected="true"] {
@@ -116,4 +116,20 @@
   color: var(--mui-text-disabled);
   background: transparent;
   cursor: default;
+}
+
+/* A Linux desktop draws its buttons with a frame, which these don't have. */
+.mui-platform-gtk button.mui-tab,
+.mui-platform-gtk button.mui-menu-item {
+  appearance: none;
+}
+.mui-platform-gtk button.mui-tab {
+  min-width: 0;
+}
+.mui-platform-gtk button.mui-menu-item:disabled {
+  color: var(--mui-text-disabled);
+}
+.mui-platform-gtk button.mui-tab:focus-visible,
+.mui-platform-gtk button.mui-menu-item:focus-visible {
+  outline: var(--mui-focus-width) solid var(--mui-tone);
 }

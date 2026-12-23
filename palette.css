@@ -141,6 +141,7 @@
    surfaces for app chrome, content, and selection. Explicit theme colors and
    the system's high-contrast pairs are inline and take priority. */
 .mui-platform-browser.mui-light {
+  color-scheme: light;
   --mui-background: #f4f7fa;
   --mui-surface: #f9fbfd;
   --mui-surface-raised: #ffffff;
@@ -163,6 +164,7 @@
   --mui-primary-pressed: #075141;
 }
 .mui-platform-browser.mui-dark {
+  color-scheme: dark;
   --mui-background: #101b26;
   --mui-surface: #182736;
   --mui-surface-raised: #213545;

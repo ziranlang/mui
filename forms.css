@@ -38,6 +38,10 @@
   font-size: 16px;
   font-weight: 400;
 }
+/* The field around it has the frame, also on a Linux desktop. */
+.mui-platform-gtk .mui-field input {
+  appearance: none;
+}
 .mui-field input[readonly] {
   background: var(--mui-background);
 }

@@ -284,3 +284,109 @@
   ) {
   background: transparent;
 }
+
+/* What each platform changes, with the measures of its own theme. */
+:where(.mui-platform-gtk, .mui-platform-android, .mui-platform-browser) button,
+:where(.mui-platform-gtk, .mui-platform-android, .mui-platform-browser)
+  button.mui-small {
+  min-height: var(--mui-platform-button-height);
+  padding: var(--mui-platform-button-padding);
+}
+:where(.mui-platform-gtk, .mui-platform-android, .mui-platform-browser) input,
+:where(.mui-platform-gtk, .mui-platform-android, .mui-platform-browser) textarea,
+:where(.mui-platform-gtk, .mui-platform-android, .mui-platform-browser) select {
+  min-height: var(--mui-platform-field-height);
+  padding: var(--mui-platform-field-padding);
+}
+.mui-platform-gtk button,
+.mui-platform-gtk input,
+.mui-platform-gtk textarea,
+.mui-platform-gtk select {
+  appearance: auto;
+  box-shadow: none;
+}
+.mui-platform-gtk button:focus-visible,
+.mui-platform-gtk input:focus-visible,
+.mui-platform-gtk textarea:focus-visible,
+.mui-platform-gtk select:focus-visible {
+  outline: none;
+}
+/* The desktop writes its labels as they are; only Material uses capitals. */
+.mui-platform-gtk button,
+:where(.mui-platform-gtk)
+  a:is(.mui-text, .mui-outlined, .mui-filled, .mui-tab, .mui-nav-tab) {
+  text-transform: none;
+}
+/* Other files' buttons take --mui-label too, so that their order doesn't matter. */
+.mui-platform-gtk button {
+  --mui-label: var(--mui-surface-text);
+  min-width: 0;
+  color: var(--mui-label);
+}
+:where(.mui-platform-gtk) button:disabled {
+  color: var(--mui-text-disabled);
+}
+.mui-platform-gtk button.mui-filled {
+  appearance: -ziran-primary-button;
+  color: var(--mui-primary-contrast);
+}
+/* The theme only draws the accent color. Material draws every other one. */
+.mui-platform-gtk.mui-own-primary button.mui-filled,
+.mui-platform-gtk button.mui-filled[style*="--mui-tone:"],
+.mui-platform-gtk
+  button.mui-filled:is(
+    .mui-secondary,
+    .mui-error,
+    .mui-warning,
+    .mui-info,
+    .mui-success
+  ) {
+  appearance: none;
+  border-radius: 5px;
+  color: var(--mui-on-tone);
+}
+.mui-platform-gtk button.mui-filled:disabled {
+  color: var(--mui-text-disabled);
+}
+.mui-platform-gtk button.mui-text,
+.mui-platform-gtk button.mui-icon-button {
+  appearance: -ziran-flat-button;
+}
+.mui-platform-gtk button:enabled[aria-pressed="true"] {
+  appearance: none;
+}
+:where(.mui-platform-gtk) button:where([aria-pressed="true"]) {
+  border-radius: var(--mui-radius-card);
+}
+.mui-platform-gtk button:enabled[aria-pressed="true"]:focus-visible {
+  outline: var(--mui-focus-width) solid var(--mui-tone);
+}
+.mui-platform-android button.mui-icon-button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 12px;
+}
+.mui-platform-browser button,
+.mui-platform-browser input,
+.mui-platform-browser select,
+.mui-platform-browser textarea {
+  max-width: 100%;
+}
+:where(.mui-platform-browser, .mui-platform-android) button,
+:where(.mui-platform-browser, .mui-platform-android) input,
+:where(.mui-platform-browser, .mui-platform-android) select,
+:where(.mui-platform-browser, .mui-platform-android) textarea {
+  transition:
+    background-color var(--mui-motion-duration),
+    border-color var(--mui-motion-duration),
+    color var(--mui-motion-duration);
+}
+:where(.mui-platform-browser, .mui-platform-android) button:active {
+  transition-duration: 0ms;
+}
+.mui-platform-browser button.mui-filled {
+  box-shadow: none;
+}
+.mui-platform-browser button.mui-icon-button {
+  min-width: var(--mui-platform-button-height);
+}

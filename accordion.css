@@ -15,7 +15,7 @@
   border: none;
   border-radius: var(--mui-radius);
   background: transparent;
-  color: var(--mui-text);
+  color: var(--mui-label, var(--mui-text));
   text-align: left;
   font-size: var(--mui-subtitle1-size);
   font-weight: var(--mui-subtitle1-weight);

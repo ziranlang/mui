@@ -1107,3 +1107,10 @@ body:has(.mui-css-baseline) {
   width: 20px;
   height: 20px;
 }
+
+.mui-platform-gtk button.mui-nav-tab {
+  appearance: none;
+}
+.mui-platform-gtk button.mui-nav-tab:focus-visible {
+  outline: var(--mui-focus-width) solid var(--mui-tone);
+}
