@@ -127,13 +127,41 @@
   cursor: default;
 }
 
-/* A Linux desktop: the theme's fields and buttons don't suit these. */
-.mui-platform-gtk button.mui-switch,
-.mui-platform-gtk input[type="range"] {
-  appearance: none;
-}
+/* The theme of a Linux desktop draws these in its accent. An app's own color and the
+   other tones stay Material's. */
 .mui-platform-gtk button.mui-switch {
+  appearance: -ziran-switch;
+  min-width: var(--mui-platform-switch-width, 40px);
+  width: var(--mui-platform-switch-width, 40px);
+  min-height: var(--mui-platform-switch-height, 24px);
+  height: var(--mui-platform-switch-height, 24px);
+}
+.mui-platform-gtk .mui-switch-thumb {
+  visibility: hidden;
+}
+.mui-platform-gtk.mui-own-primary button.mui-switch {
+  appearance: none;
   min-width: 40px;
+  width: 40px;
+  min-height: 24px;
+  height: 24px;
+}
+.mui-platform-gtk.mui-own-primary .mui-switch-thumb {
+  visibility: visible;
+}
+.mui-platform-gtk progress {
+  appearance: auto;
+}
+.mui-platform-gtk.mui-own-primary :is(input[type="range"], progress),
+.mui-platform-gtk
+  :is(input[type="range"], progress):is(
+    .mui-secondary,
+    .mui-error,
+    .mui-warning,
+    .mui-info,
+    .mui-success
+  ) {
+  appearance: none;
 }
 .mui-platform-gtk button.mui-switch:focus-visible,
 .mui-platform-gtk input[type="range"]:focus-visible {

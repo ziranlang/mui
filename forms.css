@@ -41,6 +41,11 @@
 /* The field around it has the frame, also on a Linux desktop. */
 .mui-platform-gtk .mui-field input {
   appearance: none;
+  font-size: var(--mui-font-size);
+}
+.mui-platform-gtk .mui-field input:focus-visible,
+.mui-platform-gtk .mui-field button.mui-field-toggle:focus-visible {
+  outline: var(--mui-focus-width) solid var(--mui-tone);
 }
 .mui-field input[readonly] {
   background: var(--mui-background);

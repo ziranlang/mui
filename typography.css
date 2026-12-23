@@ -53,6 +53,12 @@
   --mui-overline-line-height: 2.66;
   --mui-overline-letter-spacing: 1px;
 }
+/* A Linux desktop writes its buttons like all other text. */
+.mui-platform-gtk {
+  --mui-button-weight: var(--mui-font-weight);
+  --mui-button-letter-spacing: 0px;
+  --mui-button-line-height: normal;
+}
 /* Material type scale: all thirteen variants, with native metrics. */
 :where(.mui) h1,
 :where(.mui) .mui-h1 {

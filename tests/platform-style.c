@@ -47,6 +47,7 @@ static const Sample samples[] = {
     {"label", "mui-form-label", 0, 0, 0},
     {"div", "mui-card", 0, 0, 0},
     {"div", "mui-linear-progress", 0, 0, 0},
+    {"progress", "", 0, 0, 0},
 };
 static const unsigned states[] = {CSS_ENABLED, CSS_ENABLED | CSS_HOVER,
                                   CSS_ENABLED | CSS_FOCUS | CSS_FOCUS_VISIBLE,
@@ -122,6 +123,7 @@ static void load(char **files, int count, int last) {
                "--mui-platform-button-padding:5px 11px;"
                "--mui-platform-field-height:35px;"
                "--mui-platform-field-padding:6px 13px;"
+               "--mui-platform-switch-width:50px;--mui-platform-switch-height:26px;"
                "--mui-surface-text:#111213;--mui-text-disabled:#717273}");
 }
 
@@ -142,12 +144,23 @@ static void check_looks(void) {
          STYLE_NATIVE_NONE);
   assert(style_of(1, "button", "mui-text", CSS_ENABLED).native_appearance ==
          STYLE_NATIVE_FLAT);
-  const char *drawn[] = {"mui-tab", "mui-nav-tab", "mui-menu-item", "mui-switch"};
-  for (int i = 0; i < 4; i++) {
+  assert(style_of(1, "button", "mui-filled mui-error", CSS_ENABLED).native_appearance ==
+         STYLE_NATIVE_DANGER);
+  const char *drawn[] = {"mui-tab", "mui-nav-tab", "mui-menu-item"};
+  for (int i = 0; i < 3; i++) {
     Style style = style_of(1, "button", drawn[i], CSS_ENABLED);
-    assert(style.native_appearance == STYLE_NATIVE_NONE);
-    assert(style.min_width == (i == 3 ? 40 : 0));
+    assert(style.native_appearance == STYLE_NATIVE_NONE && style.min_width == 0);
   }
+  /* The theme draws the switch at its own size, but not in an app's own color. */
+  Style theirs = style_of(1, "button", "mui-switch", CSS_ENABLED);
+  Style own = style_of(2, "button", "mui-switch", CSS_ENABLED);
+  assert(theirs.native_appearance == STYLE_NATIVE_SWITCH && theirs.width == 50);
+  assert(theirs.min_width == 50 && theirs.height == 26);
+  assert(own.native_appearance == STYLE_NATIVE_NONE && own.width == 40);
+  assert(style_of(1, "progress", "", CSS_ENABLED).native_appearance ==
+         STYLE_NATIVE_AUTO);
+  assert(style_of(2, "progress", "", CSS_ENABLED).native_appearance ==
+         STYLE_NATIVE_NONE);
   Sample framed = {"input", "", "type", "text", "mui-field"};
   assert(compute(themes[1], &framed, CSS_ENABLED).native_appearance ==
          STYLE_NATIVE_NONE);

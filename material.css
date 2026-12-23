@@ -1108,6 +1108,18 @@ body:has(.mui-css-baseline) {
   height: 20px;
 }
 
+/* The field around it has the frame, also on a Linux desktop. */
+.mui-platform-gtk .mui-input-root > input {
+  appearance: none;
+}
+.mui-platform-gtk:not(.mui-own-primary) .mui-choice-switch input {
+  appearance: -ziran-switch;
+  width: var(--mui-platform-switch-width, 36px);
+  height: var(--mui-platform-switch-height, 20px);
+}
+.mui-platform-gtk:not(.mui-own-primary) .mui-choice-switch input::before {
+  display: none;
+}
 .mui-platform-gtk button.mui-nav-tab {
   appearance: none;
 }

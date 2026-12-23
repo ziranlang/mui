@@ -298,6 +298,16 @@
   min-height: var(--mui-platform-field-height);
   padding: var(--mui-platform-field-padding);
 }
+:where(.mui-platform-gtk) input,
+:where(.mui-platform-gtk) textarea,
+:where(.mui-platform-gtk) select {
+  font-size: var(--mui-font-size);
+  letter-spacing: 0px;
+}
+:where(.mui-platform-gtk) input::placeholder,
+:where(.mui-platform-gtk) textarea::placeholder {
+  color: var(--mui-placeholder, inherit);
+}
 .mui-platform-gtk button,
 .mui-platform-gtk input,
 .mui-platform-gtk textarea,
@@ -330,17 +340,15 @@
   appearance: -ziran-primary-button;
   color: var(--mui-primary-contrast);
 }
-/* The theme only draws the accent color. Material draws every other one. */
-.mui-platform-gtk.mui-own-primary button.mui-filled,
+.mui-platform-gtk button.mui-filled.mui-error {
+  appearance: -ziran-danger-button;
+}
+/* The theme draws its accent and its red. Material draws every other color. */
+.mui-platform-gtk.mui-own-primary button.mui-filled:not(.mui-error),
+.mui-platform-gtk.mui-own-error button.mui-filled.mui-error,
 .mui-platform-gtk button.mui-filled[style*="--mui-tone:"],
 .mui-platform-gtk
-  button.mui-filled:is(
-    .mui-secondary,
-    .mui-error,
-    .mui-warning,
-    .mui-info,
-    .mui-success
-  ) {
+  button.mui-filled:is(.mui-secondary, .mui-warning, .mui-info, .mui-success) {
   appearance: none;
   border-radius: 5px;
   color: var(--mui-on-tone);

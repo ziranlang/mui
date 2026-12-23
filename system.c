@@ -64,6 +64,10 @@ static zx_value from_system(zx_value system, zx_value options) {
   }
   m_pixels_token(&style, "platform-button-height", u_num(m, "buttonHeight"));
   m_pixels_token(&style, "platform-field-height", u_num(m, "fieldHeight"));
+  if (!u_is_undefined(u_get(m, "switchWidth"))) {
+    m_pixels_token(&style, "platform-switch-width", u_num(m, "switchWidth"));
+    m_pixels_token(&style, "platform-switch-height", u_num(m, "switchHeight"));
+  }
   const char *padding_keys[] = {"buttonPaddingY", "buttonPaddingX", "fieldPaddingY",
                                 "fieldPaddingX"};
   const char *padding_tokens[] = {"platform-button-padding", "platform-field-padding"};
@@ -82,6 +86,9 @@ static zx_value from_system(zx_value system, zx_value options) {
             contrast ? u_get(c, "text")
                      : mui_mix_color(u_get(c, "text"), u_get(c, "window"), 0.25));
     m_token(&style, "text-disabled", u_get(c, "disabledText"));
+    if (!u_is_undefined(u_get(c, "placeholder"))) {
+      m_token(&style, "placeholder", u_get(c, "placeholder"));
+    }
     const char *semantic_keys[] = {"field",  "fieldText", "surfaceText",  "border",
                                    "border", "selection", "selectionText"};
     const char *semantic_tokens[] = {"field",   "field-text", "surface-text", "divider",
@@ -141,6 +148,9 @@ static zx_value from_system(zx_value system, zx_value options) {
                                u_get(system, "source"));
   if (zxv_truth(palette) && !u_is_undefined(u_get(palette, "primary"))) {
     class_name = m_add(class_name, " mui-own-primary");
+  }
+  if (zxv_truth(palette) && !u_is_undefined(u_get(palette, "error"))) {
+    class_name = m_add(class_name, " mui-own-error");
   }
   if (contrast) {
     class_name = m_add(class_name, " mui-high-contrast");
