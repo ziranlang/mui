@@ -15,7 +15,7 @@ static int material_attribute(zx_value key) {
     return zxv_truth(zxv_method1(key, "startsWith", zxv_string("aria-"))) ||
            zxv_truth(zxv_method1(key, "startsWith", zxv_string("data-")));
   }
-  return u_is(key, "tabIndex") || u_is(key, "onClick") || u_is(key, "onKeyDown") ||
+  return u_is(key, "tabIndex") || u_is(key, "autoFocus") || u_is(key, "onClick") || u_is(key, "onKeyDown") ||
          u_is(key, "onPointerDown") || u_is(key, "onPointerMove") ||
          u_is(key, "onPointerUp") || u_is(key, "onPointerCancel");
 }
