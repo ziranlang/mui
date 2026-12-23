@@ -321,6 +321,13 @@
 .mui-platform-gtk select:focus-visible {
   outline: none;
 }
+/* An app can be dark on a light desktop. GTK then draws the theme's other look. */
+.mui-platform-gtk.mui-light {
+  color-scheme: light;
+}
+.mui-platform-gtk.mui-dark {
+  color-scheme: dark;
+}
 /* The desktop writes its labels as they are; only Material uses capitals. */
 .mui-platform-gtk button,
 :where(.mui-platform-gtk)

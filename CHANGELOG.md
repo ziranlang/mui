@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The look of a Linux desktop names its `color-scheme`, so its controls suit an app whose mode isn't the desktop's.
 - On a Linux desktop the theme draws switches, sliders, progress bars and red buttons; buttons and fields use the desktop's text size and weight, and framed fields show the focus.
 - `platform.css` is gone: each style file holds its own platform rules, and their order doesn't matter. Remove the import.
 - An empty progress bar no longer looks full in the look of a Linux desktop.
