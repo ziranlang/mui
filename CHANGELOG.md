@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Dialog`, `Modal` and `Drawer` tell `onClose` "backdropClick" for a press beside them, and `disableEscapeKeyDown` no longer blocks that press.
 - The label of a pressed filled button is readable in the look of a Linux desktop.
 - The look of a Linux desktop names its `color-scheme`, so its controls suit an app whose mode isn't the desktop's.
 - On a Linux desktop the theme draws switches, sliders, progress bars and red buttons; buttons and fields use the desktop's text size and weight, and framed fields show the focus.

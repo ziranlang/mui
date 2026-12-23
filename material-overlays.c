@@ -1,5 +1,9 @@
 #include "material.h"
 
+static zx_value press_beside(zx_value props, zx_value args) {
+  return zxv_call2(u_get(props, "onClose"), u_at(args, 0), zxv_string("backdropClick"));
+}
+
 static zx_value cancel(zx_value props, zx_value args) {
   if (zxv_truth(u_get(props, "disableEscapeKeyDown"))) {
     return zxv_undefined();
@@ -25,6 +29,7 @@ static zx_value modal(zx_value props, const char *classes, const char *role) {
   u_attr(node, "closedby", zxv_string("any"));
   if (u_is_function(u_get(props, "onClose"))) {
     u_attr(node, "onCancel", zxv_bind(cancel, props));
+    u_attr(node, "onDismiss", zxv_bind(press_beside, props));
   }
   return node;
 }
