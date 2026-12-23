@@ -617,6 +617,9 @@ pairs, field backgrounds, selection foregrounds and scaled type tokens reach
 all Material controls. Browsers use the Material light or dark surface palette
 with the browser's font, control sizes and motion preference. High contrast and
 forced colors use the system color pairs. Leave `mode` absent to follow the OS.
+On a Linux desktop its GTK theme draws buttons, fields, switches, sliders and progress
+bars. A control with a look of its own needs `appearance: none`, and its own
+`:focus-visible` outline.
 `createTheme` remains a pure explicit theme constructor. Habits, Entity and Lumi use this adapter.
 
 ## Language picker
