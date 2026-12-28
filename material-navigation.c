@@ -203,6 +203,7 @@ static zx_value toggle_click(zx_value props, zx_value args) {
 
 zx_value mat_toggle_button(zx_value props) {
   zx_value node = action(props, zxv_string("mui-toggle-button"));
+  m_copy(node, props, "when");
   u_set(node, "itemValue", u_get(props, "value"));
   u_attr(node, "aria-pressed", flag_text(zxv_truth(u_get(props, "selected"))));
   if (u_is_function(u_get(props, "onChange")) && !zxv_truth(u_get(props, "disabled"))) {

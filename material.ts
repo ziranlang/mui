@@ -851,7 +851,9 @@ export const ImageListItemBar = mat_image_list_item_bar as (
 ) => Element;
 export const Tab = mat_tab as (props: TabProps) => Element;
 export const Tabs = mat_tabs as (props: TabsProps) => Element;
-export const ToggleButton = mat_toggle_button as (props: TabProps) => Element;
+export const ToggleButton = mat_toggle_button as (
+  props: TabProps & { when?: boolean }
+) => Element;
 export const ToggleButtonGroup = mat_toggle_button_group as (
   props: TabsProps
 ) => Element;
