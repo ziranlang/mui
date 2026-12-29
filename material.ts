@@ -988,3 +988,4 @@ export const SliderValueLabel = mat_slider_value_label as (
 
 export * from "./manipulate";
 export * from "./props";
+export * from "./hooks";
