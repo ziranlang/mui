@@ -161,3 +161,41 @@ zx_value mat_image_list_item_bar(zx_value props) {
   add_part(node, "div", "mui-caption-action", u_get(props, "actionIcon"));
   return node;
 }
+
+/* JSX lowers Material components to ZX nodes. Retain their public identity
+ * separately from the native tag and attributes used for rendering. */
+static zx_value named_node(zx_value state, zx_value args) {
+  zx_value node = zxv_call(u_at(state, 0), args);
+  if (u_is_object(node)) {
+    u_set(node, "muiName", u_at(state, 1));
+  }
+  return node;
+}
+
+zx_value mui_named(zx_value component, zx_value name) {
+  return zxv_bind(named_node, zxv_list(component, name));
+}
+
+zx_value isMuiElement(zx_value element, zx_value names) {
+  if (!u_is_object(element)) {
+    return zxv_boolean(0);
+  }
+  zx_value name = u_get(element, "muiName");
+  return zxv_boolean(zxv_is_string(name) &&
+                     zxv_as_number(zxv_method1(names, "indexOf", name)) >= 0);
+}
+
+static zx_value render_icon(zx_value path, zx_value args) {
+  zx_value input = u_at(args, 0), keys = zxv_keys(input), props = zxv_object();
+  for (size_t i = 0; i < u_length(keys); ++i) {
+    zx_value key = u_at(keys, i);
+    zxv_set(props, key, zxv_get(input, key));
+  }
+  u_set(props, "children", u_children(path));
+  return mat_svg_icon(props);
+}
+
+zx_value createSvgIcon(zx_value path, zx_value display_name) {
+  (void)display_name;
+  return zxv_bind(render_icon, path);
+}

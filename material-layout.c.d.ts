@@ -27,3 +27,9 @@ export function mat_image_list(props: unknown): unknown;
 export function mat_image_list_item(props: unknown): unknown;
 
 export function mat_image_list_item_bar(props: unknown): unknown;
+
+export function mui_named<T>(component: T, name: string): T;
+
+export function isMuiElement(element: unknown, names: string[]): boolean;
+
+export function createSvgIcon(path: unknown, displayName: string): (props: any) => any;

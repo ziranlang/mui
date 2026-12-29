@@ -55,3 +55,22 @@ export function useForkRef(...refs: any[]) {
 export function createChainedFunction(...handlers: any[]) {
   return mui_chain(handlers);
 }
+
+export function debounce<T extends (...args: any[]) => void>(handler: T, wait = 166) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  function clear() {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      timer = undefined;
+    }
+  }
+  function debounced(this: any, ...args: Parameters<T>) {
+    clear();
+    timer = setTimeout(() => {
+      timer = undefined;
+      handler.apply(this, args);
+    }, wait);
+  }
+  debounced.clear = clear;
+  return debounced;
+}
