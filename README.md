@@ -66,7 +66,7 @@ resources use the ZX image painter.
 A controlled `TextField` passes `event.target.value` to `onChange`. The separate
 `text-field` entry keeps its existing string `onInput` callback. The supported
 prop subset is defined in `material.ts`. Styling uses the module's theme CSS,
-without Emotion or an `sx` interpreter. See the [measured component behaviors](https://ziran-lang.org/coverage#mui).
+without Emotion or an `sx` interpreter. See the [measured component behaviors](https://ziran.run/coverage#mui).
 
 Use `createRoot` from `ziran/react` for stateful Material components. Each
 accordion, autocomplete, menu, pagination control, rating, select and speed
