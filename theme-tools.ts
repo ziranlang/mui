@@ -54,3 +54,12 @@ export const experimental_extendTheme = extendTheme;
 export function responsiveFontSizes(theme: any, options?: any) {
   return mui_responsive_fonts(theme, options, unstable_toUnitless, unstable_getUnit);
 }
+
+import { contrastRules } from "./contrast-rules";
+import { mui_contrast_rules } from "./theme-tools.c";
+
+export { private_applyChildrenFocusVisible } from "./theme-tools.c";
+
+export function enhanceHighContrast(theme: any, tokens?: Record<string, string>) {
+  return mui_contrast_rules(theme, contrastRules(tokens));
+}

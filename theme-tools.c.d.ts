@@ -21,3 +21,9 @@ export function mui_responsive_fonts(
   number: any,
   unit: any
 ): any;
+
+export function private_applyChildrenFocusVisible(
+  color: string
+): Record<string, string>;
+
+export function mui_contrast_rules(input: any, rules: unknown[]): any;

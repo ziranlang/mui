@@ -666,3 +666,27 @@ zx_value mui_responsive_fonts(zx_value theme, zx_value input, zx_value number,
   }
   return result;
 }
+
+zx_value private_applyChildrenFocusVisible(zx_value color) {
+  return zxv_record("--_focusVisible-shadow", color);
+}
+
+static zx_value shallow(zx_value input) {
+  zx_value out = zxv_object();
+  overlay(out, input);
+  return out;
+}
+
+zx_value mui_contrast_rules(zx_value input, zx_value rules) {
+  zx_value theme = shallow(input), components = shallow(u_get(input, "components"));
+  u_set(theme, "components", components);
+  for (size_t i = 0; i < u_length(rules); ++i) {
+    zx_value rule = u_at(rules, i), name = u_at(rule, 0), slot = u_at(rule, 1),
+             component = shallow(zxv_get(components, name)),
+             styles = shallow(u_get(component, "styleOverrides"));
+    zxv_set(styles, slot, zxv_list(zxv_get(styles, slot), u_at(rule, 2)));
+    u_set(component, "styleOverrides", styles);
+    zxv_set(components, name, component);
+  }
+  return theme;
+}
