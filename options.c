@@ -157,3 +157,20 @@ zx_value mui_pages(zx_value props, zx_value pair) {
   }
   return result;
 }
+
+zx_value mui_group_options(zx_value options, zx_value group_by) {
+  if (!u_is_function(group_by)) {
+    return options;
+  }
+  zx_value out = zxv_array(), last = zxv_undefined();
+  for (size_t i = 0; i < u_length(options); ++i) {
+    zx_value item = u_at(options, i), name = zxv_call1(group_by, item);
+    if (!i || !zxv_equal(u_get(last, "group"), name)) {
+      last = zxv_record("key", zxv_number(i), "index", zxv_number(i), "group", name,
+                        "options", zxv_array());
+      u_push(out, last);
+    }
+    u_push(u_get(last, "options"), item);
+  }
+  return out;
+}

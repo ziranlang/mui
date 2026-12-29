@@ -201,3 +201,67 @@ static zx_value memo_styles(zx_value state, zx_value args) {
 zx_value unstable_memoTheme(zx_value style) {
   return zxv_bind(memo_styles, zxv_record("style", style));
 }
+
+static void assign_style(zx_value out, zx_value source) {
+  if (!u_is_object(source)) {
+    return;
+  }
+  zx_value keys = zxv_keys(source);
+  for (size_t i = 0; i < u_length(keys); ++i) {
+    zx_value key = u_at(keys, i);
+    zxv_set(out, key, zxv_get(source, key));
+  }
+}
+
+zx_value mui_styled_node(zx_value target, zx_value options, zx_value rules,
+                         zx_value props, zx_value theme, zx_value engine) {
+  zx_value input = zxv_object(), attrs = zxv_object(), keys = zxv_keys(props),
+           filter = u_get(options, "shouldForwardProp");
+  assign_style(input, props);
+  u_set(input, "theme", m_optional(props, "theme", theme));
+  for (size_t i = 0; i < u_length(keys); ++i) {
+    zx_value key = u_at(keys, i);
+    if (u_is(key, "as") || u_is(key, "sx") || u_is(key, "ownerState") ||
+        u_is(key, "theme")) {
+      continue;
+    }
+    if (u_is_function(filter) && !zxv_truth(zxv_call1(filter, key))) {
+      continue;
+    }
+    zxv_set(attrs, key, zxv_get(props, key));
+  }
+  zx_value text = zxv_string("");
+  for (size_t i = 0; i < u_length(rules); ++i) {
+    zx_value rule = u_at(rules, i);
+    if (u_is_function(rule)) {
+      rule = zxv_call1(rule, input);
+    }
+    if (u_is_object(rule) && zxv_truth(u_get(rule, "isProcessed"))) {
+      rule = u_get(rule, "style");
+    }
+    text = m_join(text, style_text(rule));
+  }
+  zx_value sx = u_get(props, "sx");
+  if (u_is_function(sx)) {
+    sx = zxv_call1(sx, theme);
+  }
+  if (!zxv_truth(u_get(options, "skipSx"))) {
+    text = m_join(text, style_text(sx));
+  }
+  zx_value cls =
+      m_join(zxv_string(zxv_truth(u_get(engine, "enableCssLayer")) ? "mui-" : "css-"),
+             style_id(text));
+  zx_value sheet = m_add(m_join(m_add(m_join(zxv_string("."), cls), "{"), text), "}");
+  if (zxv_truth(u_get(engine, "enableCssLayer"))) {
+    sheet = m_add(m_join(zxv_string("@layer mui {"), sheet), "}");
+  }
+  zx_value extra = u_get(props, "className");
+  if (zxv_truth(extra)) {
+    cls = m_join(m_add(extra, " "), cls);
+  }
+  u_set(attrs, "className", cls);
+  zx_value tag = m_optional(props, "as", target);
+  zx_value child = u_is_function(tag) ? zxv_call1(tag, attrs)
+                                      : u_element(tag, attrs, material_children(props));
+  return zxv_list(u_node("style", "", sheet), child);
+}
