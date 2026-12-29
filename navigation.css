@@ -49,6 +49,9 @@
   color: var(--mui-label, var(--mui-text));
   text-align: left;
 }
+.mui-access-key {
+  text-decoration: underline;
+}
 :where(.mui) button.mui-menu-item[aria-selected="true"] {
   background: var(--mui-selected);
   color: var(--mui-on-selected);

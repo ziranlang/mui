@@ -510,7 +510,9 @@ Home/End and buffered label search. Disabled items remain reachable with arrows
 and cannot activate. Separators are skipped. Escape restores the trigger;
 Tab/Shift-Tab close the menu and continue through the page. Outside presses close
 it and still reach the pressed control. Action, checkbox and radio selections
-call `onSelect` and request closing. Supply stable unique item IDs.
+call `onSelect` and request closing. Supply stable unique item IDs. An item's
+`accessKey` is a letter of its label that is underlined and runs the item in the
+open menu, also with Alt. Label search skips such letters.
 
 ```tsx
 import { Menu } from "ziran/mui/menu";

@@ -14,6 +14,8 @@ export interface MenuItem {
   disabled?: boolean;
   kind?: "action" | "checkbox" | "radio" | "separator";
   checked?: boolean;
+  /** One letter of the label that runs the item in the open menu. */
+  accessKey?: string;
   lang?: string;
   dir?: "ltr" | "rtl";
 }

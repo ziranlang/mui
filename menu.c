@@ -74,7 +74,60 @@ static int starts_with_folded(zx_value label, zx_value search) {
   return 1;
 }
 
+/* The access key's place in the label, first in the case that the item gives. */
+static long access_place(zx_value item) {
+  zx_value key = u_get(item, "accessKey"), label = u_get(item, "label");
+  if (!zxv_is_string(key) || u_length(key) != 1 || !zxv_is_string(label)) {
+    return -1;
+  }
+  long folded = -1;
+  for (size_t i = 0; i < u_length(label); i++) {
+    if (u_code(label, i) == u_code(key, 0)) {
+      return (long)i;
+    }
+    if (folded < 0 &&
+        zx_text_fold_ascii(u_code(label, i)) == zx_text_fold_ascii(u_code(key, 0))) {
+      folded = (long)i;
+    }
+  }
+  return folded;
+}
+
+static zx_value menu_label(zx_value item) {
+  zx_value label = u_get(item, "label");
+  long place = access_place(item);
+  if (place < 0) {
+    return u_node("span", "", label);
+  }
+  zx_value parts = zxv_array();
+  u_push(parts, zxv_units(label, 0, place));
+  u_push(parts, u_node("span", "mui-access-key", zxv_units(label, place, 1)));
+  u_push(parts, zxv_units_after(label, place + 1));
+  return u_node("span", "", parts);
+}
+
+/* An access key runs its item at once, also while Alt is still held. */
+static int menu_access(zx_value model, zx_value items, zx_value event) {
+  zx_value key = u_get(event, "key");
+  if (u_length(key) != 1 || zxv_truth(u_get(event, "ctrlKey"))) {
+    return 0;
+  }
+  for (size_t i = 0; i < u_length(items); i++) {
+    zx_value item = u_at(items, i);
+    if (access_place(item) >= 0 &&
+        zx_text_fold_ascii(u_code(key, 0)) ==
+            zx_text_fold_ascii(u_code(u_get(item, "accessKey"), 0))) {
+      choose_menu(model, item);
+      return 1;
+    }
+  }
+  return 0;
+}
+
 static int menu_move(zx_value model, zx_value id, zx_value event) {
+  if (menu_access(model, u_read(u_get(model, "props"), "items"), event)) {
+    return 1;
+  }
   if (zxv_truth(u_get(event, "ctrlKey")) || zxv_truth(u_get(event, "altKey"))) {
     return 0;
   }
@@ -166,8 +219,7 @@ static zx_value menu_items(zx_value model) {
     u_attr(divider, "when", zxv_boolean(is_separator));
     u_attr(divider, "role", zxv_string("separator"));
     u_push(pair, divider);
-    zx_value label = u_node("span", "", u_get(item, "label"));
-    zx_value button = u_node("button", "mui-menu-item", label);
+    zx_value button = u_node("button", "mui-menu-item", menu_label(item));
     u_attr(button, "when", zxv_boolean(!is_separator));
     u_attr(button, "id", menu_item_id(props, item));
     u_attr(button, "type", zxv_string("button"));

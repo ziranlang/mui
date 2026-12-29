@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Menu` items take an `accessKey`, an underlined letter that runs the item.
 - `autoFocus` works on `Button` and the other buttons, and a `Dialog` without it focuses itself, not a button.
 - `Dialog`, `Modal` and `Drawer` tell `onClose` "backdropClick" for a press beside them, and `disableEscapeKeyDown` no longer blocks that press.
 - The label of a pressed filled button is readable in the look of a Linux desktop.
