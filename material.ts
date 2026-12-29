@@ -784,12 +784,13 @@ export const TabScrollButton = mat_tab_scroll_button as (
   props: TabScrollButtonProps
 ) => Element;
 export const Rating = mat_rating as (props: RatingProps) => Element;
-export const Select = mui_named(mat_select, "Select") as (
+export const Select = /* @__PURE__ */ mui_named(mat_select, "Select") as (
   props: SelectProps
 ) => Element;
-export const SpeedDialIcon = mui_named(mat_speed_dial_icon, "SpeedDialIcon") as (
-  props: SpeedDialIconProps
-) => Element;
+export const SpeedDialIcon = /* @__PURE__ */ mui_named(
+  mat_speed_dial_icon,
+  "SpeedDialIcon"
+) as (props: SpeedDialIconProps) => Element;
 export const SpeedDialAction = mat_speed_dial_action as (
   props: SpeedDialActionProps
 ) => Element;
@@ -810,12 +811,14 @@ export const MenuItem = mat_menu_item as (props: MenuItemProps) => Element;
 export const MenuList = mat_menu_list as (props: MenuListProps) => Element;
 export const Menu = mat_menu as (props: PopoverProps) => Element;
 export const Popper = mat_popper as (props: PopperProps) => Element;
-export const Input = mui_named(mat_input, "Input") as (props: FieldProps) => Element;
-export const InputBase = mat_input_base as (props: FieldProps) => Element;
-export const OutlinedInput = mui_named(mat_outlined_input, "Input") as (
+export const Input = /* @__PURE__ */ mui_named(mat_input, "Input") as (
   props: FieldProps
 ) => Element;
-export const FilledInput = mui_named(mat_filled_input, "Input") as (
+export const InputBase = mat_input_base as (props: FieldProps) => Element;
+export const OutlinedInput = /* @__PURE__ */ mui_named(mat_outlined_input, "Input") as (
+  props: FieldProps
+) => Element;
+export const FilledInput = /* @__PURE__ */ mui_named(mat_filled_input, "Input") as (
   props: FieldProps
 ) => Element;
 export const Checkbox = mat_checkbox as (props: FieldProps) => Element;
@@ -836,7 +839,7 @@ export const InputAdornment = mat_input_adornment as (
   props: InputAdornmentProps
 ) => Element;
 export const Slider = mat_slider as (props: FieldProps) => Element;
-export const NativeSelect = mui_named(mat_native_select, "Select") as (
+export const NativeSelect = /* @__PURE__ */ mui_named(mat_native_select, "Select") as (
   props: FieldProps
 ) => Element;
 export const TextareaAutosize = mat_textarea_autosize as (
@@ -845,7 +848,9 @@ export const TextareaAutosize = mat_textarea_autosize as (
 export const Container = mat_container as (props: ContainerProps) => Element;
 export const Toolbar = mat_toolbar as (props: ToolbarProps) => Element;
 export const AppBar = mat_app_bar as (props: AppBarProps) => Element;
-export const Grid = mui_named(mat_grid, "Grid") as (props: GridProps) => Element;
+export const Grid = /* @__PURE__ */ mui_named(mat_grid, "Grid") as (
+  props: GridProps
+) => Element;
 export const ScopedCssBaseline = mat_scoped_css_baseline as (
   props: MaterialProps
 ) => Element;
@@ -862,8 +867,10 @@ export const IconButton = mat_icon_button as (
 export const Fab = mat_fab as (props: FabProps) => Element;
 export const ButtonGroup = mat_button_group as (props: ButtonGroupProps) => Element;
 export const Link = mat_link as (props: LinkProps) => Element;
-export const Icon = mui_named(mat_icon, "Icon") as (props: IconProps) => Element;
-export const SvgIcon = mui_named(mat_svg_icon, "SvgIcon") as (
+export const Icon = /* @__PURE__ */ mui_named(mat_icon, "Icon") as (
+  props: IconProps
+) => Element;
+export const SvgIcon = /* @__PURE__ */ mui_named(mat_svg_icon, "SvgIcon") as (
   props: SvgIconProps
 ) => Element;
 export const ImageList = mat_image_list as (props: ImageListProps) => Element;
@@ -902,7 +909,7 @@ export const SwipeableDrawer = mat_swipeable_drawer as (
   props: SwipeableDrawerProps
 ) => Element;
 export const StepIcon = mat_step_icon as (props: StepIconProps) => Element;
-export const StepLabel = mui_named(mat_step_label, "StepLabel") as (
+export const StepLabel = /* @__PURE__ */ mui_named(mat_step_label, "StepLabel") as (
   props: StepLabelProps
 ) => Element;
 export const StepButton = mat_step_button as (props: MaterialProps) => Element;
@@ -947,7 +954,7 @@ export const Badge = mat_badge as (props: BadgeProps) => Element;
 export const Breadcrumbs = mat_breadcrumbs as (props: BreadcrumbsProps) => Element;
 export const ListItemAvatar = mat_list_item_avatar as (props: MaterialProps) => Element;
 export const ListItemIcon = mat_list_item_icon as (props: MaterialProps) => Element;
-export const ListItemSecondaryAction = mui_named(
+export const ListItemSecondaryAction = /* @__PURE__ */ mui_named(
   mat_list_item_secondary_action,
   "ListItemSecondaryAction"
 ) as (props: MaterialProps) => Element;

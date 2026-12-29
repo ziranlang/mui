@@ -122,50 +122,56 @@ function lock(container: any) {
   };
 }
 
-export class ModalManager {
-  containers: Container[] = [];
-  modals: Modal[] = [];
-  add(modal: Modal, container: any) {
-    const known = this.modals.indexOf(modal);
-    if (known >= 0) {
-      return known;
+// A program that never reads ModalManager leaves the whole class out.
+function modalManager() {
+  return class ModalManager {
+    containers: Container[] = [];
+    modals: Modal[] = [];
+    add(modal: Modal, container: any) {
+      const known = this.modals.indexOf(modal);
+      if (known >= 0) {
+        return known;
+      }
+      const index = this.modals.length;
+      this.modals.push(modal);
+      let group = this.containers.find((c) => c.container === container);
+      if (!group) {
+        group = { container, modals: [], hidden: [], restore: null };
+        this.containers.push(group);
+      }
+      group.modals.push(modal);
+      sync(group);
+      return index;
     }
-    const index = this.modals.length;
-    this.modals.push(modal);
-    let group = this.containers.find((c) => c.container === container);
-    if (!group) {
-      group = { container, modals: [], hidden: [], restore: null };
-      this.containers.push(group);
+    mount(modal: Modal, options: any = {}) {
+      const group = this.containers.find((c) => c.modals.includes(modal));
+      if (group && !group.restore && !options.disableScrollLock) {
+        group.restore = lock(group.container);
+      }
     }
-    group.modals.push(modal);
-    sync(group);
-    return index;
-  }
-  mount(modal: Modal, options: any = {}) {
-    const group = this.containers.find((c) => c.modals.includes(modal));
-    if (group && !group.restore && !options.disableScrollLock) {
-      group.restore = lock(group.container);
+    remove(modal: Modal, hidden = true) {
+      const index = this.modals.indexOf(modal);
+      if (index < 0) {
+        return -1;
+      }
+      const group = this.containers.find((c) => c.modals.includes(modal))!;
+      this.modals.splice(index, 1);
+      group.modals.splice(group.modals.indexOf(modal), 1);
+      sync(group);
+      if (!group.modals.length) {
+        group.restore?.();
+        this.containers.splice(this.containers.indexOf(group), 1);
+      }
+      if (modal.modalRef) {
+        hide(modal.modalRef, hidden);
+      }
+      return index;
     }
-  }
-  remove(modal: Modal, hidden = true) {
-    const index = this.modals.indexOf(modal);
-    if (index < 0) {
-      return -1;
+    isTopModal(modal: Modal) {
+      return this.modals.length > 0 && this.modals[this.modals.length - 1] === modal;
     }
-    const group = this.containers.find((c) => c.modals.includes(modal))!;
-    this.modals.splice(index, 1);
-    group.modals.splice(group.modals.indexOf(modal), 1);
-    sync(group);
-    if (!group.modals.length) {
-      group.restore?.();
-      this.containers.splice(this.containers.indexOf(group), 1);
-    }
-    if (modal.modalRef) {
-      hide(modal.modalRef, hidden);
-    }
-    return index;
-  }
-  isTopModal(modal: Modal) {
-    return this.modals.length > 0 && this.modals[this.modals.length - 1] === modal;
-  }
+  };
 }
+
+export const ModalManager = /* @__PURE__ */ modalManager();
+export type ModalManager = InstanceType<typeof ModalManager>;

@@ -40,10 +40,10 @@ for (const [key, value] of Object.entries(material)) {
   } else if (/^[a-z].*Classes$/.test(key) && typeof value === "object") {
     const name = key[0].toUpperCase() + key.slice(1, -7);
     if (variants[name]) {
-      inherited += `export const ${key}={...inputBaseClasses,...generateUtilityClasses("Mui${name}",${JSON.stringify(variants[name])})};\n`;
+      inherited += `export const ${key}=/* @__PURE__ */ Object.assign({}, inputBaseClasses, generateUtilityClasses("Mui${name}",${JSON.stringify(variants[name])}));\n`;
       continue;
     }
-    ts += `export const ${key}=generateUtilityClasses("Mui${name}",${JSON.stringify(Object.keys(value))});\n`;
+    ts += `export const ${key}=/* @__PURE__ */ generateUtilityClasses("Mui${name}",${JSON.stringify(Object.keys(value))});\n`;
   }
 }
 for (const [file, text] of Object.entries({

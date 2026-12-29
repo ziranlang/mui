@@ -2,8 +2,8 @@ import { component, createContext, useContext, useState } from "../react";
 import { createTheme, extendTheme } from "./theme-tools";
 import { mui_theme_props, mui_theme_context, mui_color_context } from "./providers.c";
 
-const Theme = createContext(null);
-const Scheme = createContext(null);
+const Theme = /* @__PURE__ */ createContext(null);
+const Scheme = /* @__PURE__ */ createContext(null);
 let standard: any;
 
 export function useTheme() {
@@ -49,6 +49,6 @@ function ProvideScheme(props: any) {
   );
 }
 
-export const ThemeProvider = component(ProvideTheme);
-export const CssVarsProvider = component(ProvideScheme);
+export const ThemeProvider = /* @__PURE__ */ component(ProvideTheme);
+export const CssVarsProvider = /* @__PURE__ */ component(ProvideScheme);
 export const Experimental_CssVarsProvider = CssVarsProvider;

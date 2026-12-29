@@ -3,7 +3,7 @@ import { unstable_useId, useControlled } from "./hooks";
 import { createFilterOptions } from "./options";
 import { mui_group_options } from "./options.c";
 
-const filter = createFilterOptions<any>();
+const filter = /* @__PURE__ */ createFilterOptions<any>();
 
 function label(option: any) {
   return option.label ?? option;

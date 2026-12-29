@@ -9,12 +9,15 @@ import {
 } from "../react";
 import { mui_event_callback, mui_controlled, mui_fork_ref, mui_chain } from "./hooks.c";
 
-export const ButtonGroupContext = createContext({});
-export const ButtonGroupButtonContext = createContext(undefined);
-export const StepContext = createContext({});
-export const StepperContext = createContext({});
-const SelectFocusSourceContext = createContext(null);
-export const SelectFocusSourceProvider = SelectFocusSourceContext.Provider;
+export const ButtonGroupContext = /* @__PURE__ */ createContext({});
+export const ButtonGroupButtonContext = /* @__PURE__ */ createContext(undefined);
+export const StepContext = /* @__PURE__ */ createContext({});
+export const StepperContext = /* @__PURE__ */ createContext({});
+const SelectFocusSourceContext = /* @__PURE__ */ createContext(null);
+const providerOf = <T>(context: { Provider: T }) => context.Provider;
+export const SelectFocusSourceProvider = /* @__PURE__ */ providerOf(
+  SelectFocusSourceContext
+);
 
 export function useSelectFocusSource() {
   return useContext(SelectFocusSourceContext);

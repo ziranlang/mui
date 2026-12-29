@@ -1,9 +1,10 @@
 import { component, createContext, useContext, useState } from "../react";
+import type { Element } from "ziran";
 import { useControlled, unstable_useId } from "./hooks";
 import { mat_form_control, mat_radio_group } from "./material-forms.c";
 
-const Control = createContext<any>(undefined);
-const Group = createContext<any>(undefined);
+const Control = /* @__PURE__ */ createContext<any>(undefined);
+const Group = /* @__PURE__ */ createContext<any>(undefined);
 
 export function useFormControl() {
   return useContext(Control);
@@ -13,7 +14,7 @@ export function useRadioGroup() {
   return useContext(Group);
 }
 
-export const controlScope = component((props: any) => {
+export const controlScope = /* @__PURE__ */ component((props: any) => {
   const [focused, focus] = useState(false);
   const [filled, fill] = useState(false);
   const [adornedStart, setAdornedStart] = useState(false);
@@ -35,9 +36,13 @@ export const controlScope = component((props: any) => {
     onFocus: () => focus(true),
     onBlur: () => focus(false)
   };
-  return <Control.Provider value={value}>{mat_form_control(props)}</Control.Provider>;
+  return (
+    <Control.Provider value={value}>
+      {mat_form_control(props) as Element}
+    </Control.Provider>
+  );
 });
-export const radioScope = component((props: any) => {
+export const radioScope = /* @__PURE__ */ component((props: any) => {
   const [value, set] = useControlled({
     controlled: props.value,
     default: props.defaultValue,
@@ -52,7 +57,7 @@ export const radioScope = component((props: any) => {
   }
   return (
     <Group.Provider value={{ name, value, onChange }}>
-      {mat_radio_group({ ...props, name, value, onChange })}
+      {mat_radio_group({ ...props, name, value, onChange }) as Element}
     </Group.Provider>
   );
 });

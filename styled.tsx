@@ -2,8 +2,11 @@ import { component, createContext, useContext } from "../react";
 import { useTheme } from "./providers";
 import { mui_styled_node } from "./material-styles.c";
 
-const Engine = createContext({ enableCssLayer: false, injectFirst: false });
-export const StyledEngineProvider = component((props: any) => (
+const Engine = /* @__PURE__ */ createContext({
+  enableCssLayer: false,
+  injectFirst: false
+});
+export const StyledEngineProvider = /* @__PURE__ */ component((props: any) => (
   <Engine.Provider
     value={{ enableCssLayer: !!props.enableCssLayer, injectFirst: !!props.injectFirst }}
   >

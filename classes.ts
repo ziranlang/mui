@@ -12,11 +12,11 @@ export const generateUtilityClasses = mui_classes as (
   slots: string[],
   prefix?: string
 ) => Record<string, string>;
-export const accordionActionsClasses = generateUtilityClasses("MuiAccordionActions", [
-  "root",
-  "spacing"
-]);
-export const accordionClasses = generateUtilityClasses("MuiAccordion", [
+export const accordionActionsClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiAccordionActions",
+  ["root", "spacing"]
+);
+export const accordionClasses = /* @__PURE__ */ generateUtilityClasses("MuiAccordion", [
   "root",
   "heading",
   "rounded",
@@ -25,19 +25,23 @@ export const accordionClasses = generateUtilityClasses("MuiAccordion", [
   "gutters",
   "region"
 ]);
-export const accordionDetailsClasses = generateUtilityClasses("MuiAccordionDetails", [
-  "root"
-]);
-export const accordionSummaryClasses = generateUtilityClasses("MuiAccordionSummary", [
-  "root",
-  "expanded",
-  "focusVisible",
-  "disabled",
-  "gutters",
-  "content",
-  "expandIconWrapper"
-]);
-export const alertClasses = generateUtilityClasses("MuiAlert", [
+export const accordionDetailsClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiAccordionDetails",
+  ["root"]
+);
+export const accordionSummaryClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiAccordionSummary",
+  [
+    "root",
+    "expanded",
+    "focusVisible",
+    "disabled",
+    "gutters",
+    "content",
+    "expandIconWrapper"
+  ]
+);
+export const alertClasses = /* @__PURE__ */ generateUtilityClasses("MuiAlert", [
   "root",
   "action",
   "icon",
@@ -50,8 +54,11 @@ export const alertClasses = generateUtilityClasses("MuiAlert", [
   "outlined",
   "standard"
 ]);
-export const alertTitleClasses = generateUtilityClasses("MuiAlertTitle", ["root"]);
-export const appBarClasses = generateUtilityClasses("MuiAppBar", [
+export const alertTitleClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiAlertTitle",
+  ["root"]
+);
+export const appBarClasses = /* @__PURE__ */ generateUtilityClasses("MuiAppBar", [
   "root",
   "positionFixed",
   "positionAbsolute",
@@ -68,36 +75,39 @@ export const appBarClasses = generateUtilityClasses("MuiAppBar", [
   "colorSuccess",
   "colorWarning"
 ]);
-export const autocompleteClasses = generateUtilityClasses("MuiAutocomplete", [
-  "root",
-  "expanded",
-  "fullWidth",
-  "focused",
-  "focusVisible",
-  "tag",
-  "tagSizeSmall",
-  "tagSizeMedium",
-  "hasPopupIcon",
-  "hasClearIcon",
-  "inputRoot",
-  "input",
-  "inputFocused",
-  "endAdornment",
-  "clearIndicator",
-  "popupIndicator",
-  "popupIndicatorOpen",
-  "popper",
-  "popperDisablePortal",
-  "paper",
-  "listbox",
-  "loading",
-  "noOptions",
-  "status",
-  "option",
-  "groupLabel",
-  "groupUl"
-]);
-export const avatarClasses = generateUtilityClasses("MuiAvatar", [
+export const autocompleteClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiAutocomplete",
+  [
+    "root",
+    "expanded",
+    "fullWidth",
+    "focused",
+    "focusVisible",
+    "tag",
+    "tagSizeSmall",
+    "tagSizeMedium",
+    "hasPopupIcon",
+    "hasClearIcon",
+    "inputRoot",
+    "input",
+    "inputFocused",
+    "endAdornment",
+    "clearIndicator",
+    "popupIndicator",
+    "popupIndicatorOpen",
+    "popper",
+    "popperDisablePortal",
+    "paper",
+    "listbox",
+    "loading",
+    "noOptions",
+    "status",
+    "option",
+    "groupLabel",
+    "groupUl"
+  ]
+);
+export const avatarClasses = /* @__PURE__ */ generateUtilityClasses("MuiAvatar", [
   "root",
   "colorDefault",
   "circular",
@@ -106,15 +116,15 @@ export const avatarClasses = generateUtilityClasses("MuiAvatar", [
   "img",
   "fallback"
 ]);
-export const avatarGroupClasses = generateUtilityClasses("MuiAvatarGroup", [
-  "root",
-  "avatar"
-]);
-export const backdropClasses = generateUtilityClasses("MuiBackdrop", [
+export const avatarGroupClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiAvatarGroup",
+  ["root", "avatar"]
+);
+export const backdropClasses = /* @__PURE__ */ generateUtilityClasses("MuiBackdrop", [
   "root",
   "invisible"
 ]);
-export const badgeClasses = generateUtilityClasses("MuiBadge", [
+export const badgeClasses = /* @__PURE__ */ generateUtilityClasses("MuiBadge", [
   "root",
   "badge",
   "dot",
@@ -141,26 +151,24 @@ export const badgeClasses = generateUtilityClasses("MuiBadge", [
   "anchorOriginBottomRightCircular",
   "anchorOriginBottomRightRectangular"
 ]);
-export const bottomNavigationActionClasses = generateUtilityClasses(
+export const bottomNavigationActionClasses = /* @__PURE__ */ generateUtilityClasses(
   "MuiBottomNavigationAction",
   ["root", "iconOnly", "selected", "label"]
 );
-export const bottomNavigationClasses = generateUtilityClasses("MuiBottomNavigation", [
-  "root"
-]);
-export const boxClasses = generateUtilityClasses("MuiBox", ["root"]);
-export const breadcrumbsClasses = generateUtilityClasses("MuiBreadcrumbs", [
-  "root",
-  "ol",
-  "li",
-  "separator"
-]);
-export const buttonBaseClasses = generateUtilityClasses("MuiButtonBase", [
-  "root",
-  "disabled",
-  "focusVisible"
-]);
-export const buttonClasses = generateUtilityClasses("MuiButton", [
+export const bottomNavigationClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiBottomNavigation",
+  ["root"]
+);
+export const boxClasses = /* @__PURE__ */ generateUtilityClasses("MuiBox", ["root"]);
+export const breadcrumbsClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiBreadcrumbs",
+  ["root", "ol", "li", "separator"]
+);
+export const buttonBaseClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiButtonBase",
+  ["root", "disabled", "focusVisible"]
+);
+export const buttonClasses = /* @__PURE__ */ generateUtilityClasses("MuiButton", [
   "root",
   "text",
   "outlined",
@@ -190,48 +198,49 @@ export const buttonClasses = generateUtilityClasses("MuiButton", [
   "loadingPositionStart",
   "loadingPositionEnd"
 ]);
-export const buttonGroupClasses = generateUtilityClasses("MuiButtonGroup", [
-  "root",
-  "contained",
-  "outlined",
-  "text",
-  "disableElevation",
-  "disabled",
-  "firstButton",
-  "fullWidth",
-  "horizontal",
-  "vertical",
-  "colorPrimary",
-  "colorSecondary",
-  "grouped",
-  "lastButton",
-  "middleButton"
-]);
-export const cardActionAreaClasses = generateUtilityClasses("MuiCardActionArea", [
-  "root",
-  "focusVisible",
-  "focusHighlight"
-]);
-export const cardActionsClasses = generateUtilityClasses("MuiCardActions", [
-  "root",
-  "spacing"
-]);
-export const cardClasses = generateUtilityClasses("MuiCard", ["root"]);
-export const cardContentClasses = generateUtilityClasses("MuiCardContent", ["root"]);
-export const cardHeaderClasses = generateUtilityClasses("MuiCardHeader", [
-  "root",
-  "avatar",
-  "action",
-  "content",
-  "title",
-  "subheader"
-]);
-export const cardMediaClasses = generateUtilityClasses("MuiCardMedia", [
+export const buttonGroupClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiButtonGroup",
+  [
+    "root",
+    "contained",
+    "outlined",
+    "text",
+    "disableElevation",
+    "disabled",
+    "firstButton",
+    "fullWidth",
+    "horizontal",
+    "vertical",
+    "colorPrimary",
+    "colorSecondary",
+    "grouped",
+    "lastButton",
+    "middleButton"
+  ]
+);
+export const cardActionAreaClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiCardActionArea",
+  ["root", "focusVisible", "focusHighlight"]
+);
+export const cardActionsClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiCardActions",
+  ["root", "spacing"]
+);
+export const cardClasses = /* @__PURE__ */ generateUtilityClasses("MuiCard", ["root"]);
+export const cardContentClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiCardContent",
+  ["root"]
+);
+export const cardHeaderClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiCardHeader",
+  ["root", "avatar", "action", "content", "title", "subheader"]
+);
+export const cardMediaClasses = /* @__PURE__ */ generateUtilityClasses("MuiCardMedia", [
   "root",
   "media",
   "img"
 ]);
-export const checkboxClasses = generateUtilityClasses("MuiCheckbox", [
+export const checkboxClasses = /* @__PURE__ */ generateUtilityClasses("MuiCheckbox", [
   "root",
   "checked",
   "disabled",
@@ -241,7 +250,7 @@ export const checkboxClasses = generateUtilityClasses("MuiCheckbox", [
   "sizeSmall",
   "sizeMedium"
 ]);
-export const chipClasses = generateUtilityClasses("MuiChip", [
+export const chipClasses = /* @__PURE__ */ generateUtilityClasses("MuiChip", [
   "root",
   "sizeSmall",
   "sizeMedium",
@@ -263,18 +272,21 @@ export const chipClasses = generateUtilityClasses("MuiChip", [
   "deleteIcon",
   "focusVisible"
 ]);
-export const circularProgressClasses = generateUtilityClasses("MuiCircularProgress", [
-  "root",
-  "determinate",
-  "indeterminate",
-  "colorPrimary",
-  "colorSecondary",
-  "svg",
-  "track",
-  "circle",
-  "circleDisableShrink"
-]);
-export const collapseClasses = generateUtilityClasses("MuiCollapse", [
+export const circularProgressClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiCircularProgress",
+  [
+    "root",
+    "determinate",
+    "indeterminate",
+    "colorPrimary",
+    "colorSecondary",
+    "svg",
+    "track",
+    "circle",
+    "circleDisableShrink"
+  ]
+);
+export const collapseClasses = /* @__PURE__ */ generateUtilityClasses("MuiCollapse", [
   "root",
   "horizontal",
   "vertical",
@@ -283,7 +295,7 @@ export const collapseClasses = generateUtilityClasses("MuiCollapse", [
   "wrapper",
   "wrapperInner"
 ]);
-export const containerClasses = generateUtilityClasses("MuiContainer", [
+export const containerClasses = /* @__PURE__ */ generateUtilityClasses("MuiContainer", [
   "root",
   "disableGutters",
   "fixed",
@@ -293,11 +305,11 @@ export const containerClasses = generateUtilityClasses("MuiContainer", [
   "maxWidthLg",
   "maxWidthXl"
 ]);
-export const dialogActionsClasses = generateUtilityClasses("MuiDialogActions", [
-  "root",
-  "spacing"
-]);
-export const dialogClasses = generateUtilityClasses("MuiDialog", [
+export const dialogActionsClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiDialogActions",
+  ["root", "spacing"]
+);
+export const dialogClasses = /* @__PURE__ */ generateUtilityClasses("MuiDialog", [
   "root",
   "backdrop",
   "scrollPaper",
@@ -313,15 +325,19 @@ export const dialogClasses = generateUtilityClasses("MuiDialog", [
   "paperFullWidth",
   "paperFullScreen"
 ]);
-export const dialogContentClasses = generateUtilityClasses("MuiDialogContent", [
-  "root",
-  "dividers"
-]);
-export const dialogContentTextClasses = generateUtilityClasses("MuiDialogContentText", [
-  "root"
-]);
-export const dialogTitleClasses = generateUtilityClasses("MuiDialogTitle", ["root"]);
-export const dividerClasses = generateUtilityClasses("MuiDivider", [
+export const dialogContentClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiDialogContent",
+  ["root", "dividers"]
+);
+export const dialogContentTextClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiDialogContentText",
+  ["root"]
+);
+export const dialogTitleClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiDialogTitle",
+  ["root"]
+);
+export const dividerClasses = /* @__PURE__ */ generateUtilityClasses("MuiDivider", [
   "root",
   "absolute",
   "fullWidth",
@@ -335,7 +351,7 @@ export const dividerClasses = generateUtilityClasses("MuiDivider", [
   "wrapper",
   "wrapperVertical"
 ]);
-export const drawerClasses = generateUtilityClasses("MuiDrawer", [
+export const drawerClasses = /* @__PURE__ */ generateUtilityClasses("MuiDrawer", [
   "root",
   "docked",
   "paper",
@@ -345,7 +361,7 @@ export const drawerClasses = generateUtilityClasses("MuiDrawer", [
   "anchorBottom",
   "modal"
 ]);
-export const fabClasses = generateUtilityClasses("MuiFab", [
+export const fabClasses = /* @__PURE__ */ generateUtilityClasses("MuiFab", [
   "root",
   "primary",
   "secondary",
@@ -362,43 +378,45 @@ export const fabClasses = generateUtilityClasses("MuiFab", [
   "warning",
   "success"
 ]);
-export const formControlClasses = generateUtilityClasses("MuiFormControl", [
-  "root",
-  "marginNone",
-  "marginNormal",
-  "marginDense",
-  "fullWidth",
-  "disabled"
-]);
-export const formControlLabelClasses = generateUtilityClasses("MuiFormControlLabel", [
-  "root",
-  "labelPlacementStart",
-  "labelPlacementEnd",
-  "labelPlacementTop",
-  "labelPlacementBottom",
-  "disabled",
-  "label",
-  "error",
-  "required",
-  "asterisk"
-]);
-export const formGroupClasses = generateUtilityClasses("MuiFormGroup", [
+export const formControlClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiFormControl",
+  ["root", "marginNone", "marginNormal", "marginDense", "fullWidth", "disabled"]
+);
+export const formControlLabelClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiFormControlLabel",
+  [
+    "root",
+    "labelPlacementStart",
+    "labelPlacementEnd",
+    "labelPlacementTop",
+    "labelPlacementBottom",
+    "disabled",
+    "label",
+    "error",
+    "required",
+    "asterisk"
+  ]
+);
+export const formGroupClasses = /* @__PURE__ */ generateUtilityClasses("MuiFormGroup", [
   "root",
   "row",
   "error"
 ]);
-export const formHelperTextClasses = generateUtilityClasses("MuiFormHelperText", [
-  "root",
-  "error",
-  "disabled",
-  "sizeSmall",
-  "sizeMedium",
-  "contained",
-  "focused",
-  "filled",
-  "required"
-]);
-export const formLabelClasses = generateUtilityClasses("MuiFormLabel", [
+export const formHelperTextClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiFormHelperText",
+  [
+    "root",
+    "error",
+    "disabled",
+    "sizeSmall",
+    "sizeMedium",
+    "contained",
+    "focused",
+    "filled",
+    "required"
+  ]
+);
+export const formLabelClasses = /* @__PURE__ */ generateUtilityClasses("MuiFormLabel", [
   "root",
   "colorSecondary",
   "focused",
@@ -408,7 +426,7 @@ export const formLabelClasses = generateUtilityClasses("MuiFormLabel", [
   "required",
   "asterisk"
 ]);
-export const gridClasses = generateUtilityClasses("MuiGrid", [
+export const gridClasses = /* @__PURE__ */ generateUtilityClasses("MuiGrid", [
   "root",
   "container",
   "spacing-xs-0",
@@ -498,26 +516,29 @@ export const gridClasses = generateUtilityClasses("MuiGrid", [
   "grid-xl-11",
   "grid-xl-12"
 ]);
-export const iconButtonClasses = generateUtilityClasses("MuiIconButton", [
-  "root",
-  "disabled",
-  "colorInherit",
-  "colorPrimary",
-  "colorSecondary",
-  "colorError",
-  "colorInfo",
-  "colorSuccess",
-  "colorWarning",
-  "edgeStart",
-  "edgeEnd",
-  "sizeSmall",
-  "sizeMedium",
-  "sizeLarge",
-  "loading",
-  "loadingIndicator",
-  "loadingWrapper"
-]);
-export const iconClasses = generateUtilityClasses("MuiIcon", [
+export const iconButtonClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiIconButton",
+  [
+    "root",
+    "disabled",
+    "colorInherit",
+    "colorPrimary",
+    "colorSecondary",
+    "colorError",
+    "colorInfo",
+    "colorSuccess",
+    "colorWarning",
+    "edgeStart",
+    "edgeEnd",
+    "sizeSmall",
+    "sizeMedium",
+    "sizeLarge",
+    "loading",
+    "loadingIndicator",
+    "loadingWrapper"
+  ]
+);
+export const iconClasses = /* @__PURE__ */ generateUtilityClasses("MuiIcon", [
   "root",
   "colorPrimary",
   "colorSecondary",
@@ -529,45 +550,47 @@ export const iconClasses = generateUtilityClasses("MuiIcon", [
   "fontSizeMedium",
   "fontSizeLarge"
 ]);
-export const imageListClasses = generateUtilityClasses("MuiImageList", [
+export const imageListClasses = /* @__PURE__ */ generateUtilityClasses("MuiImageList", [
   "root",
   "masonry",
   "quilted",
   "standard",
   "woven"
 ]);
-export const imageListItemBarClasses = generateUtilityClasses("MuiImageListItemBar", [
-  "root",
-  "positionBottom",
-  "positionTop",
-  "positionBelow",
-  "actionPositionLeft",
-  "actionPositionRight",
-  "titleWrap",
-  "title",
-  "subtitle",
-  "actionIcon"
-]);
-export const imageListItemClasses = generateUtilityClasses("MuiImageListItem", [
-  "root",
-  "img",
-  "standard",
-  "woven",
-  "masonry",
-  "quilted"
-]);
-export const inputAdornmentClasses = generateUtilityClasses("MuiInputAdornment", [
-  "root",
-  "filled",
-  "standard",
-  "outlined",
-  "positionStart",
-  "positionEnd",
-  "disablePointerEvents",
-  "hiddenLabel",
-  "sizeSmall"
-]);
-export const inputBaseClasses = generateUtilityClasses("MuiInputBase", [
+export const imageListItemBarClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiImageListItemBar",
+  [
+    "root",
+    "positionBottom",
+    "positionTop",
+    "positionBelow",
+    "actionPositionLeft",
+    "actionPositionRight",
+    "titleWrap",
+    "title",
+    "subtitle",
+    "actionIcon"
+  ]
+);
+export const imageListItemClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiImageListItem",
+  ["root", "img", "standard", "woven", "masonry", "quilted"]
+);
+export const inputAdornmentClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiInputAdornment",
+  [
+    "root",
+    "filled",
+    "standard",
+    "outlined",
+    "positionStart",
+    "positionEnd",
+    "disablePointerEvents",
+    "hiddenLabel",
+    "sizeSmall"
+  ]
+);
+export const inputBaseClasses = /* @__PURE__ */ generateUtilityClasses("MuiInputBase", [
   "root",
   "formControl",
   "focused",
@@ -584,35 +607,41 @@ export const inputBaseClasses = generateUtilityClasses("MuiInputBase", [
   "input",
   "inputTypeSearch"
 ]);
-export const inputLabelClasses = generateUtilityClasses("MuiInputLabel", [
-  "root",
-  "focused",
-  "disabled",
-  "error",
-  "required",
-  "asterisk",
-  "formControl",
-  "sizeSmall",
-  "shrink",
-  "animated",
-  "standard",
-  "filled",
-  "outlined"
-]);
-export const linearProgressClasses = generateUtilityClasses("MuiLinearProgress", [
-  "root",
-  "colorPrimary",
-  "colorSecondary",
-  "determinate",
-  "indeterminate",
-  "buffer",
-  "query",
-  "dashed",
-  "bar",
-  "bar1",
-  "bar2"
-]);
-export const linkClasses = generateUtilityClasses("MuiLink", [
+export const inputLabelClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiInputLabel",
+  [
+    "root",
+    "focused",
+    "disabled",
+    "error",
+    "required",
+    "asterisk",
+    "formControl",
+    "sizeSmall",
+    "shrink",
+    "animated",
+    "standard",
+    "filled",
+    "outlined"
+  ]
+);
+export const linearProgressClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiLinearProgress",
+  [
+    "root",
+    "colorPrimary",
+    "colorSecondary",
+    "determinate",
+    "indeterminate",
+    "buffer",
+    "query",
+    "dashed",
+    "bar",
+    "bar1",
+    "bar2"
+  ]
+);
+export const linkClasses = /* @__PURE__ */ generateUtilityClasses("MuiLink", [
   "root",
   "underlineNone",
   "underlineHover",
@@ -620,27 +649,30 @@ export const linkClasses = generateUtilityClasses("MuiLink", [
   "button",
   "focusVisible"
 ]);
-export const listClasses = generateUtilityClasses("MuiList", [
+export const listClasses = /* @__PURE__ */ generateUtilityClasses("MuiList", [
   "root",
   "padding",
   "dense",
   "subheader"
 ]);
-export const listItemAvatarClasses = generateUtilityClasses("MuiListItemAvatar", [
-  "root",
-  "alignItemsFlexStart"
-]);
-export const listItemButtonClasses = generateUtilityClasses("MuiListItemButton", [
-  "root",
-  "focusVisible",
-  "dense",
-  "alignItemsFlexStart",
-  "disabled",
-  "divider",
-  "gutters",
-  "selected"
-]);
-export const listItemClasses = generateUtilityClasses("MuiListItem", [
+export const listItemAvatarClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiListItemAvatar",
+  ["root", "alignItemsFlexStart"]
+);
+export const listItemButtonClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiListItemButton",
+  [
+    "root",
+    "focusVisible",
+    "dense",
+    "alignItemsFlexStart",
+    "disabled",
+    "divider",
+    "gutters",
+    "selected"
+  ]
+);
+export const listItemClasses = /* @__PURE__ */ generateUtilityClasses("MuiListItem", [
   "root",
   "dense",
   "alignItemsFlexStart",
@@ -649,32 +681,28 @@ export const listItemClasses = generateUtilityClasses("MuiListItem", [
   "padding",
   "secondaryAction"
 ]);
-export const listItemIconClasses = generateUtilityClasses("MuiListItemIcon", [
-  "root",
-  "alignItemsFlexStart"
-]);
-export const listItemSecondaryActionClasses = generateUtilityClasses(
+export const listItemIconClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiListItemIcon",
+  ["root", "alignItemsFlexStart"]
+);
+export const listItemSecondaryActionClasses = /* @__PURE__ */ generateUtilityClasses(
   "MuiListItemSecondaryAction",
   ["root", "disableGutters"]
 );
-export const listItemTextClasses = generateUtilityClasses("MuiListItemText", [
+export const listItemTextClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiListItemText",
+  ["root", "multiline", "dense", "inset", "primary", "secondary"]
+);
+export const listSubheaderClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiListSubheader",
+  ["root", "colorPrimary", "colorInherit", "gutters", "inset", "sticky"]
+);
+export const menuClasses = /* @__PURE__ */ generateUtilityClasses("MuiMenu", [
   "root",
-  "multiline",
-  "dense",
-  "inset",
-  "primary",
-  "secondary"
+  "paper",
+  "list"
 ]);
-export const listSubheaderClasses = generateUtilityClasses("MuiListSubheader", [
-  "root",
-  "colorPrimary",
-  "colorInherit",
-  "gutters",
-  "inset",
-  "sticky"
-]);
-export const menuClasses = generateUtilityClasses("MuiMenu", ["root", "paper", "list"]);
-export const menuItemClasses = generateUtilityClasses("MuiMenuItem", [
+export const menuItemClasses = /* @__PURE__ */ generateUtilityClasses("MuiMenuItem", [
   "root",
   "focusVisible",
   "dense",
@@ -683,61 +711,68 @@ export const menuItemClasses = generateUtilityClasses("MuiMenuItem", [
   "gutters",
   "selected"
 ]);
-export const mobileStepperClasses = generateUtilityClasses("MuiMobileStepper", [
-  "root",
-  "positionBottom",
-  "positionTop",
-  "positionStatic",
-  "dots",
-  "dot",
-  "dotActive",
-  "progress"
-]);
-export const modalClasses = generateUtilityClasses("MuiModal", [
+export const mobileStepperClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiMobileStepper",
+  [
+    "root",
+    "positionBottom",
+    "positionTop",
+    "positionStatic",
+    "dots",
+    "dot",
+    "dotActive",
+    "progress"
+  ]
+);
+export const modalClasses = /* @__PURE__ */ generateUtilityClasses("MuiModal", [
   "root",
   "hidden",
   "backdrop"
 ]);
-export const nativeSelectClasses = generateUtilityClasses("MuiNativeSelect", [
-  "root",
-  "select",
-  "multiple",
-  "filled",
-  "outlined",
-  "standard",
-  "disabled",
-  "icon",
-  "iconFilled",
-  "iconOutlined",
-  "iconStandard",
-  "nativeInput",
-  "error"
-]);
-export const paginationClasses = generateUtilityClasses("MuiPagination", [
-  "root",
-  "ul",
-  "outlined",
-  "text"
-]);
-export const paginationItemClasses = generateUtilityClasses("MuiPaginationItem", [
-  "root",
-  "page",
-  "sizeSmall",
-  "sizeLarge",
-  "text",
-  "outlined",
-  "rounded",
-  "ellipsis",
-  "firstLast",
-  "previousNext",
-  "focusVisible",
-  "disabled",
-  "selected",
-  "icon",
-  "colorPrimary",
-  "colorSecondary"
-]);
-export const paperClasses = generateUtilityClasses("MuiPaper", [
+export const nativeSelectClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiNativeSelect",
+  [
+    "root",
+    "select",
+    "multiple",
+    "filled",
+    "outlined",
+    "standard",
+    "disabled",
+    "icon",
+    "iconFilled",
+    "iconOutlined",
+    "iconStandard",
+    "nativeInput",
+    "error"
+  ]
+);
+export const paginationClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiPagination",
+  ["root", "ul", "outlined", "text"]
+);
+export const paginationItemClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiPaginationItem",
+  [
+    "root",
+    "page",
+    "sizeSmall",
+    "sizeLarge",
+    "text",
+    "outlined",
+    "rounded",
+    "ellipsis",
+    "firstLast",
+    "previousNext",
+    "focusVisible",
+    "disabled",
+    "selected",
+    "icon",
+    "colorPrimary",
+    "colorSecondary"
+  ]
+);
+export const paperClasses = /* @__PURE__ */ generateUtilityClasses("MuiPaper", [
   "root",
   "rounded",
   "outlined",
@@ -768,9 +803,14 @@ export const paperClasses = generateUtilityClasses("MuiPaper", [
   "elevation23",
   "elevation24"
 ]);
-export const popoverClasses = generateUtilityClasses("MuiPopover", ["root", "paper"]);
-export const popperClasses = generateUtilityClasses("MuiPopper", ["root"]);
-export const radioClasses = generateUtilityClasses("MuiRadio", [
+export const popoverClasses = /* @__PURE__ */ generateUtilityClasses("MuiPopover", [
+  "root",
+  "paper"
+]);
+export const popperClasses = /* @__PURE__ */ generateUtilityClasses("MuiPopper", [
+  "root"
+]);
+export const radioClasses = /* @__PURE__ */ generateUtilityClasses("MuiRadio", [
   "root",
   "checked",
   "disabled",
@@ -778,12 +818,11 @@ export const radioClasses = generateUtilityClasses("MuiRadio", [
   "colorSecondary",
   "sizeSmall"
 ]);
-export const radioGroupClasses = generateUtilityClasses("MuiRadioGroup", [
-  "root",
-  "row",
-  "error"
-]);
-export const ratingClasses = generateUtilityClasses("MuiRating", [
+export const radioGroupClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiRadioGroup",
+  ["root", "row", "error"]
+);
+export const ratingClasses = /* @__PURE__ */ generateUtilityClasses("MuiRating", [
   "root",
   "sizeSmall",
   "sizeMedium",
@@ -803,10 +842,11 @@ export const ratingClasses = generateUtilityClasses("MuiRating", [
   "iconActive",
   "decimal"
 ]);
-export const scopedCssBaselineClasses = generateUtilityClasses("MuiScopedCssBaseline", [
-  "root"
-]);
-export const selectClasses = generateUtilityClasses("MuiSelect", [
+export const scopedCssBaselineClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiScopedCssBaseline",
+  ["root"]
+);
+export const selectClasses = /* @__PURE__ */ generateUtilityClasses("MuiSelect", [
   "root",
   "select",
   "multiple",
@@ -820,7 +860,7 @@ export const selectClasses = generateUtilityClasses("MuiSelect", [
   "nativeInput",
   "error"
 ]);
-export const skeletonClasses = generateUtilityClasses("MuiSkeleton", [
+export const skeletonClasses = /* @__PURE__ */ generateUtilityClasses("MuiSkeleton", [
   "root",
   "text",
   "rectangular",
@@ -832,7 +872,7 @@ export const skeletonClasses = generateUtilityClasses("MuiSkeleton", [
   "fitContent",
   "heightAuto"
 ]);
-export const sliderClasses = generateUtilityClasses("MuiSlider", [
+export const sliderClasses = /* @__PURE__ */ generateUtilityClasses("MuiSlider", [
   "root",
   "active",
   "colorPrimary",
@@ -861,7 +901,7 @@ export const sliderClasses = generateUtilityClasses("MuiSlider", [
   "valueLabelLabel",
   "vertical"
 ]);
-export const snackbarClasses = generateUtilityClasses("MuiSnackbar", [
+export const snackbarClasses = /* @__PURE__ */ generateUtilityClasses("MuiSnackbar", [
   "root",
   "anchorOriginTopCenter",
   "anchorOriginBottomCenter",
@@ -870,23 +910,25 @@ export const snackbarClasses = generateUtilityClasses("MuiSnackbar", [
   "anchorOriginTopLeft",
   "anchorOriginBottomLeft"
 ]);
-export const snackbarContentClasses = generateUtilityClasses("MuiSnackbarContent", [
-  "root",
-  "message",
-  "action"
-]);
-export const speedDialActionClasses = generateUtilityClasses("MuiSpeedDialAction", [
-  "fab",
-  "fabClosed",
-  "staticTooltip",
-  "staticTooltipClosed",
-  "staticTooltipLabel",
-  "tooltipPlacementLeft",
-  "tooltipPlacementRight",
-  "tooltipPlacementTop",
-  "tooltipPlacementBottom"
-]);
-export const speedDialClasses = generateUtilityClasses("MuiSpeedDial", [
+export const snackbarContentClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiSnackbarContent",
+  ["root", "message", "action"]
+);
+export const speedDialActionClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiSpeedDialAction",
+  [
+    "fab",
+    "fabClosed",
+    "staticTooltip",
+    "staticTooltipClosed",
+    "staticTooltipLabel",
+    "tooltipPlacementLeft",
+    "tooltipPlacementRight",
+    "tooltipPlacementTop",
+    "tooltipPlacementBottom"
+  ]
+);
+export const speedDialClasses = /* @__PURE__ */ generateUtilityClasses("MuiSpeedDial", [
   "root",
   "fab",
   "directionUp",
@@ -896,51 +938,49 @@ export const speedDialClasses = generateUtilityClasses("MuiSpeedDial", [
   "actions",
   "actionsClosed"
 ]);
-export const speedDialIconClasses = generateUtilityClasses("MuiSpeedDialIcon", [
-  "root",
-  "icon",
-  "iconOpen",
-  "iconWithOpenIconOpen",
-  "openIcon",
-  "openIconOpen"
+export const speedDialIconClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiSpeedDialIcon",
+  ["root", "icon", "iconOpen", "iconWithOpenIconOpen", "openIcon", "openIconOpen"]
+);
+export const stackClasses = /* @__PURE__ */ generateUtilityClasses("MuiStack", [
+  "root"
 ]);
-export const stackClasses = generateUtilityClasses("MuiStack", ["root"]);
-export const stepButtonClasses = generateUtilityClasses("MuiStepButton", [
-  "root",
-  "horizontal",
-  "vertical",
-  "touchRipple"
-]);
-export const stepClasses = generateUtilityClasses("MuiStep", [
+export const stepButtonClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiStepButton",
+  ["root", "horizontal", "vertical", "touchRipple"]
+);
+export const stepClasses = /* @__PURE__ */ generateUtilityClasses("MuiStep", [
   "root",
   "horizontal",
   "vertical",
   "alternativeLabel",
   "completed"
 ]);
-export const stepConnectorClasses = generateUtilityClasses("MuiStepConnector", [
-  "root",
-  "horizontal",
-  "vertical",
-  "alternativeLabel",
-  "active",
-  "completed",
-  "disabled",
-  "line"
-]);
-export const stepContentClasses = generateUtilityClasses("MuiStepContent", [
-  "root",
-  "last",
-  "transition"
-]);
-export const stepIconClasses = generateUtilityClasses("MuiStepIcon", [
+export const stepConnectorClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiStepConnector",
+  [
+    "root",
+    "horizontal",
+    "vertical",
+    "alternativeLabel",
+    "active",
+    "completed",
+    "disabled",
+    "line"
+  ]
+);
+export const stepContentClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiStepContent",
+  ["root", "last", "transition"]
+);
+export const stepIconClasses = /* @__PURE__ */ generateUtilityClasses("MuiStepIcon", [
   "root",
   "active",
   "completed",
   "error",
   "text"
 ]);
-export const stepLabelClasses = generateUtilityClasses("MuiStepLabel", [
+export const stepLabelClasses = /* @__PURE__ */ generateUtilityClasses("MuiStepLabel", [
   "root",
   "horizontal",
   "vertical",
@@ -953,14 +993,14 @@ export const stepLabelClasses = generateUtilityClasses("MuiStepLabel", [
   "alternativeLabel",
   "labelContainer"
 ]);
-export const stepperClasses = generateUtilityClasses("MuiStepper", [
+export const stepperClasses = /* @__PURE__ */ generateUtilityClasses("MuiStepper", [
   "root",
   "horizontal",
   "vertical",
   "nonLinear",
   "alternativeLabel"
 ]);
-export const svgIconClasses = generateUtilityClasses("MuiSvgIcon", [
+export const svgIconClasses = /* @__PURE__ */ generateUtilityClasses("MuiSvgIcon", [
   "root",
   "colorPrimary",
   "colorSecondary",
@@ -972,7 +1012,7 @@ export const svgIconClasses = generateUtilityClasses("MuiSvgIcon", [
   "fontSizeMedium",
   "fontSizeLarge"
 ]);
-export const switchClasses = generateUtilityClasses("MuiSwitch", [
+export const switchClasses = /* @__PURE__ */ generateUtilityClasses("MuiSwitch", [
   "root",
   "edgeStart",
   "edgeEnd",
@@ -987,7 +1027,7 @@ export const switchClasses = generateUtilityClasses("MuiSwitch", [
   "thumb",
   "track"
 ]);
-export const tabClasses = generateUtilityClasses("MuiTab", [
+export const tabClasses = /* @__PURE__ */ generateUtilityClasses("MuiTab", [
   "root",
   "labelIcon",
   "textColorInherit",
@@ -999,14 +1039,14 @@ export const tabClasses = generateUtilityClasses("MuiTab", [
   "wrapped",
   "icon"
 ]);
-export const tabScrollButtonClasses = generateUtilityClasses("MuiTabScrollButton", [
-  "root",
-  "vertical",
-  "horizontal",
-  "disabled"
+export const tabScrollButtonClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiTabScrollButton",
+  ["root", "vertical", "horizontal", "disabled"]
+);
+export const tableBodyClasses = /* @__PURE__ */ generateUtilityClasses("MuiTableBody", [
+  "root"
 ]);
-export const tableBodyClasses = generateUtilityClasses("MuiTableBody", ["root"]);
-export const tableCellClasses = generateUtilityClasses("MuiTableCell", [
+export const tableCellClasses = /* @__PURE__ */ generateUtilityClasses("MuiTableCell", [
   "root",
   "head",
   "body",
@@ -1021,47 +1061,53 @@ export const tableCellClasses = generateUtilityClasses("MuiTableCell", [
   "alignJustify",
   "stickyHeader"
 ]);
-export const tableClasses = generateUtilityClasses("MuiTable", [
+export const tableClasses = /* @__PURE__ */ generateUtilityClasses("MuiTable", [
   "root",
   "stickyHeader"
 ]);
-export const tableContainerClasses = generateUtilityClasses("MuiTableContainer", [
+export const tableContainerClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiTableContainer",
+  ["root"]
+);
+export const tableFooterClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiTableFooter",
+  ["root"]
+);
+export const tableHeadClasses = /* @__PURE__ */ generateUtilityClasses("MuiTableHead", [
   "root"
 ]);
-export const tableFooterClasses = generateUtilityClasses("MuiTableFooter", ["root"]);
-export const tableHeadClasses = generateUtilityClasses("MuiTableHead", ["root"]);
-export const tablePaginationActionsClasses = generateUtilityClasses(
+export const tablePaginationActionsClasses = /* @__PURE__ */ generateUtilityClasses(
   "MuiTablePaginationActions",
   ["root"]
 );
-export const tablePaginationClasses = generateUtilityClasses("MuiTablePagination", [
-  "root",
-  "toolbar",
-  "spacer",
-  "selectLabel",
-  "selectRoot",
-  "select",
-  "selectIcon",
-  "input",
-  "menuItem",
-  "displayedRows",
-  "actions"
-]);
-export const tableRowClasses = generateUtilityClasses("MuiTableRow", [
+export const tablePaginationClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiTablePagination",
+  [
+    "root",
+    "toolbar",
+    "spacer",
+    "selectLabel",
+    "selectRoot",
+    "select",
+    "selectIcon",
+    "input",
+    "menuItem",
+    "displayedRows",
+    "actions"
+  ]
+);
+export const tableRowClasses = /* @__PURE__ */ generateUtilityClasses("MuiTableRow", [
   "root",
   "selected",
   "hover",
   "head",
   "footer"
 ]);
-export const tableSortLabelClasses = generateUtilityClasses("MuiTableSortLabel", [
-  "root",
-  "active",
-  "icon",
-  "directionDesc",
-  "directionAsc"
-]);
-export const tabsClasses = generateUtilityClasses("MuiTabs", [
+export const tableSortLabelClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiTableSortLabel",
+  ["root", "active", "icon", "directionDesc", "directionAsc"]
+);
+export const tabsClasses = /* @__PURE__ */ generateUtilityClasses("MuiTabs", [
   "root",
   "vertical",
   "list",
@@ -1075,38 +1121,46 @@ export const tabsClasses = generateUtilityClasses("MuiTabs", [
   "scrollButtonsHideMobile",
   "indicator"
 ]);
-export const textFieldClasses = generateUtilityClasses("MuiTextField", ["root"]);
-export const toggleButtonClasses = generateUtilityClasses("MuiToggleButton", [
-  "root",
-  "disabled",
-  "selected",
-  "standard",
-  "primary",
-  "secondary",
-  "sizeSmall",
-  "sizeMedium",
-  "sizeLarge",
-  "fullWidth"
+export const textFieldClasses = /* @__PURE__ */ generateUtilityClasses("MuiTextField", [
+  "root"
 ]);
-export const toggleButtonGroupClasses = generateUtilityClasses("MuiToggleButtonGroup", [
-  "root",
-  "selected",
-  "horizontal",
-  "vertical",
-  "disabled",
-  "grouped",
-  "fullWidth",
-  "firstButton",
-  "lastButton",
-  "middleButton"
-]);
-export const toolbarClasses = generateUtilityClasses("MuiToolbar", [
+export const toggleButtonClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiToggleButton",
+  [
+    "root",
+    "disabled",
+    "selected",
+    "standard",
+    "primary",
+    "secondary",
+    "sizeSmall",
+    "sizeMedium",
+    "sizeLarge",
+    "fullWidth"
+  ]
+);
+export const toggleButtonGroupClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiToggleButtonGroup",
+  [
+    "root",
+    "selected",
+    "horizontal",
+    "vertical",
+    "disabled",
+    "grouped",
+    "fullWidth",
+    "firstButton",
+    "lastButton",
+    "middleButton"
+  ]
+);
+export const toolbarClasses = /* @__PURE__ */ generateUtilityClasses("MuiToolbar", [
   "root",
   "gutters",
   "regular",
   "dense"
 ]);
-export const tooltipClasses = generateUtilityClasses("MuiTooltip", [
+export const tooltipClasses = /* @__PURE__ */ generateUtilityClasses("MuiTooltip", [
   "popper",
   "popperInteractive",
   "popperArrow",
@@ -1120,41 +1174,48 @@ export const tooltipClasses = generateUtilityClasses("MuiTooltip", [
   "tooltipPlacementBottom",
   "arrow"
 ]);
-export const touchRippleClasses = generateUtilityClasses("MuiTouchRipple", [
-  "root",
-  "ripple",
-  "rippleVisible",
-  "ripplePulsate",
-  "child",
-  "childLeaving",
-  "childPulsate"
-]);
-export const typographyClasses = generateUtilityClasses("MuiTypography", [
-  "root",
-  "h1",
-  "h2",
-  "h3",
-  "h4",
-  "h5",
-  "h6",
-  "subtitle1",
-  "subtitle2",
-  "body1",
-  "body2",
-  "inherit",
-  "button",
-  "caption",
-  "overline",
-  "alignLeft",
-  "alignRight",
-  "alignCenter",
-  "alignJustify",
-  "noWrap",
-  "gutterBottom"
-]);
-export const filledInputClasses = {
-  ...inputBaseClasses,
-  ...generateUtilityClasses("MuiFilledInput", [
+export const touchRippleClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiTouchRipple",
+  [
+    "root",
+    "ripple",
+    "rippleVisible",
+    "ripplePulsate",
+    "child",
+    "childLeaving",
+    "childPulsate"
+  ]
+);
+export const typographyClasses = /* @__PURE__ */ generateUtilityClasses(
+  "MuiTypography",
+  [
+    "root",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "subtitle1",
+    "subtitle2",
+    "body1",
+    "body2",
+    "inherit",
+    "button",
+    "caption",
+    "overline",
+    "alignLeft",
+    "alignRight",
+    "alignCenter",
+    "alignJustify",
+    "noWrap",
+    "gutterBottom"
+  ]
+);
+export const filledInputClasses = /* @__PURE__ */ Object.assign(
+  {},
+  inputBaseClasses,
+  generateUtilityClasses("MuiFilledInput", [
     "root",
     "underline",
     "input",
@@ -1164,12 +1225,14 @@ export const filledInputClasses = {
     "multiline",
     "hiddenLabel"
   ])
-};
-export const inputClasses = {
-  ...inputBaseClasses,
-  ...generateUtilityClasses("MuiInput", ["root", "underline", "input"])
-};
-export const outlinedInputClasses = {
-  ...inputBaseClasses,
-  ...generateUtilityClasses("MuiOutlinedInput", ["root", "notchedOutline", "input"])
-};
+);
+export const inputClasses = /* @__PURE__ */ Object.assign(
+  {},
+  inputBaseClasses,
+  generateUtilityClasses("MuiInput", ["root", "underline", "input"])
+);
+export const outlinedInputClasses = /* @__PURE__ */ Object.assign(
+  {},
+  inputBaseClasses,
+  generateUtilityClasses("MuiOutlinedInput", ["root", "notchedOutline", "input"])
+);
