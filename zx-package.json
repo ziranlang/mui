@@ -99,6 +99,7 @@
     "layout.css",
     "language-menu.css",
     "material.css",
+    "slots.css",
     "navigation.css",
     "palette.css",
     "progress.css",

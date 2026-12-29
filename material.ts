@@ -985,3 +985,6 @@ export const SliderMarkLabel = mat_slider_mark_label as (
 export const SliderValueLabel = mat_slider_value_label as (
   props: SliderSlotProps
 ) => Element;
+
+export * from "./manipulate";
+export * from "./props";
