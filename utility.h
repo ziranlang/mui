@@ -8,8 +8,18 @@ static int state_slot(zx_value slot) {
          u_is(slot, "readOnly") || u_is(slot, "required") || u_is(slot, "selected");
 }
 
+static zx_value class_generator;
+
+zx_value mui_configure_classes(zx_value generator) {
+  class_generator = generator;
+  return zxv_undefined();
+}
+
 zx_value mui_class(zx_value component, zx_value slot, zx_value prefix) {
   zx_value name = state_slot(slot) ? m_default(prefix, zxv_string("Mui")) : component;
+  if (!state_slot(slot) && u_is_function(class_generator)) {
+    name = zxv_call1(class_generator, component);
+  }
   return m_join(m_add(name, "-"), slot);
 }
 
