@@ -82,7 +82,7 @@
     }
   },
   "dependencies": {
-    "ziran/color": "81b2e49a0b96c761a0f6c72f8b55bca27c954efd",
+    "ziran/color": "feefa1a39f1b20cbce4cf2668e7f13362c5e4c34",
     "ziran/i18n": "d81278271c3243d7baece39c8cc832f77e8ac48f",
     "ziran/icons": "8911bfc642e00924e5c20c37f8336b8601b421ea",
     "ziran/react": "905dd7270117a4e86a2cc7954c6ceb241a579a32",
