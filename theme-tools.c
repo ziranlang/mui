@@ -524,7 +524,7 @@ static zx_value variables(zx_value prefix, zx_value path, zx_value source) {
   return result;
 }
 
-zx_value mui_create_theme(zx_value args, zx_value lib, int vars, int strict) {
+zx_value mui_material_theme(zx_value args, zx_value lib, int vars, int strict) {
   zx_value input = record(u_at(args, 0)), result = zxv_object();
   if (strict) {
     u_set(result, "unstable_strictMode", zxv_boolean(1));
@@ -590,8 +590,10 @@ zx_value mui_create_theme(zx_value args, zx_value lib, int vars, int strict) {
               token, "zIndex", variables(prefix, zxv_string("zIndex"), z)));
   }
   u_set(result, "palette", palette);
-  u_set(result, "typography",
-        private_createTypography(palette, u_get(input, "typography")));
+  zx_value typography = zxv_object();
+  overlay(typography, u_get(input, "typography"));
+  overlay(typography, private_createTypography(palette, u_get(input, "typography")));
+  u_set(result, "typography", typography);
   u_set(result, "transitions",
         zxv_call1(u_get(lib, "transitions"), record(u_get(input, "transitions"))));
   u_set(result, "alpha", u_get(lib, "alpha"));
@@ -599,6 +601,68 @@ zx_value mui_create_theme(zx_value args, zx_value lib, int vars, int strict) {
   u_set(result, "lighten", u_get(lib, "lighten"));
   for (size_t i = 1; i < u_length(args); ++i) {
     overlay(result, u_at(args, i));
+  }
+  return result;
+}
+
+zx_value mui_responsive_fonts(zx_value theme, zx_value input, zx_value number,
+                              zx_value unit) {
+  zx_value opts = record(input), result = zxv_object(), typography = zxv_object();
+  overlay(result, theme);
+  overlay(typography, u_get(theme, "typography"));
+  u_set(result, "typography", typography);
+  zx_value widths = u_get(u_get(theme, "breakpoints"), "values");
+  zx_value keys =
+      m_optional(opts, "breakpoints",
+                 zxv_list(zxv_string("sm"), zxv_string("md"), zxv_string("lg")));
+  zx_value variants = m_optional(
+      opts, "variants",
+      zxv_list(zxv_string("h1"), zxv_string("h2"), zxv_string("h3"), zxv_string("h4"),
+               zxv_string("h5"), zxv_string("h6"), zxv_string("subtitle1"),
+               zxv_string("subtitle2"), zxv_string("body1"), zxv_string("body2"),
+               zxv_string("caption"), zxv_string("button"), zxv_string("overline")));
+  double html = u_num(typography, "htmlFontSize"),
+         factor = zxv_as_number(m_optional(opts, "factor", zxv_number(2)));
+  size_t count = u_length(keys);
+  double max_width = count ? zxv_as_number(zxv_get(widths, u_at(keys, count - 1))) : 0;
+  for (size_t i = 0; i < u_length(variants); ++i) {
+    zx_value name = u_at(variants, i), style = zxv_get(typography, name);
+    if (!u_is_object(style)) {
+      continue;
+    }
+    zx_value size = u_get(style, "fontSize"), suffix = zxv_call1(unit, size);
+    double max = zxv_as_number(zxv_call1(number, size));
+    if (!u_is(suffix, "rem") && !u_is(suffix, "em")) {
+      max = round(max / html * 100000) / 100000;
+    }
+    if (max <= 1) {
+      continue;
+    }
+    double min = 1 + (max - 1) / factor;
+    zx_value line = u_get(style, "lineHeight");
+    int align = !zxv_truth(u_get(opts, "disableAlign"));
+    if (align && zxv_truth(zxv_call1(unit, line))) {
+      mui_error("Minified MUI error #6; visit https://mui.com/production-error/?code=6 "
+                "for the full message.");
+    }
+    zx_value out = zxv_object();
+    overlay(out, style);
+    u_set(out, "fontSize", u_pixels("", min, "rem"));
+    zxv_set(typography, name, out);
+    for (size_t j = 0; j < count; ++j) {
+      double width = zxv_as_number(zxv_get(widths, u_at(keys, j)));
+      double value = max;
+      if (j + 1 < count) {
+        value = min + (max - min) / max_width * width;
+        if (align) {
+          double grid = 4 / (zxv_as_number(zxv_call1(number, line)) * html);
+          value = round(value / grid) * grid;
+        }
+      }
+      zxv_set(
+          out, u_pixels("@media (min-width:", width, "px)"),
+          zxv_record("fontSize", u_pixels("", round(value * 10000) / 10000, "rem")));
+    }
   }
   return result;
 }

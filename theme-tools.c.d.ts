@@ -8,9 +8,16 @@ export function mui_scrollbar(options: unknown): any;
 
 export function mui_scheme(options: unknown, lib: unknown): any;
 
-export function mui_create_theme(
+export function mui_material_theme(
   args: unknown[],
   lib: unknown,
   vars: number,
   strict: number
+): any;
+
+export function mui_responsive_fonts(
+  theme: any,
+  options: any,
+  number: any,
+  unit: any
 ): any;
