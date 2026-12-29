@@ -949,3 +949,4 @@ export const TablePagination = mat_table_pagination as (
 
 export * from "./classes";
 export * from "./classes.c";
+export * from "./helpers";
