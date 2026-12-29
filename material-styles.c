@@ -1,4 +1,5 @@
 #include "material.h"
+#include <stdint.h>
 
 /* Convert a flat CSS-in-JS declaration block to browser/native style syntax.
  * Preserve case in custom properties. Reject invalid nested declarations. */
@@ -83,4 +84,120 @@ zx_value mat_css_baseline(zx_value props) {
 zx_value mat_init_color_scheme_script(zx_value props) {
   (void)props;
   return zxv_null();
+}
+
+/* Emotion uses MurmurHash2 on the low byte of each UTF-16 code unit. */
+static zx_value style_id(zx_value text) {
+  const uint32_t m = 0x5bd1e995;
+  uint32_t h = 0, word = 0;
+  size_t length = u_length(text);
+  for (size_t i = 0; i < length; ++i) {
+    word |= ((uint32_t)u_code(text, i) & 255) << (8 * (i % 4));
+    if (i % 4 == 3) {
+      word *= m;
+      word ^= word >> 24;
+      h = h * m ^ word * m;
+      word = 0;
+    }
+  }
+  if (length % 4) {
+    h = (h ^ word) * m;
+  }
+  h = (h ^ (h >> 13)) * m;
+  h ^= h >> 15;
+  char id[9] = {0};
+  int pos = 8;
+  do {
+    id[--pos] = "0123456789abcdefghijklmnopqrstuvwxyz"[h % 36];
+    h /= 36;
+  } while (h);
+  return zxv_string(id + pos);
+}
+
+static zx_value style_text(zx_value input) {
+  if (zxv_is_string(input)) {
+    return input;
+  }
+  zx_value out = zxv_string("");
+  if (zxv_is_array(input)) {
+    for (size_t i = 0; i < u_length(input); ++i) {
+      out = m_add(m_join(out, style_text(u_at(input, i))), ";");
+    }
+    return out;
+  }
+  if (!u_is_object(input)) {
+    return out;
+  }
+  if (zxv_is_string(u_get(input, "styles"))) {
+    return m_add(u_get(input, "styles"), ";");
+  }
+  zx_value keys = zxv_keys(input);
+  for (size_t i = 0; i < u_length(keys); ++i) {
+    zx_value key = u_at(keys, i), v = zxv_get(input, key);
+    if (u_is_object(v)) {
+      out = m_add(m_join(m_add(m_join(out, key), "{"), style_text(v)), "}");
+    } else if (zxv_is_string(v) || zxv_is_number(v)) {
+      zx_value one = zxv_object();
+      zxv_set(one, key, v);
+      out = m_join(out, mui_declarations(one));
+    }
+  }
+  return out;
+}
+
+static zx_value animation_string(zx_value text, zx_value args) {
+  (void)args;
+  return text;
+}
+
+zx_value mui_serialize(zx_value args, int animation) {
+  zx_value styles = zxv_string("");
+  for (size_t i = 0; i < u_length(args); ++i) {
+    styles = m_join(styles, style_text(u_at(args, i)));
+  }
+  zx_value name = style_id(styles);
+  if (!animation) {
+    return zxv_record("name", name, "styles", styles, "next", zxv_undefined());
+  }
+  name = m_join(zxv_string("animation-"), name);
+  styles =
+      m_add(m_join(m_add(m_join(zxv_string("@keyframes "), name), "{"), styles), "}");
+  zx_value text =
+      m_add(m_join(m_add(m_join(zxv_string("_EMO_"), name), "_"), styles), "_EMO_");
+  return zxv_record("name", name, "styles", styles, "anim", zxv_number(1), "toString",
+                    zxv_bind(animation_string, text));
+}
+
+static zx_value memo_styles(zx_value state, zx_value args) {
+  zx_value theme = u_get(u_at(args, 0), "theme"), last = u_get(state, "result");
+  if (!u_is_undefined(last) && zxv_equal(theme, u_get(state, "theme"))) {
+    return last;
+  }
+  zx_value input = zxv_call1(u_get(state, "style"), zxv_record("theme", theme)),
+           style = zxv_object(), keys = zxv_keys(input);
+  for (size_t i = 0; i < u_length(keys); ++i) {
+    zx_value key = u_at(keys, i);
+    if (!u_is(key, "variants")) {
+      zxv_set(style, key, zxv_get(input, key));
+    }
+  }
+  zx_value variants = u_get(input, "variants");
+  if (zxv_is_array(variants)) {
+    for (size_t i = 0; i < u_length(variants); ++i) {
+      zx_value v = u_at(variants, i), item = u_get(v, "style");
+      if (!u_is_function(item)) {
+        u_set(v, "style", mui_serialize(zxv_list(item), 0));
+      }
+    }
+  }
+  zx_value result =
+      zxv_record("variants", variants, "style", mui_serialize(zxv_list(style), 0),
+                 "isProcessed", zxv_boolean(1));
+  u_set(state, "theme", theme);
+  u_set(state, "result", result);
+  return result;
+}
+
+zx_value unstable_memoTheme(zx_value style) {
+  return zxv_bind(memo_styles, zxv_record("style", style));
 }

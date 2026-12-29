@@ -1009,3 +1009,4 @@ export * from "./theme-tools";
 export * from "./providers";
 
 export { createSvgIcon, isMuiElement } from "./material-layout.c";
+export * from "./serialize";

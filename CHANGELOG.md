@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- CSS and keyframe helpers serialize nested styles, and theme style callbacks reuse the most recent result.
+- Material themes support nested providers, color schemes, component defaults and responsive typography.
+- Form and radio hooks expose control state. Labels focus their inputs, and autocomplete filters accented text.
+- Material utility classes, icon factories, color tools and cancellable debounce are available from the Material entry point.
 - `Menu` items take an `accessKey`, an underlined letter that runs the item.
 - `autoFocus` works on `Button` and the other buttons, and a `Dialog` without it focuses itself, not a button.
 - `Dialog`, `Modal` and `Drawer` tell `onClose` "backdropClick" for a press beside them, and `disableEscapeKeyDown` no longer blocks that press.
