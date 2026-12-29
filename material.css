@@ -529,11 +529,11 @@
 .mui-ignore-pointer {
   pointer-events: none;
 }
-.mui-slider-root {
+.mui-slider-input-wrap {
   display: inline-flex;
   width: 100%;
 }
-.mui-slider-root input {
+.mui-slider-input-wrap input {
   width: 100%;
   accent-color: var(--mui-primary-main);
 }

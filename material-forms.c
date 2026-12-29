@@ -261,7 +261,7 @@ zx_value mat_slider(zx_value props) {
   u_attr(input, "max", m_optional(props, "max", zxv_number(100)));
   u_attr(input, "step", m_optional(props, "step", zxv_number(1)));
   u_attr(input, "id", zxv_undefined());
-  zx_value node = u_node("span", "mui-slider-root", input);
+  zx_value node = u_node("span", "mui-slider-input-wrap", input);
   m_copy(node, props, "id");
   return node;
 }

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- SliderRoot keeps its inline-block layout independently of the Slider input wrapper.
 - Styled components accept theme callbacks. New hooks support grouped autocomplete options, media queries and keyboard focus trapping.
 - Theme enhancements add density spacing, forced-color overrides and child focus ring styles.
 - CSS and keyframe helpers serialize nested styles, and theme style callbacks reuse the most recent result.
