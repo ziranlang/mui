@@ -946,3 +946,6 @@ export const TablePaginationActions = mat_table_pagination_actions as (
 export const TablePagination = mat_table_pagination as (
   props: TablePaginationActionsProps
 ) => Element;
+
+export * from "./classes";
+export * from "./classes.c";
