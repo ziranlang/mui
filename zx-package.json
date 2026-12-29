@@ -84,11 +84,11 @@
   "dependencies": {
     "ziran/color": "81b2e49a0b96c761a0f6c72f8b55bca27c954efd",
     "ziran/i18n": "d81278271c3243d7baece39c8cc832f77e8ac48f",
-    "ziran/icons": "867c8c5671178482591b29220121c709cc7d9e4d",
-    "ziran/react": "301d1b4858804c0772a212b5c40f37463f0861bb",
+    "ziran/icons": "8911bfc642e00924e5c20c37f8336b8601b421ea",
+    "ziran/react": "905dd7270117a4e86a2cc7954c6ceb241a579a32",
     "ziran/text": "22cd27196261afe2d3bc5515da2979d1e23b197e",
-    "ziran/theme": "1f0b4998e4f29c88124e208eca673c0eacd17996",
-    "ziran/ui": "4a5f154f47ad882ab732e1dd3febe76516dd9759"
+    "ziran/theme": "f52c02a0833c79be480fd495c2fcb0e78958a92c",
+    "ziran/ui": "77ba9e61fe09dda01f34fcb559095b9d2eb9edfd"
   },
   "assets": [
     "LICENSE",
