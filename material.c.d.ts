@@ -21,3 +21,5 @@ export function mui_avatar(props: unknown): unknown;
 export function mui_list(props: unknown): unknown;
 
 export function mui_list_item(props: unknown): unknown;
+
+export function mat_popover_paper(props: unknown): unknown;

@@ -1,3 +1,14 @@
+import {
+  mat_label_root,
+  mat_slider_root,
+  mat_slider_thumb,
+  mat_slider_rail,
+  mat_slider_track,
+  mat_slider_mark,
+  mat_slider_mark_label,
+  mat_slider_value_label
+} from "./slots.c";
+import "./slots.css";
 import type { ClickEvent, Element, KeyEvent, PointerEvent } from "ziran";
 import {
   mui_alert,
@@ -10,6 +21,7 @@ import {
   mui_card,
   mui_divider,
   mui_paper,
+  mat_popover_paper,
   mui_stack,
   mui_typography
 } from "./material.c";
@@ -950,3 +962,26 @@ export const TablePagination = mat_table_pagination as (
 export * from "./classes";
 export * from "./classes.c";
 export * from "./helpers";
+
+interface SliderSlotProps extends MaterialProps {
+  ownerState?: { orientation?: "horizontal" | "vertical"; size?: string };
+  markActive?: boolean;
+  markLabelActive?: boolean;
+  open?: boolean;
+  value?: unknown;
+}
+
+export const PopoverRoot = mat_modal as (props: DialogProps) => Element;
+export const PopoverPaper = mat_popover_paper as (props: SurfaceProps) => Element;
+export const FormLabelRoot = mat_label_root as (props: FormControlProps) => Element;
+export const SliderRoot = mat_slider_root as (props: SliderSlotProps) => Element;
+export const SliderThumb = mat_slider_thumb as (props: SliderSlotProps) => Element;
+export const SliderRail = mat_slider_rail as (props: SliderSlotProps) => Element;
+export const SliderTrack = mat_slider_track as (props: SliderSlotProps) => Element;
+export const SliderMark = mat_slider_mark as (props: SliderSlotProps) => Element;
+export const SliderMarkLabel = mat_slider_mark_label as (
+  props: SliderSlotProps
+) => Element;
+export const SliderValueLabel = mat_slider_value_label as (
+  props: SliderSlotProps
+) => Element;

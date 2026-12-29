@@ -15,9 +15,10 @@ static int material_attribute(zx_value key) {
     return zxv_truth(zxv_method1(key, "startsWith", zxv_string("aria-"))) ||
            zxv_truth(zxv_method1(key, "startsWith", zxv_string("data-")));
   }
-  return u_is(key, "tabIndex") || u_is(key, "autoFocus") || u_is(key, "onClick") || u_is(key, "onKeyDown") ||
-         u_is(key, "onPointerDown") || u_is(key, "onPointerMove") ||
-         u_is(key, "onPointerUp") || u_is(key, "onPointerCancel");
+  return u_is(key, "tabIndex") || u_is(key, "autoFocus") || u_is(key, "onClick") ||
+         u_is(key, "onKeyDown") || u_is(key, "onPointerDown") ||
+         u_is(key, "onPointerMove") || u_is(key, "onPointerUp") ||
+         u_is(key, "onPointerCancel");
 }
 
 /* The public component names share a single conversion from TSX props to
@@ -264,4 +265,8 @@ zx_value mui_list_item(zx_value props) {
     classes = m_add(classes, " mui-no-gutters");
   }
   return material_node(props, zxv_string("li"), classes);
+}
+
+zx_value mat_popover_paper(zx_value props) {
+  return surface(props, "mui-paper mui-popover-paper");
 }

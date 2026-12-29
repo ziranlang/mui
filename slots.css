@@ -1,0 +1,124 @@
+.mui-label-root {
+  position: relative;
+  padding: 0;
+  color: var(--mui-text-secondary);
+  font-size: 1rem;
+  line-height: 1.4375em;
+}
+.mui-popover-paper {
+  position: absolute;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 16px;
+  min-height: 16px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 32px);
+  outline: 0;
+}
+.mui-slider-root {
+  border-radius: 12px;
+  box-sizing: content-box;
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  touch-action: none;
+}
+.mui-slider-root[data-orientation="horizontal"] {
+  height: 4px;
+  width: 100%;
+  padding: 13px 0;
+}
+.mui-slider-root[data-orientation="vertical"] {
+  width: 4px;
+  height: 100%;
+  padding: 0 13px;
+}
+.mui-slider-track,
+.mui-slider-rail {
+  display: block;
+  position: absolute;
+  border-radius: inherit;
+  background-color: currentColor;
+}
+.mui-slider-rail {
+  opacity: 0.38;
+}
+.mui-slider-track {
+  border: 1px solid currentColor;
+}
+.mui-slider-rail[data-orientation="horizontal"] {
+  width: 100%;
+}
+.mui-slider-rail[data-orientation="vertical"] {
+  height: 100%;
+}
+.mui-slider-rail[data-orientation="horizontal"],
+.mui-slider-track[data-orientation="horizontal"] {
+  height: inherit;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.mui-slider-rail[data-orientation="vertical"],
+.mui-slider-track[data-orientation="vertical"] {
+  width: inherit;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.mui-slider-thumb {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  outline: 0;
+  background-color: currentColor;
+}
+.mui-slider-thumb[data-size="small"] {
+  width: 12px;
+  height: 12px;
+}
+.mui-slider-thumb[data-orientation="horizontal"] {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.mui-slider-thumb[data-orientation="vertical"] {
+  left: 50%;
+  transform: translate(-50%, 50%);
+}
+.mui-slider-mark {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: currentColor;
+}
+.mui-slider-mark.mui-mark-active {
+  background-color: var(--mui-surface);
+  opacity: 0.8;
+}
+.mui-slider-mark-label {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--mui-text-secondary);
+}
+.mui-slider-mark-label.mui-mark-active {
+  color: var(--mui-text-primary);
+}
+.mui-slider-value {
+  position: absolute;
+  z-index: 1;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: white;
+  background-color: #757575;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.75rem;
+}
