@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Theme enhancements add density spacing, forced-color overrides and child focus ring styles.
 - CSS and keyframe helpers serialize nested styles, and theme style callbacks reuse the most recent result.
 - Material themes support nested providers, color schemes, component defaults and responsive typography.
 - Form and radio hooks expose control state. Labels focus their inputs, and autocomplete filters accented text.

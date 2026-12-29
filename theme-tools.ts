@@ -63,3 +63,10 @@ export { private_applyChildrenFocusVisible } from "./theme-tools.c";
 export function enhanceHighContrast(theme: any, tokens?: Record<string, string>) {
   return mui_contrast_rules(theme, contrastRules(tokens));
 }
+
+import { emitComponentDensity } from "./density-rules";
+import { mui_density } from "./density.c";
+
+export function unstable_enhanceDensity(theme: any, options?: any) {
+  return mui_density(theme, options, emitComponentDensity);
+}

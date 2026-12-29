@@ -38,3 +38,29 @@ function collect(node) {
 collect(file);
 assert.equal(contrast.split('["Mui').length - 1, high.match(/\[c\?\./g).length);
 save("contrast-rules", contrast.replaceAll("}) => ({", "}:any) => ({") + "];}\n");
+// Keep the CSS expressions and selectors as declarative bindings. The C adapter
+// owns the keyed scale, variant stacking, and existing default precedence.
+const density = read("styles/enhanceDensity.mjs");
+const body = density
+  .slice(density.indexOf("function emitComponentDensity"))
+  .replace(
+    "function emitComponentDensity(enhanced)",
+    "export function emitComponentDensity(enhanced:any)"
+  )
+  .replaceAll(
+    "addStyleOverride(enhanced.components,",
+    "mui_density_slot(enhanced.components,"
+  )
+  .replaceAll(
+    "addDefaultProps(enhanced.components,",
+    "mui_density_defaults(enhanced.components,"
+  )
+  .replaceAll("}) =>", "}:any) =>")
+  .replace("= contentTop =>", "= (contentTop:string) =>")
+  .replace("= pad =>", "= (pad:string) =>");
+save(
+  "density-rules",
+  classes(density) +
+    `import {mui_density_slot,mui_density_defaults} from './density.c';\n` +
+    body
+);
