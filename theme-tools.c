@@ -325,3 +325,280 @@ zx_value mui_scrollbar(zx_value options) {
         background(track));
   return result;
 }
+
+static zx_value contrast(zx_value state, zx_value args) {
+  zx_value white = zxv_string("#fff");
+  double ratio = zxv_as_number(zxv_call2(u_get(state, "ratio"), u_at(args, 0), white));
+  return ratio >= u_num(state, "threshold") ? white : zxv_string("rgba(0, 0, 0, 0.87)");
+}
+
+static zx_value augment(zx_value state, zx_value args) {
+  zx_value config = u_at(args, 0), color = zxv_object();
+  overlay(color, u_get(config, "color"));
+  zx_value main = m_optional(
+      color, "main", zxv_get(color, m_optional(config, "mainShade", zxv_number(500))));
+  if (!zxv_is_string(main)) {
+    mui_error("A palette color requires a main shade");
+  }
+  u_set(color, "main", main);
+  zx_value offset = u_get(state, "offset");
+  for (int i = 0; i < 2; ++i) {
+    const char *key = i ? "dark" : "light";
+    if (zxv_truth(u_get(color, key))) {
+      continue;
+    }
+    zx_value shade =
+        m_optional(config, i ? "darkShade" : "lightShade", zxv_number(i ? 700 : 300));
+    zx_value value = zxv_get(color, shade);
+    if (!zxv_truth(value)) {
+      double amount = u_is_object(offset) ? u_num(offset, key)
+                                          : zxv_as_number(offset) * (i ? 1.5 : 1);
+      value = zxv_call2(u_get(state, key), main, zxv_number(amount));
+    }
+    u_set(color, key, value);
+  }
+  if (!zxv_truth(u_get(color, "contrastText"))) {
+    u_set(color, "contrastText", contrast(state, zxv_list(main)));
+  }
+  return color;
+}
+
+static void palette_color(zx_value palette, zx_value state, zx_value colors,
+                          const char *name, const char *swatch, int main, int light,
+                          int dark) {
+  zx_value input = u_get(palette, name);
+  if (!u_is_object(input)) {
+    zx_value shades = u_get(colors, swatch);
+    input = zxv_record("main",
+                       main ? zxv_get(shades, zxv_number(main)) : zxv_string("#ed6c02"),
+                       "light", zxv_get(shades, zxv_number(light)), "dark",
+                       zxv_get(shades, zxv_number(dark)));
+  }
+  zx_value config = zxv_record("color", input);
+  if (u_is(zxv_string(name), "secondary")) {
+    u_set(config, "mainShade", zxv_string("A400"));
+    u_set(config, "lightShade", zxv_string("A200"));
+    u_set(config, "darkShade", zxv_string("A700"));
+  }
+  u_set(palette, name, augment(state, zxv_list(config)));
+}
+
+static zx_value make_palette(zx_value input, zx_value lib) {
+  zx_value mode = m_optional(input, "mode", zxv_string("light")),
+           colors = u_get(lib, "colors");
+  int dark = u_is(mode, "dark");
+  zx_value bg = zxv_string(dark ? "#121212" : "#fff"),
+           text = zxv_record(
+               "primary", zxv_string(dark ? "#fff" : "rgba(0, 0, 0, 0.87)"),
+               "secondary",
+               zxv_string(dark ? "rgba(255, 255, 255, 0.7)" : "rgba(0, 0, 0, 0.6)"),
+               "disabled",
+               zxv_string(dark ? "rgba(255, 255, 255, 0.5)" : "rgba(0, 0, 0, 0.38)"));
+  if (dark) {
+    u_set(text, "icon", u_get(text, "disabled"));
+  }
+  zx_value palette = zxv_record("mode", mode, "text", text, "background",
+                                zxv_record("paper", bg, "default", bg), "common",
+                                u_get(colors, "common"), "grey", u_get(colors, "grey"));
+  u_set(palette, "divider",
+        zxv_string(dark ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.12)"));
+  u_number(palette, "contrastThreshold", 3);
+  u_number(palette, "tonalOffset", 0.2);
+  overlay(palette, input);
+  zx_value state =
+      zxv_record("ratio", u_get(lib, "ratio"), "light", u_get(lib, "lighten"), "dark",
+                 u_get(lib, "darken"), "offset", u_get(palette, "tonalOffset"),
+                 "threshold", u_get(palette, "contrastThreshold"));
+  u_set(palette, "getContrastText", zxv_bind(contrast, state));
+  u_set(palette, "augmentColor", zxv_bind(augment, state));
+  palette_color(palette, state, colors, "primary", "blue", dark ? 200 : 700,
+                dark ? 50 : 400, dark ? 400 : 800);
+  palette_color(palette, state, colors, "secondary", "purple", dark ? 200 : 500,
+                dark ? 50 : 300, dark ? 400 : 700);
+  palette_color(palette, state, colors, "error", "red", dark ? 500 : 700,
+                dark ? 300 : 400, dark ? 700 : 800);
+  palette_color(palette, state, colors, "info", "lightBlue", dark ? 400 : 700,
+                dark ? 300 : 500, dark ? 700 : 900);
+  palette_color(palette, state, colors, "success", "green", dark ? 400 : 800,
+                dark ? 300 : 500, dark ? 700 : 900);
+  palette_color(palette, state, colors, "warning", "orange", dark ? 400 : 0,
+                dark ? 300 : 500, dark ? 700 : 900);
+  return palette;
+}
+
+zx_value mui_scheme(zx_value input, zx_value lib) {
+  zx_value palette = make_palette(record(u_get(input, "palette")), lib);
+  int dark = u_is(u_get(palette, "mode"), "dark");
+  zx_value opacity = zxv_record("inputPlaceholder", zxv_number(dark ? 0.5 : 0.42),
+                                "inputUnderline", zxv_number(dark ? 0.7 : 0.42),
+                                "switchTrackDisabled", zxv_number(dark ? 0.2 : 0.12),
+                                "switchTrack", zxv_number(dark ? 0.3 : 0.38));
+  overlay(opacity, u_get(input, "opacity"));
+  zx_value overlays = u_get(input, "overlays");
+  if (!zxv_truth(overlays)) {
+    overlays = zxv_array();
+    if (dark) {
+      u_push(overlays, zxv_string("none"));
+      for (int i = 1; i <= 24; ++i) {
+        zx_value alpha = zxv_call1(u_get(lib, "overlay"), zxv_number(i));
+        zx_value stop = m_add(m_join(zxv_string("rgba(255 255 255 / "), alpha), ")");
+        u_push(overlays,
+               m_add(m_join(m_add(m_join(zxv_string("linear-gradient("), stop), ", "),
+                            stop),
+                     ")"));
+      }
+    }
+  }
+  zx_value result = zxv_object();
+  overlay(result, input);
+  u_set(result, "palette", palette);
+  u_set(result, "opacity", opacity);
+  u_set(result, "overlays", overlays);
+  return result;
+}
+
+static zx_value variable(zx_value prefix, zx_value key, zx_value value) {
+  zx_value text = m_join(zxv_string("var(--"), prefix);
+  if (u_length(prefix)) {
+    text = m_add(text, "-");
+  }
+  text = m_join(text, key);
+  if (!u_is_undefined(value)) {
+    text = m_join(m_add(text, ", "), value);
+  }
+  return m_add(text, ")");
+}
+
+static zx_value get_var(zx_value prefix, zx_value args) {
+  zx_value value = zxv_undefined();
+  for (size_t i = u_length(args); i > 0; --i) {
+    zx_value name = u_at(args, i - 1);
+    if (i > 1 && (!zxv_is_string(name) || u_code(name, 0) == '#' ||
+                  (u_code(name, 0) >= '0' && u_code(name, 0) <= '9'))) {
+      value = name;
+    } else {
+      value = variable(prefix, name, value);
+    }
+  }
+  return value;
+}
+
+static zx_value css_spacing(zx_value token, zx_value args) {
+  if (!u_length(args)) {
+    return token;
+  }
+  zx_value result = zxv_string("");
+  for (size_t i = 0; i < u_length(args); ++i) {
+    zx_value n = u_at(args, i);
+    if (i) {
+      result = m_add(result, " ");
+    }
+    if (zxv_is_string(n)) {
+      result = m_join(result, n);
+    } else if (!zxv_truth(n)) {
+      result = m_add(result, "0px");
+    } else if (zxv_as_number(n) == 1) {
+      result = m_join(result, token);
+    } else {
+      result =
+          m_add(m_join(m_add(m_join(m_add(result, "calc("), n), " * "), token), ")");
+    }
+  }
+  return result;
+}
+
+static zx_value variables(zx_value prefix, zx_value path, zx_value source) {
+  zx_value result = zxv_object(), keys = zxv_keys(source);
+  for (size_t i = 0; i < u_length(keys); ++i) {
+    zx_value key = u_at(keys, i), v = zxv_get(source, key),
+             name = m_join(m_add(path, "-"), key);
+    if (u_is_object(v)) {
+      zxv_set(result, key, variables(prefix, name, v));
+    } else if (zxv_is_string(v) || zxv_is_number(v)) {
+      if (zxv_is_number(v) && u_is(key, "borderRadius")) {
+        v = m_add(v, "px");
+      }
+      zxv_set(result, key, variable(prefix, name, v));
+    }
+  }
+  return result;
+}
+
+zx_value mui_create_theme(zx_value args, zx_value lib, int vars, int strict) {
+  zx_value input = record(u_at(args, 0)), result = zxv_object();
+  if (strict) {
+    u_set(result, "unstable_strictMode", zxv_boolean(1));
+  }
+  u_set(result, "shape", zxv_record("borderRadius", zxv_number(4)));
+  u_set(result, "components", zxv_object());
+  u_set(result, "direction", zxv_string("ltr"));
+  zx_value z = zxv_object();
+  u_number(z, "mobileStepper", 1000);
+  u_number(z, "fab", 1050);
+  u_number(z, "speedDial", 1050);
+  u_number(z, "appBar", 1100);
+  u_number(z, "drawer", 1200);
+  u_number(z, "modal", 1300);
+  u_number(z, "snackbar", 1400);
+  u_number(z, "tooltip", 1500);
+  u_set(result, "zIndex", z);
+  overlay(result, input);
+  zx_value bp = unstable_createBreakpoints(record(u_get(input, "breakpoints")));
+  u_set(result, "breakpoints", bp);
+  u_set(result, "mixins",
+        zxv_call2(u_get(lib, "mixins"), bp, record(u_get(input, "mixins"))));
+  zx_value space = zxv_bind(spacing, m_optional(input, "spacing", zxv_number(8)));
+  u_set(result, "spacing", space);
+  zx_value palette = make_palette(record(u_get(input, "palette")), lib);
+  zx_value css = u_get(input, "cssVariables");
+  if (vars || zxv_truth(css)) {
+    zx_value prefix = m_optional(record(css), "cssVarPrefix",
+                                 m_optional(input, "cssVarPrefix", zxv_string("mui")));
+    zx_value mode = m_optional(input, "defaultColorScheme", u_get(palette, "mode")),
+             schemes = record(u_get(input, "colorSchemes")), built = zxv_object(),
+             names = zxv_keys(schemes);
+    if (!zxv_truth(zxv_get(schemes, mode))) {
+      u_push(names, mode);
+    }
+    for (size_t i = 0; i < u_length(names); ++i) {
+      zx_value key = u_at(names, i), config = zxv_get(schemes, key);
+      if (zxv_equal(config, zxv_boolean(0))) {
+        continue;
+      }
+      zx_value entry = zxv_record("palette", zxv_record("mode", key));
+      overlay(entry, config);
+      if (zxv_equal(mode, key) && u_is_object(u_get(input, "palette"))) {
+        overlay(u_get(entry, "palette"), u_get(input, "palette"));
+      }
+      zxv_set(built, key, mui_scheme(entry, lib));
+    }
+    zx_value selected = zxv_get(built, mode);
+    palette = u_get(selected, "palette");
+    u_set(result, "colorSchemes", built);
+    u_set(result, "defaultColorScheme", mode);
+    u_set(result, "cssVarPrefix", prefix);
+    u_set(result, "getCssVar", zxv_bind(get_var, prefix));
+    u_set(result, "opacity", u_get(selected, "opacity"));
+    u_set(result, "overlays", u_get(selected, "overlays"));
+    zx_value token =
+        variable(prefix, zxv_string("spacing"), zxv_call1(space, zxv_number(1)));
+    u_set(result, "spacing", zxv_bind(css_spacing, token));
+    u_set(result, "vars",
+          zxv_record(
+              "palette", variables(prefix, zxv_string("palette"), palette), "shape",
+              variables(prefix, zxv_string("shape"), u_get(result, "shape")), "spacing",
+              token, "zIndex", variables(prefix, zxv_string("zIndex"), z)));
+  }
+  u_set(result, "palette", palette);
+  u_set(result, "typography",
+        private_createTypography(palette, u_get(input, "typography")));
+  u_set(result, "transitions",
+        zxv_call1(u_get(lib, "transitions"), record(u_get(input, "transitions"))));
+  u_set(result, "alpha", u_get(lib, "alpha"));
+  u_set(result, "darken", u_get(lib, "darken"));
+  u_set(result, "lighten", u_get(lib, "lighten"));
+  for (size_t i = 1; i < u_length(args); ++i) {
+    overlay(result, u_at(args, i));
+  }
+  return result;
+}
