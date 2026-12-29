@@ -990,3 +990,4 @@ export * from "./manipulate";
 export * from "./props";
 export * from "./hooks";
 export * from "./options";
+export * from "./theme-tools";
