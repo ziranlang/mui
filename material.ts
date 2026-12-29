@@ -1010,3 +1010,4 @@ export * from "./providers";
 
 export { createSvgIcon, isMuiElement } from "./material-layout.c";
 export * from "./serialize";
+export * from "./init-scheme";
