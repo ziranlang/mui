@@ -1,3 +1,6 @@
+import { controlScope, radioScope } from "./form-context";
+
+export { useFormControl, useRadioGroup } from "./form-context";
 import {
   mat_label_root,
   mat_slider_root,
@@ -189,8 +192,6 @@ import {
   mat_radio,
   mat_switch,
   mat_form_group,
-  mat_form_control,
-  mat_radio_group,
   mat_form_control_label,
   mat_form_label,
   mat_input_label,
@@ -814,8 +815,8 @@ export const Checkbox = mat_checkbox as (props: FieldProps) => Element;
 export const Radio = mat_radio as (props: FieldProps) => Element;
 export const Switch = mat_switch as (props: FieldProps) => Element;
 export const FormGroup = mat_form_group as (props: FormGroupProps) => Element;
-export const FormControl = mat_form_control as (props: FormControlProps) => Element;
-export const RadioGroup = mat_radio_group as (props: FieldProps) => Element;
+export const FormControl = controlScope as (props: FormControlProps) => Element;
+export const RadioGroup = radioScope as (props: FieldProps) => Element;
 export const FormControlLabel = mat_form_control_label as (
   props: FormControlLabelProps
 ) => Element;
