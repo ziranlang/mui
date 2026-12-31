@@ -21,6 +21,7 @@ xdotool key --delay 180 Tab Down Right Left Right i f
 sleep 0.3
 grep -qx 'hint Create a folder' "$log"
 grep -qx folder "$log"
+test "$(grep -cx load "$log")" = 2
 if grep -Eq '^(parent Arrow(Right|Left)|file|new)$' "$log"; then exit 1; fi
 # Reopen and walk from Save through New to its child using the pointer.
 xdotool key Down
@@ -34,3 +35,4 @@ sleep 0.3
 grep -qx 'hint Save changes' "$log"
 test "$(grep -cx folder "$log")" = 2
 test "$(tail -1 "$log")" = 'hint '
+test "$(grep -cx load "$log")" = 3

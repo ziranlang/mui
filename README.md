@@ -532,7 +532,10 @@ modal dialog. The browser uses manual HTML popovers; native rendering uses the
 same UI host. Menu behavior follows the relevant
 [APG menu-button and menu patterns](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/).
 Checked checkbox and radio items show their state with the selected highlight.
-Nested submenus, menubars and context-menu invocation remain unimplemented.
+For nested menus, give each item a unique ID across the tree. Set `submenu`
+to an array for live rows or a function returning rows for a snapshot loaded
+once per expansion. Opening the same branch again refreshes that snapshot.
+Only leaf items fire `onSelect`. Menubars and context invocation belong to the caller.
 Label search folds ASCII case and matches other characters literally; full
 Unicode case folding and RTL placement are not implemented.
 

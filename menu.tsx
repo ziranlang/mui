@@ -12,7 +12,7 @@ export interface MenuItem {
   accelerator?: string;
   hint?: string;
   /** Use unique command IDs throughout the tree. Only leaves fire onSelect. */
-  submenu?: MenuItem[];
+  submenu?: MenuItem[] | (() => MenuItem[]);
   /** One letter of the label that runs the item in the open menu. */
   accessKey?: string;
   lang?: string;

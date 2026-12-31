@@ -78,7 +78,8 @@ static void show_menu(zx_value model, int last) {
 }
 
 static int has_submenu(zx_value item) {
-  return u_length(u_get(item, "submenu")) > 0;
+  zx_value rows = u_get(item, "submenu");
+  return u_is_function(rows) || u_length(rows) > 0;
 }
 
 static int expanded(zx_value model, zx_value item) {
@@ -98,7 +99,7 @@ static void open_child(zx_value model, zx_value item, int focus) {
     u_set(child, "anchor", anchor);
     u_set(child, "parentHint", m_optional(item, "hint", zxv_string("")));
     u_set(child, "id", m_add(anchor, "-submenu"));
-    u_set(child, "items", u_get(item, "submenu"));
+    u_set(child, "items", u_read(item, "submenu"));
     u_set(child, "prefix", zxv_string(""));
     u_set(model, "child", child);
   }
@@ -368,7 +369,11 @@ static zx_value menu_items(zx_value model) {
       u_attr(button, "aria-expanded", zxv_boolean(active));
       if (active) {
         zx_value child = u_get(model, "child");
-        u_set(child, "items", u_get(item, "submenu"));
+        /* A loader owns one snapshot per expansion. Static arrays can still
+           update their checks and labels while the popup stays open. */
+        if (!u_is_function(u_get(item, "submenu"))) {
+          u_set(child, "items", u_get(item, "submenu"));
+        }
         u_attr(button, "aria-controls", m_add(u_get(child, "id"), "-list"));
         u_push(pair, menu_popup(child, menu_item_id(props, item)));
       }

@@ -38,16 +38,19 @@ export default () => (
             id: "new",
             label: "New",
             hint: "Create",
-            submenu: [
-              {
-                id: "folder",
-                label: "Folder",
-                accessKey: "F",
-                accelerator: "Ctrl+Shift+N",
-                hint: "Create a folder"
-              },
-              { id: "file", label: "File", disabled: true, accessKey: "i" }
-            ]
+            submenu: () => {
+              console.log("load");
+              return [
+                {
+                  id: "folder",
+                  label: "Folder",
+                  accessKey: "F",
+                  accelerator: "Ctrl+Shift+N",
+                  hint: "Create a folder"
+                },
+                { id: "file", label: "File", disabled: true, accessKey: "i" }
+              ];
+            }
           },
           {
             id: "save",
