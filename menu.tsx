@@ -8,6 +8,11 @@ export interface MenuItem {
   disabled?: boolean;
   kind?: "action" | "checkbox" | "radio" | "separator";
   checked?: boolean;
+  /** Display text only. The application owns shortcut dispatch. */
+  accelerator?: string;
+  hint?: string;
+  /** Use unique command IDs throughout the tree. Only leaves fire onSelect. */
+  submenu?: MenuItem[];
   /** One letter of the label that runs the item in the open menu. */
   accessKey?: string;
   lang?: string;
@@ -21,6 +26,8 @@ interface MenuProps {
   open: () => boolean;
   onOpenChange: (open: boolean) => void;
   onSelect: (id: string) => void;
+  /** Receives the hovered or focused command hint, or "" to clear it. */
+  onHint?: (text: string) => void;
   disabled?: () => boolean;
   trigger?: () => Element;
   placement?: PopoverPlacement;

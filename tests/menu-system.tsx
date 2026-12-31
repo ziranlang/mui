@@ -1,3 +1,5 @@
+import "../navigation.css";
+import "../foundation.css";
 import { signal } from "ziran";
 import { Menu } from "../menu";
 import { fromSystemTheme, systemTheme } from "../system";
@@ -15,8 +17,15 @@ console.log(appearance.className());
 const open = signal(false);
 
 export default () => (
-  <window title="MUI system menu" w={400} h={300}>
-    <main className={appearance.className} style={appearance.style}>
+  <window title="MUI system menu" w={720} h={300}>
+    <main
+      onKeyDown={(event) => {
+        console.log("parent " + event.key);
+        return false;
+      }}
+      className={appearance.className}
+      style={appearance.style}
+    >
       <Menu
         id="file"
         label={() => "File"}
@@ -25,9 +34,33 @@ export default () => (
           open.value = value;
         }}
         items={() => [
-          { id: "new", label: "New" },
-          { id: "save", label: "Save" }
+          {
+            id: "new",
+            label: "New",
+            hint: "Create",
+            submenu: [
+              {
+                id: "folder",
+                label: "Folder",
+                accessKey: "F",
+                accelerator: "Ctrl+Shift+N",
+                hint: "Create a folder"
+              },
+              { id: "file", label: "File", disabled: true, accessKey: "i" }
+            ]
+          },
+          {
+            id: "save",
+            label: "Save",
+            accessKey: "S",
+            accelerator: "Ctrl+S",
+            hint: "Save changes"
+          },
+          { id: "hidden", label: "Hidden", kind: "checkbox", checked: true },
+          { id: "list", label: "List", kind: "radio", checked: true },
+          { id: "icons", label: "Icons", kind: "radio", checked: false }
         ]}
+        onHint={(text) => console.log("hint " + text)}
         onSelect={(id) => console.log(id)}
       />
     </main>

@@ -136,3 +136,18 @@
 .mui-platform-gtk button.mui-menu-item:focus-visible {
   outline: var(--mui-focus-width) solid var(--mui-tone);
 }
+.mui-menu-mark {
+  width: 1.5em;
+  flex-shrink: 0;
+}
+.mui-menu-label {
+  flex: 1;
+  text-align: start;
+}
+.mui-menu-accelerator,
+.mui-menu-arrow {
+  flex-shrink: 0;
+  margin-left: 16px;
+  text-align: right;
+  white-space: nowrap;
+}
