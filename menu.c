@@ -177,27 +177,48 @@ static zx_value menu_label(zx_value item) {
   return u_node("span", "", parts);
 }
 
-/* An access key runs its item at once, also while Alt is still held. */
-static int menu_access(zx_value model, zx_value items, zx_value event) {
+/* Like GTK, activate a unique enabled target and cycle focus on ambiguity.
+ * Compare IDs because callers can rebuild the items for every key event. */
+static int menu_access(zx_value model, zx_value items, zx_value id, zx_value event) {
   zx_value key = u_get(event, "key");
   if (u_length(key) != 1 || zxv_truth(u_get(event, "ctrlKey"))) {
     return 0;
   }
-  for (size_t i = 0; i < u_length(items); i++) {
+  size_t count = u_length(items), first = count, next = count, matches = 0;
+  int after = 0, handled = 0;
+  for (size_t i = 0; i < count; i++) {
     zx_value item = u_at(items, i);
-    if (access_place(item) >= 0 &&
-        zx_text_fold_ascii(u_code(key, 0)) ==
+    if (access_place(item) < 0 ||
+        zx_text_fold_ascii(u_code(key, 0)) !=
             zx_text_fold_ascii(u_code(u_get(item, "accessKey"), 0))) {
-      choose_menu(model, item);
-      return 1;
+      continue;
+    }
+    handled = 1;
+    if (zxv_truth(u_get(item, "disabled"))) {
+      continue;
+    }
+    if (matches++ == 0) {
+      first = i;
+    }
+    if (after && next == count) {
+      next = i;
+    }
+    if (zxv_equal(u_get(item, "id"), id)) {
+      after = 1;
     }
   }
-  return 0;
+  if (matches == 1) {
+    choose_menu(model, u_at(items, first));
+  } else if (matches > 1) {
+    u_set(model, "prefix", zxv_string(""));
+    focus_item(model, u_at(items, next == count ? first : next));
+  }
+  return handled;
 }
 
 static int menu_move(zx_value model, zx_value id, zx_value event) {
   zx_value items = level_items(model);
-  if (menu_access(model, items, event)) {
+  if (menu_access(model, items, id, event)) {
     return 1;
   }
   if (zxv_truth(u_get(event, "ctrlKey")) || zxv_truth(u_get(event, "altKey"))) {

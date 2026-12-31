@@ -59,9 +59,9 @@ export default () => (
             accelerator: "Ctrl+S",
             hint: "Save changes"
           },
-          { id: "hidden", label: "Hidden", kind: "checkbox", checked: true },
-          { id: "list", label: "List", kind: "radio", checked: true },
-          { id: "icons", label: "Icons", kind: "radio", checked: false }
+          { id: "hidden", label: "Hidden", accessKey: "i", kind: "checkbox", checked: true },
+          { id: "list", label: "List", accessKey: "I", kind: "radio", checked: true },
+          { id: "icons", label: "Icons", accessKey: "i", disabled: true, kind: "radio", checked: false }
         ]}
         onHint={(text) => console.log("hint " + text)}
         onSelect={(id) => console.log(id)}

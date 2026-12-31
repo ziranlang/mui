@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Menus show shortcuts and check or radio marks, open nested commands, and report hover and keyboard hints.
+- Repeated menu access keys cycle between enabled commands. Menus show shortcuts and check or radio marks, open nested commands, and report hover and keyboard hints.
 - C99 apps can use `Menu` and `systemTheme` directly with the shared popover and desktop theme provider.
 - Apps carry only the Material parts that they use: importing `Button` alone makes an image of about 123 KB instead of 712 KB.
 - SliderRoot keeps its inline-block layout independently of the Slider input wrapper.

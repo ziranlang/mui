@@ -36,3 +36,11 @@ grep -qx 'hint Save changes' "$log"
 test "$(grep -cx folder "$log")" = 2
 test "$(tail -1 "$log")" = 'hint '
 test "$(grep -cx load "$log")" = 3
+# Duplicate I moves between Hidden and List. Skip disabled Icons and wrap.
+xdotool key --delay 180 Down i i i Return
+sleep 0.3
+grep -qx hidden "$log"
+xdotool key --delay 180 Down i i Return
+sleep 0.3
+grep -qx list "$log"
+if grep -qx icons "$log"; then exit 1; fi
