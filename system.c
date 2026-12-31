@@ -251,3 +251,23 @@ zx_value mui_system_theme(zx_value options, zx_value read, zx_value wakes) {
   }
   return output;
 }
+
+static zx_value read_theme(zx_value client, zx_value arguments) {
+  (void)arguments;
+  return zxv_call2(zxv_import("../theme/client.c", "read_system_theme"),
+                   u_get(client, "provider"), client);
+}
+
+static zx_value theme_wakes(zx_value provider, zx_value arguments) {
+  (void)arguments;
+  return zxv_call1(zxv_import("../theme/client.c", "system_theme_wakes"), provider);
+}
+
+zx_value systemTheme(zx_value options) {
+  zxv_load("./colors.c");
+  zxv_load("./theme.c");
+  zx_value provider = zxv_service("theme"), client = zxv_object();
+  u_set(client, "provider", provider);
+  return mui_system_theme(options, zxv_bind(read_theme, client),
+                          zxv_bind(theme_wakes, provider));
+}

@@ -345,3 +345,8 @@ zx_value mui_menu(zx_value props, zx_value render_popover) {
                 m_optional(props, "className", zxv_string(""))));
   return node;
 }
+
+zx_value Menu(zx_value props) {
+  zxv_load("../ui/popover.css");
+  return mui_menu(props, zxv_import("../ui/surfaces.c", "ui_popover"));
+}

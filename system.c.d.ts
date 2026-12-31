@@ -5,3 +5,5 @@ export function mui_system_theme(
   read: unknown,
   wakes: unknown
 ): unknown;
+
+export function systemTheme(options?: unknown): unknown;

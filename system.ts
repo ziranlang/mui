@@ -1,9 +1,4 @@
-import { mui_from_system_theme, mui_system_theme } from "./system.c";
-import "./colors.c";
-import "./theme.c";
-
-import { readSystemTheme, systemThemeWakes } from "../theme/system";
-
+import { mui_from_system_theme, systemTheme as createSystemTheme } from "./system.c";
 import type { SystemTheme, SystemThemeResult } from "../theme/types";
 
 import type { Theme, ThemeOptions } from "./theme";
@@ -25,12 +20,6 @@ export interface SystemThemeController {
   style: () => string;
 }
 
-const create = mui_system_theme as (
-  options: ThemeOptions,
-  read: () => SystemThemeResult,
-  wakes: () => boolean
+export const systemTheme = createSystemTheme as (
+  options?: ThemeOptions
 ) => SystemThemeController;
-
-export function systemTheme(options: ThemeOptions = {}): SystemThemeController {
-  return create(options, readSystemTheme, systemThemeWakes);
-}

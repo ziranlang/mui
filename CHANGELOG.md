@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- C99 apps can use `Menu` and `systemTheme` directly with the shared popover and desktop theme provider.
 - Apps carry only the Material parts that they use: importing `Button` alone makes an image of about 123 KB instead of 712 KB.
 - SliderRoot keeps its inline-block layout independently of the Slider input wrapper.
 - Styled components accept theme callbacks. New hooks support grouped autocomplete options, media queries and keyboard focus trapping.
